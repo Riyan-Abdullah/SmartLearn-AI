@@ -1,0 +1,77 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Handwriting Recognition — SmartLearn AI{% endblock %}
+{% block page_heading %}Handwriting Recognition{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  {% if not model_status.available %}
+    {% include "components/disclaimer_banner.html" with text=model_status.message tone="warning" %}
+  {% else %}
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent-teal-border bg-accent-teal-soft/50 px-5 py-3.5 text-sm">
+      <div class="flex items-center gap-2.5 text-teal-950">
+        {% include "components/status_badge.html" with text="CRNN Model Ready" tone="teal" dot=True %}
+        <span class="text-xs font-medium text-teal-900">GPU-trained CNN + BiLSTM + CTC ({% if model_status.model_version %}{{ model_status.model_version }}{% else %}IAM 3.0{% endif %})</span>
+      </div>
+      <span class="text-xs text-teal-900">Single handwritten word OCR</span>
+    </div>
+  {% endif %}
+
+  <section class="ui-card">
+    {% include "components/page_header.html" with eyebrow="Phase 4 · Deep Learning OCR" title="My Handwriting Submissions" description="Upload a clear photo of a single handwritten word. Recognition transcribes visible text only — it does not grade academic correctness." cta_label="+ Upload Word Image" cta_url="handwriting:upload" %}
+
+    {% if submissions %}
+      <div class="overflow-x-auto rounded-xl border border-border-subtle">
+        <table class="ui-table min-w-[680px]">
+          <thead>
+            <tr>
+              <th>Preview</th>
+              <th>Submitted</th>
+              <th>Status</th>
+              <th>Recognized Word</th>
+              <th class="text-right">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for sub in submissions %}
+              <tr>
+                <td>
+                  <img
+                    src="{{ sub.image.url }}"
+                    alt="Handwriting submission #{{ sub.pk }}"
+                    class="h-12 w-28 rounded-lg border border-border-subtle bg-white object-contain p-1"
+                  />
+                </td>
+                <td class="text-ink-secondary tabular-nums">{{ sub.created_at|date:"M d, Y H:i" }}</td>
+                <td>
+                  {% if sub.processing_status == 'COMPLETED' %}
+                    {% include "components/status_badge.html" with text="Completed" tone="success" dot=True %}
+                  {% elif sub.processing_status == 'FAILED' %}
+                    {% include "components/status_badge.html" with text="Failed" tone="danger" dot=True %}
+                  {% elif sub.processing_status == 'PROCESSING' %}
+                    {% include "components/status_badge.html" with text="Processing" tone="info" dot=True %}
+                  {% else %}
+                    {% include "components/status_badge.html" with text="Pending" tone="neutral" %}
+                  {% endif %}
+                </td>
+                <td class="font-bold text-navy-950">
+                  {% if sub.processing_status == 'COMPLETED' and sub.recognized_text %}
+                    {{ sub.recognized_text }}
+                  {% else %}
+                    <span class="text-xs font-normal text-ink-muted">—</span>
+                  {% endif %}
+                </td>
+                <td class="text-right">
+                  <a href="{% url 'handwriting:detail' sub.pk %}" class="font-semibold text-brand-700 hover:underline">View</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="No handwriting submissions yet" description="Upload a clear handwritten word image to track recognition status and transcription history here." cta_label="+ Upload Word Image" cta_url="handwriting:upload" icon="pen" %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

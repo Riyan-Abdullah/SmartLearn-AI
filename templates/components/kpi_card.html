@@ -1,0 +1,30 @@
+<article class="ui-card-compact flex flex-col justify-between">
+  <div class="flex items-start justify-between gap-3">
+    <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">{{ label }}</p>
+    {% if icon %}
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {% if tone == 'success' %}bg-accent-emerald-soft text-accent-emerald{% elif tone == 'teal' %}bg-accent-teal-soft text-accent-teal{% elif tone == 'warning' %}bg-accent-amber-soft text-accent-amber{% elif tone == 'danger' %}bg-accent-danger-soft text-accent-danger{% else %}bg-brand-50 text-brand-700{% endif %}">
+        {% if icon == 'chart' %}
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        {% elif icon == 'users' %}
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        {% elif icon == 'shield' %}
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        {% elif icon == 'check' %}
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        {% elif icon == 'calendar' %}
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        {% else %}
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        {% endif %}
+      </span>
+    {% endif %}
+  </div>
+  <div class="mt-2.5">
+    <p class="text-3xl font-extrabold tracking-tight text-navy-950 tabular-nums">
+      {{ value }}{% if unit %} <span class="text-sm font-semibold text-ink-muted">{{ unit }}</span>{% endif %}
+    </p>
+    {% if meta %}
+      <p class="mt-1.5 text-xs font-medium text-ink-secondary">{{ meta }}</p>
+    {% endif %}
+  </div>
+</article>

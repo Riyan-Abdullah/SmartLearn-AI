@@ -1,0 +1,120 @@
+{
+  "project": "SmartLearn AI",
+  "phase": "Phase 3 \u2014 Classical ML",
+  "training_dataset": {
+    "name": "UCI Student Performance (Math)",
+    "file": "data/raw/student-mat.csv",
+    "source_url": "https://datalab-12.ics.uci.edu/dataset/320/student%2Bperformance",
+    "row_count": 395,
+    "train_test_split": "80/20 (random_state=42; stratified for classification)"
+  },
+  "feature_names": [
+    "studytime",
+    "failures",
+    "absences",
+    "G1",
+    "G2"
+  ],
+  "performance_categories": {
+    "note": "Project-defined categories (not official UCI classifications).",
+    "Low": "0-9",
+    "Developing": "10-13",
+    "Good": "14-16",
+    "Excellent": "17-20"
+  },
+  "regression": {
+    "target": "G3 (0-20 final grade)",
+    "selected_model": "Random Forest Regressor",
+    "selected_metrics": {
+      "Model": "Random Forest Regressor",
+      "CV_MAE_Mean": 0.9908,
+      "Train_R2": 0.9457,
+      "Test_MAE": 1.0666,
+      "Test_RMSE": 1.6554,
+      "Test_R2": 0.8664,
+      "Overfit_Gap_R2": 0.0794
+    },
+    "all_candidates": [
+      {
+        "Model": "Linear Regression",
+        "CV_MAE_Mean": 1.1609,
+        "Train_R2": 0.838,
+        "Test_MAE": 1.3394,
+        "Test_RMSE": 2.1134,
+        "Test_R2": 0.7822,
+        "Overfit_Gap_R2": 0.0559
+      },
+      {
+        "Model": "Random Forest Regressor",
+        "CV_MAE_Mean": 0.9908,
+        "Train_R2": 0.9457,
+        "Test_MAE": 1.0666,
+        "Test_RMSE": 1.6554,
+        "Test_R2": 0.8664,
+        "Overfit_Gap_R2": 0.0794
+      },
+      {
+        "Model": "Gradient Boosting Regressor",
+        "CV_MAE_Mean": 1.0119,
+        "Train_R2": 0.9252,
+        "Test_MAE": 1.0675,
+        "Test_RMSE": 1.7218,
+        "Test_R2": 0.8554,
+        "Overfit_Gap_R2": 0.0698
+      }
+    ]
+  },
+  "classification": {
+    "target": "is_at_risk (1 if G3 < 10 else 0)",
+    "selected_model": "Random Forest Classifier",
+    "selection_priority": "Recall for At-Risk class, then F1, then ROC-AUC",
+    "selected_metrics": {
+      "Model": "Random Forest Classifier",
+      "CV_Recall_Mean": 0.8948,
+      "Train_Accuracy": 0.9684,
+      "Test_Accuracy": 0.9114,
+      "Precision": 0.8519,
+      "Recall_At_Risk": 0.8846,
+      "F1": 0.8679,
+      "ROC_AUC": 0.979,
+      "Overfit_Gap_Acc": 0.057
+    },
+    "all_candidates": [
+      {
+        "Model": "Logistic Regression",
+        "CV_Recall_Mean": 0.8186,
+        "Train_Accuracy": 0.9114,
+        "Test_Accuracy": 0.9114,
+        "Precision": 0.88,
+        "Recall_At_Risk": 0.8462,
+        "F1": 0.8627,
+        "ROC_AUC": 0.979,
+        "Overfit_Gap_Acc": 0.0
+      },
+      {
+        "Model": "Random Forest Classifier",
+        "CV_Recall_Mean": 0.8948,
+        "Train_Accuracy": 0.9684,
+        "Test_Accuracy": 0.9114,
+        "Precision": 0.8519,
+        "Recall_At_Risk": 0.8846,
+        "F1": 0.8679,
+        "ROC_AUC": 0.979,
+        "Overfit_Gap_Acc": 0.057
+      },
+      {
+        "Model": "Gradient Boosting Classifier",
+        "CV_Recall_Mean": 0.8552,
+        "Train_Accuracy": 0.9589,
+        "Test_Accuracy": 0.9114,
+        "Precision": 0.88,
+        "Recall_At_Risk": 0.8462,
+        "F1": 0.8627,
+        "ROC_AUC": 0.9768,
+        "Overfit_Gap_Acc": 0.0475
+      }
+    ]
+  },
+  "trained_at_utc": "2026-12-25T00:21:36.834001+00:00",
+  "sklearn_version": "1.10.0"
+}

@@ -1,0 +1,71 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}My Academic Records — SmartLearn AI{% endblock %}
+{% block page_heading %}My Academic Records{% endblock %}
+
+{% block content %}
+<div class="ui-card">
+  {% include "components/page_header.html" with eyebrow="Phase 3 · Analytics & ML" title="Academic History" description="Records entered by your approved teachers. Predictions are ML estimates, not guaranteed outcomes." cta_label="Back to Dashboard" cta_url="accounts:student_dashboard" %}
+
+  {% if enriched_records %}
+    <div class="overflow-x-auto rounded-xl border border-border-subtle">
+      <table class="ui-table min-w-[720px]">
+        <thead>
+          <tr>
+            <th>Updated</th>
+            <th class="text-right">Attendance</th>
+            <th class="text-right">Assignment</th>
+            <th class="text-right">G1 / G2</th>
+            <th class="text-right">Estimated G3</th>
+            <th>Status (Estimate)</th>
+            <th class="text-right">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in enriched_records %}
+            <tr>
+              <td class="font-semibold text-navy-900 tabular-nums">{{ item.record.updated_at|date:"M d, Y" }}</td>
+              <td class="text-right text-ink-secondary tabular-nums">{{ item.record.attendance_percentage }}%</td>
+              <td class="text-right text-ink-secondary tabular-nums">{{ item.record.assignment_score }}%</td>
+              <td class="text-right text-ink-secondary tabular-nums">
+                {% if item.record.first_period_grade != None %}{{ item.record.first_period_grade }}{% else %}—{% endif %}
+                /
+                {% if item.record.second_period_grade != None %}{{ item.record.second_period_grade }}{% else %}—{% endif %}
+              </td>
+              <td class="text-right font-semibold text-navy-950 tabular-nums">
+                {% if item.prediction.grade.available %}
+                  {{ item.prediction.grade.predicted_grade }} / 20
+                  <span class="block text-[11px] font-medium text-ink-muted">{{ item.prediction.grade.category.label }}</span>
+                {% else %}
+                  <span class="text-xs font-normal text-ink-muted">{{ item.prediction.message }}</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if item.prediction.risk.available %}
+                  {% if item.prediction.risk.is_at_risk %}
+                    {% include "components/status_badge.html" with text="At Risk" tone="danger" dot=True %}
+                  {% else %}
+                    {% include "components/status_badge.html" with text="Not At Risk" tone="success" dot=True %}
+                  {% endif %}
+                {% else %}
+                  {% include "components/status_badge.html" with text="Pending Data" tone="neutral" %}
+                {% endif %}
+              </td>
+              <td class="text-right">
+                <a href="{% url 'academics:record_detail' item.record.pk %}" class="text-sm font-semibold text-brand-700 hover:underline">
+                  View
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-5">
+      {% include "components/disclaimer_banner.html" with text="Estimated G3 scores and At-Risk flags are generated from UCI-trained Random Forest models using studytime, failures, absences, G1, and G2 only." tone="info" %}
+    </div>
+  {% else %}
+    {% include "components/empty_state.html" with title="No academic records yet" description="Your records will appear here as soon as an approved teacher records your academic metrics." icon="doc" %}
+  {% endif %}
+</div>
+{% endblock %}

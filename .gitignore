@@ -1,0 +1,46 @@
+# Python & Virtual Environment
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+/media/
+/staticfiles/
+
+# Node.js / Tailwind CSS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Restricted Handwriting Datasets & Large Model Checkpoints
+data/handwriting/raw/*
+data/handwriting/processed/*
+!data/handwriting/raw/.gitkeep
+!data/handwriting/processed/.gitkeep
+dl_models/*.pth
+dl_models/*.pt
+
+# Temporary Playwright Artifacts & Duplicate Extraction Folders
+.playwright-mcp/
+reports copy/
+

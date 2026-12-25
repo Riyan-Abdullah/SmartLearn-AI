@@ -1,0 +1,16 @@
+<div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div class="min-w-0">
+    {% if eyebrow %}
+      <p class="text-[11px] font-bold tracking-wider text-brand-700 uppercase">{{ eyebrow }}</p>
+    {% endif %}
+    <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-navy-950">{{ title }}</h2>
+    {% if description %}
+      <p class="mt-1 max-w-2xl text-sm text-ink-secondary">{{ description }}</p>
+    {% endif %}
+  </div>
+  {% if cta_label and cta_url %}
+    <a href="{% url cta_url %}" class="ui-btn-primary shrink-0">
+      {{ cta_label }}
+    </a>
+  {% endif %}
+</div>

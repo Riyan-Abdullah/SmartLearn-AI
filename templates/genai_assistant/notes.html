@@ -1,0 +1,62 @@
+{% extends "dashboard_base.html" %}
+{% load ai_markdown %}
+
+{% block title %}AI Notes Generator — SmartLearn AI{% endblock %}
+{% block page_heading %}AI Notes Generator{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <a href="{% url 'genai:hub' %}" class="text-sm font-semibold text-brand-700 hover:underline">&larr; Back to AI Studio</a>
+    {% include "components/status_badge.html" with text=provider_status.model_name|default:"Unconfigured" tone="neutral" %}
+  </div>
+
+  <section class="ui-card sm:p-8">
+    <p class="text-[11px] font-bold tracking-wider text-brand-700 uppercase">Generative AI Tool</p>
+    <h2 class="mt-1 text-xl font-extrabold text-navy-950">Generate Structured Study Notes</h2>
+    <p class="mt-1 text-sm text-ink-secondary">
+      Enter a topic to generate organized notes with headings, key definitions, worked examples, and exam revision tips.
+    </p>
+
+    {% if error_message %}
+      <div role="alert" class="mt-5 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm font-medium text-accent-danger">
+        {{ error_message }}
+      </div>
+    {% endif %}
+
+    <form method="post" class="mt-6 space-y-4" novalidate data-submit-lock data-loading-label="Generating notes...">
+      {% csrf_token %}
+      {% include "components/form_field.html" with field=form.topic %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "components/form_field.html" with field=form.level %}
+        {% include "components/form_field.html" with field=form.language %}
+      </div>
+      {% include "components/form_field.html" with field=form.extra_focus %}
+      <button type="submit" class="ui-btn-primary min-h-[44px] px-6 shadow-sm">
+        Generate Notes
+      </button>
+    </form>
+  </section>
+
+  {% if generated %}
+    <section class="ui-card border-brand-200 sm:p-8">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+        <div class="min-w-0">
+          <p class="text-[11px] font-bold tracking-wider text-brand-700 uppercase">Generated Notes &middot; {{ generated.get_language_display }}</p>
+          <h3 class="mt-0.5 text-lg font-extrabold text-navy-950">{{ generated.title }}</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" data-copy-target="notes-output-body" class="ui-btn-ghost min-h-[36px] border border-border-subtle px-3 py-1.5 text-xs">
+            <span data-copy-label>Copy</span>
+          </button>
+          <a href="{% url 'genai:detail' generated.pk %}" class="ui-btn-secondary min-h-[36px] px-3 py-1.5 text-xs">Saved View</a>
+        </div>
+      </div>
+      <div id="notes-output-body" class="ai-prose">{{ generated.output_text|safe_ai_markdown }}</div>
+      <div class="mt-6">
+        {% include "components/disclaimer_banner.html" with text="AI-generated study material. Always verify important definitions with your course textbook." tone="info" %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

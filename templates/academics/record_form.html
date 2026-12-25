@@ -1,0 +1,73 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}{% if is_edit %}Edit{% else %}New{% endif %} Academic Record — SmartLearn AI{% endblock %}
+{% block page_heading %}{% if is_edit %}Edit Academic Record{% else %}Add Academic Record{% endif %}{% endblock %}
+
+{% block content %}
+<div class="ui-card mx-auto max-w-3xl sm:p-8">
+  <p class="text-[11px] font-bold tracking-wider text-brand-700 uppercase">Phase 3 · Academic Record</p>
+  <h2 class="mt-1 text-xl font-extrabold text-navy-950">
+    {% if is_edit %}Update student record{% else %}Enter student academic metrics{% endif %}
+  </h2>
+  <p class="mt-1 text-sm text-ink-secondary">
+    Attendance, assignment scores, and weekly study hours are stored for analytics and future models.
+    Current ML models use only: Study Time Category (1–4), Past Failures (0–4), Absences, G1, and G2.
+  </p>
+
+  {% if form.non_field_errors %}
+    <div role="alert" class="mt-5 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm text-accent-danger">
+      {% for error in form.non_field_errors %}
+        <p class="font-medium">{{ error }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" class="mt-6 space-y-6" novalidate data-submit-lock data-loading-label="Saving record...">
+    {% csrf_token %}
+
+    <!-- Group 1: Student & Study Habits -->
+    <fieldset class="space-y-4 rounded-xl border border-border-subtle bg-surface-subtle/60 p-4 sm:p-5">
+      <legend class="px-1 text-xs font-bold tracking-wider text-navy-800 uppercase">Student &amp; Study Habits</legend>
+      {% include "components/form_field.html" with field=form.student %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "components/form_field.html" with field=form.study_time_category %}
+        {% include "components/form_field.html" with field=form.study_hours_per_week %}
+      </div>
+    </fieldset>
+
+    <!-- Group 2: Attendance & History -->
+    <fieldset class="space-y-4 rounded-xl border border-border-subtle bg-surface-subtle/60 p-4 sm:p-5">
+      <legend class="px-1 text-xs font-bold tracking-wider text-navy-800 uppercase">Attendance &amp; Coursework</legend>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "components/form_field.html" with field=form.attendance_percentage %}
+        {% include "components/form_field.html" with field=form.assignment_score %}
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "components/form_field.html" with field=form.absences %}
+        {% include "components/form_field.html" with field=form.past_failures %}
+      </div>
+    </fieldset>
+
+    <!-- Group 3: Period Grades (ML Required) -->
+    <fieldset class="space-y-4 rounded-xl border border-brand-200 bg-brand-50/40 p-4 sm:p-5">
+      <legend class="px-1 text-xs font-bold tracking-wider text-brand-700 uppercase">Period Grades (Required for ML Prediction)</legend>
+      <p class="text-xs text-ink-secondary">
+        Leave blank if grades are not yet available. Predictions will honestly display "Insufficient academic data for prediction."
+      </p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "components/form_field.html" with field=form.first_period_grade %}
+        {% include "components/form_field.html" with field=form.second_period_grade %}
+      </div>
+    </fieldset>
+
+    {% include "components/form_field.html" with field=form.notes %}
+
+    <div class="flex flex-col gap-3 border-t border-border-subtle pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <a href="{% url 'academics:teacher_records' %}" class="ui-btn-secondary min-h-[44px]">Cancel</a>
+      <button type="submit" class="ui-btn-primary min-h-[44px] px-6 shadow-sm">
+        {% if is_edit %}Save Changes{% else %}Create Record{% endif %}
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

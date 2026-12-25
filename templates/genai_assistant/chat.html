@@ -1,0 +1,109 @@
+{% extends "dashboard_base.html" %}
+{% load ai_markdown %}
+
+{% block title %}AI Educational Chatbot — SmartLearn AI{% endblock %}
+{% block page_heading %}AI Educational Chatbot{% endblock %}
+
+{% block content %}
+<div class="grid gap-6 lg:grid-cols-12">
+  <!-- Chat Sessions Sidebar -->
+  <aside class="ui-card-compact lg:col-span-4">
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-sm font-extrabold text-navy-950">Conversations</h2>
+      <a href="{% url 'genai:hub' %}" class="text-xs font-semibold text-brand-700 hover:underline">AI Studio</a>
+    </div>
+
+    <form method="post" action="{% url 'genai:chat' %}" class="mt-4 space-y-2.5 border-b border-border-subtle pb-4">
+      {% csrf_token %}
+      <div>
+        <label for="{{ session_form.language.id_for_label }}" class="mb-1 block text-xs font-semibold text-ink-muted">New Chat Language</label>
+        {{ session_form.language }}
+      </div>
+      <button type="submit" class="ui-btn-primary min-h-[40px] w-full text-xs">
+        + Start New Chat
+      </button>
+    </form>
+
+    <ul class="mt-4 space-y-1.5">
+      {% for s in sessions %}
+        <li class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm transition-colors {% if active_session and active_session.pk == s.pk %}bg-brand-50 text-brand-700 font-semibold{% else %}text-ink-primary hover:bg-surface-subtle{% endif %}">
+          <a href="{% url 'genai:chat_session' s.pk %}" class="min-w-0 flex-1 truncate">
+            {{ s.title }}
+          </a>
+          <form method="post" action="{% url 'genai:chat_delete' s.pk %}" class="shrink-0">
+            {% csrf_token %}
+            <button type="submit" aria-label="Delete conversation" class="rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-accent-danger-soft hover:text-accent-danger">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </button>
+          </form>
+        </li>
+      {% empty %}
+        <li class="py-6 text-center text-xs text-ink-muted">No conversations yet.</li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <!-- Active Conversation Panel -->
+  <section class="ui-card flex min-h-[540px] flex-col lg:col-span-8">
+    {% if active_session %}
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+        <div class="min-w-0">
+          <h3 class="truncate text-base font-extrabold text-navy-950">{{ active_session.title }}</h3>
+          <p class="text-xs text-ink-muted">{{ active_session.get_language_display }} &middot; Context: last 10 turns &middot; {{ user.get_role_display }} mode</p>
+        </div>
+        {% include "components/status_badge.html" with text=provider_status.model_name|default:"Gemini" tone="info" %}
+      </div>
+
+      {% if error_message %}
+        <div role="alert" class="mt-4 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm font-medium text-accent-danger">
+          {{ error_message }}
+        </div>
+      {% endif %}
+
+      <div class="mt-5 flex-1 space-y-4 overflow-y-auto pr-1">
+        {% for msg in chat_messages %}
+          {% if msg.role == 'USER' %}
+            <div class="flex justify-end">
+              <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-navy-800 px-4 py-3 text-sm leading-relaxed text-white shadow-xs">
+                <p class="whitespace-pre-line">{{ msg.content }}</p>
+              </div>
+            </div>
+          {% else %}
+            <div class="flex justify-start">
+              <div class="max-w-[92%] rounded-2xl rounded-bl-sm border border-border-subtle bg-surface-subtle px-5 py-3.5">
+                <p class="mb-1.5 text-[11px] font-bold tracking-wider text-brand-700 uppercase">SmartLearn AI</p>
+                <div class="ai-prose">{{ msg.content|safe_ai_markdown }}</div>
+              </div>
+            </div>
+          {% endif %}
+        {% empty %}
+          <div class="py-8">
+            {% include "components/empty_state.html" with title="Ask your first educational question" description="Your recent conversation context stays inside this thread so you can ask follow-up questions naturally." icon="sparkles" %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Anchored Prompt Composer -->
+      <form method="post" action="{% url 'genai:chat_session' active_session.pk %}" class="mt-5 rounded-2xl border border-border-strong bg-surface-subtle p-3" novalidate data-submit-lock data-loading-label="Sending...">
+        {% csrf_token %}
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div class="min-w-0 flex-1">
+            <label for="{{ message_form.message.id_for_label }}" class="sr-only">Your question</label>
+            {{ message_form.message }}
+            {% if message_form.message.errors %}
+              <p class="mt-1 text-xs font-semibold text-accent-danger" role="alert">{{ message_form.message.errors|join:", " }}</p>
+            {% endif %}
+          </div>
+          <button type="submit" class="ui-btn-primary min-h-[44px] shrink-0 px-6">
+            Send
+          </button>
+        </div>
+      </form>
+    {% else %}
+      <div class="flex flex-1 flex-col items-center justify-center py-12">
+        {% include "components/empty_state.html" with title="Select or start a conversation" description="Click '+ Start New Chat' on the left to ask educational questions in English or Roman Urdu." icon="sparkles" %}
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

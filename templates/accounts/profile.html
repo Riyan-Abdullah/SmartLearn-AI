@@ -1,0 +1,120 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}My Profile — SmartLearn AI{% endblock %}
+{% block page_heading %}Profile Settings{% endblock %}
+
+{% block content %}
+<div class="grid gap-6 lg:grid-cols-12">
+  <!-- Left Column: Account Overview -->
+  <aside class="ui-card lg:col-span-4">
+    <div class="flex flex-col items-center text-center">
+      {% if user.profile_image %}
+        <img
+          id="profile-avatar-preview"
+          src="{{ user.profile_image.url }}"
+          alt="{{ user.display_name }}"
+          class="h-24 w-24 rounded-full object-cover ring-4 ring-brand-50"
+        />
+      {% else %}
+        <span class="flex h-24 w-24 items-center justify-center rounded-full bg-navy-800 text-2xl font-extrabold text-white ring-4 ring-brand-50">
+          {{ user.initials }}
+        </span>
+      {% endif %}
+
+      <h2 class="mt-4 text-lg font-extrabold text-navy-950">{{ user.display_name }}</h2>
+      <p class="text-sm text-ink-secondary">@{{ user.username }}</p>
+
+      <div class="mt-3 flex flex-wrap justify-center gap-2">
+        {% include "components/status_badge.html" with text=user.get_role_display tone="info" %}
+        {% if user.is_teacher %}
+          {% if user.is_approved_teacher %}
+            {% include "components/status_badge.html" with text="Approved" tone="success" dot=True %}
+          {% elif user.is_rejected_teacher %}
+            {% include "components/status_badge.html" with text="Rejected" tone="danger" dot=True %}
+          {% else %}
+            {% include "components/status_badge.html" with text="Pending Approval" tone="warning" dot=True %}
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+
+    <dl class="mt-6 space-y-3.5 border-t border-border-subtle pt-5 text-sm">
+      <div>
+        <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Member Since</dt>
+        <dd class="mt-0.5 font-semibold text-navy-900 tabular-nums">{{ user.created_at|date:"F d, Y" }}</dd>
+      </div>
+      <div>
+        <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Email Address (Locked)</dt>
+        <dd class="mt-0.5 truncate font-semibold text-navy-900">{{ user.email }}</dd>
+      </div>
+      <div>
+        <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Phone Number</dt>
+        <dd class="mt-0.5 font-semibold text-navy-900 tabular-nums">{{ user.phone_number|default:"Not provided" }}</dd>
+      </div>
+    </dl>
+  </aside>
+
+  <!-- Right Column: Edit Form -->
+  <section class="ui-card sm:p-8 lg:col-span-8">
+    <h2 class="text-lg font-extrabold text-navy-950">Update Profile Information</h2>
+    <p class="mt-1 text-sm text-ink-secondary">
+      Email and account role are locked for security and cannot be changed here.
+    </p>
+
+    {% if form.non_field_errors %}
+      <div role="alert" class="mt-5 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm text-accent-danger">
+        {% for error in form.non_field_errors %}
+          <p class="font-medium">{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'accounts:profile' %}" enctype="multipart/form-data" class="mt-6 space-y-5" novalidate data-submit-lock data-loading-label="Saving...">
+      {% csrf_token %}
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "components/form_field.html" with field=form.first_name %}
+        {% include "components/form_field.html" with field=form.last_name %}
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "components/form_field.html" with field=form.username %}
+        {% include "components/form_field.html" with field=form.phone_number %}
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <span class="mb-1.5 block text-sm font-semibold text-navy-900">Email Address</span>
+          <input type="email" value="{{ user.email }}" disabled aria-disabled="true" class="block min-h-[44px] w-full cursor-not-allowed rounded-[10px] border border-border-subtle bg-surface-inset px-3.5 py-2.5 text-sm text-ink-secondary" />
+        </div>
+        <div>
+          <span class="mb-1.5 block text-sm font-semibold text-navy-900">Account Role</span>
+          <input type="text" value="{{ user.get_role_display }}" disabled aria-disabled="true" class="block min-h-[44px] w-full cursor-not-allowed rounded-[10px] border border-border-subtle bg-surface-inset px-3.5 py-2.5 text-sm text-ink-secondary" />
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-dashed border-border-strong bg-surface-subtle p-4">
+        <label for="{{ form.profile_image.id_for_label }}" class="mb-2 block text-sm font-semibold text-navy-900">
+          Profile Photo
+        </label>
+        <div class="text-sm">{{ form.profile_image }}</div>
+        {% if form.profile_image.help_text and not form.profile_image.errors %}
+          <p class="mt-2 text-xs text-ink-muted">{{ form.profile_image.help_text }}</p>
+        {% endif %}
+        {% if form.profile_image.errors %}
+          <p class="mt-2 text-xs font-semibold text-accent-danger" role="alert">{{ form.profile_image.errors|join:", " }}</p>
+        {% endif %}
+      </div>
+
+      <div class="flex flex-col gap-3 border-t border-border-subtle pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <a href="{% url 'accounts:dashboard' %}" class="ui-btn-secondary min-h-[44px]">
+          Back to Dashboard
+        </a>
+        <button type="submit" class="ui-btn-primary min-h-[44px] px-6 shadow-sm">
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

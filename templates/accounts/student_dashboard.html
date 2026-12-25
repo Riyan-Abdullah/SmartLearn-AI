@@ -1,0 +1,328 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Student Dashboard — SmartLearn AI{% endblock %}
+{% block page_heading %}Student Dashboard{% endblock %}
+
+{% block content %}
+<!-- Welcome Header & Live Primary Actions -->
+<section class="ui-card sm:p-7">
+  <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex items-center gap-4">
+      {% if user.profile_image %}
+        <img
+          src="{{ user.profile_image.url }}"
+          alt="{{ user.display_name }}"
+          class="h-16 w-16 shrink-0 rounded-full object-cover ring-4 ring-brand-50"
+        />
+      {% else %}
+        <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-navy-800 text-lg font-extrabold text-white ring-4 ring-brand-50">
+          {{ user.initials }}
+        </span>
+      {% endif %}
+      <div class="min-w-0">
+        {% include "components/status_badge.html" with text="Active Student Account" tone="success" dot=True %}
+        <h2 class="mt-2 truncate text-xl font-extrabold tracking-tight text-navy-950 sm:text-2xl">
+          Welcome, {{ user.display_name }}!
+        </h2>
+        <p class="mt-0.5 truncate text-sm text-ink-secondary">
+          {{ user.email }} &middot; @{{ user.username }} &middot; Joined {{ user.created_at|date:"M d, Y" }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2.5">
+      <a href="{% url 'study_agent:hub' %}" class="ui-btn-brand shrink-0">
+        Study Planner Agent
+      </a>
+      <a href="{% url 'academics:student_records' %}" class="ui-btn-primary shrink-0">
+        My Academic Records
+      </a>
+      <a href="{% url 'accounts:profile' %}" class="ui-btn-secondary shrink-0">
+        Edit Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- KPI Summary Strip (Real AcademicRecord + ML Estimate Data Only) -->
+<section class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Academic summary">
+  <article class="ui-card-compact flex flex-col justify-between">
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Estimated Final Grade</p>
+      <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      </span>
+    </div>
+    <div class="mt-2.5">
+      {% if prediction and prediction.grade.available %}
+        <p class="text-3xl font-extrabold text-navy-950 tabular-nums">
+          {{ prediction.grade.predicted_grade }} <span class="text-sm font-semibold text-ink-muted">/ 20</span>
+        </p>
+        <p class="mt-1.5 text-xs font-semibold text-brand-700">
+          ML Estimate &middot; {{ prediction.grade.category.label }} ({{ prediction.grade.category.range }})
+        </p>
+      {% elif latest_record %}
+        <p class="text-sm font-bold text-ink-secondary">Insufficient academic data for prediction.</p>
+        <p class="mt-1 text-xs text-ink-muted">G1 and G2 grades are required</p>
+      {% else %}
+        <p class="text-lg font-bold text-ink-secondary">No estimate yet</p>
+        <p class="mt-1 text-xs text-ink-muted">Awaiting academic record</p>
+      {% endif %}
+    </div>
+  </article>
+
+  <article class="ui-card-compact flex flex-col justify-between">
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">At-Risk Status</p>
+      <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-inset text-navy-800">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </span>
+    </div>
+    <div class="mt-2.5">
+      {% if prediction and prediction.risk.available %}
+        {% if prediction.risk.is_at_risk %}
+          {% include "components/status_badge.html" with text="At Risk" tone="danger" dot=True %}
+        {% else %}
+          {% include "components/status_badge.html" with text="Not At Risk" tone="success" dot=True %}
+        {% endif %}
+        <p class="mt-2 text-xs text-ink-secondary tabular-nums">
+          ML Estimate{% if prediction.risk.risk_probability != None %} ({{ prediction.risk.risk_probability }}% risk prob.){% endif %}
+        </p>
+      {% else %}
+        <p class="text-lg font-bold text-ink-secondary">Not evaluated</p>
+        <p class="mt-1 text-xs text-ink-muted">Requires G1 &amp; G2 data</p>
+      {% endif %}
+    </div>
+  </article>
+
+  <article class="ui-card-compact flex flex-col justify-between">
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Attendance</p>
+      <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-emerald-soft text-accent-emerald">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+      </span>
+    </div>
+    <div class="mt-2.5">
+      {% if latest_record %}
+        <p class="text-3xl font-extrabold text-navy-950 tabular-nums">{{ latest_record.attendance_percentage }}%</p>
+        <p class="mt-1.5 text-xs text-ink-secondary tabular-nums">Absences recorded: {{ latest_record.absences }}</p>
+      {% else %}
+        <p class="text-lg font-bold text-navy-900">{{ attendance_display }}</p>
+        <p class="mt-1 text-xs text-ink-secondary">No record entered yet</p>
+      {% endif %}
+    </div>
+  </article>
+
+  <article class="ui-card-compact flex flex-col justify-between">
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Assignment Score</p>
+      <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-teal-soft text-accent-teal">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      </span>
+    </div>
+    <div class="mt-2.5">
+      {% if latest_record %}
+        <p class="text-3xl font-extrabold text-navy-950 tabular-nums">{{ latest_record.assignment_score }}%</p>
+        <p class="mt-1.5 text-xs text-ink-secondary">
+          {% if latest_record.study_hours_per_week != None %}
+            Study: {{ latest_record.study_hours_per_week }} hrs/week
+          {% else %}
+            Category {{ latest_record.study_time_category }} ({{ latest_record.get_study_time_category_display }})
+          {% endif %}
+        </p>
+      {% else %}
+        <p class="text-lg font-bold text-navy-900">Not available yet</p>
+        <p class="mt-1 text-xs text-ink-secondary tabular-nums">Total quizzes: {{ total_quizzes }}</p>
+      {% endif %}
+    </div>
+  </article>
+</section>
+
+<!-- Live AI & Learning Workspaces (Quick Launch) -->
+<section class="mt-6" aria-label="Live AI workspaces">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <a href="{% url 'handwriting:upload' %}" class="ui-card-interactive group flex items-start gap-4 p-5">
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-teal-soft text-accent-teal transition-colors group-hover:bg-accent-teal group-hover:text-white">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </span>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm font-bold text-navy-950">Handwriting OCR</h3>
+          <span class="ui-badge ui-badge-teal">DL</span>
+        </div>
+        <p class="mt-1 text-xs leading-relaxed text-ink-secondary">Upload a handwritten word image for CRNN transcription.</p>
+      </div>
+    </a>
+
+    <a href="{% url 'genai:hub' %}" class="ui-card-interactive group flex items-start gap-4 p-5">
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10.7l-4.9 3.6L17 20l-5-3.6L7 20l1.9-5.7L4 10.7l6.1-1.9z"/></svg>
+      </span>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm font-bold text-navy-950">AI Learning Studio</h3>
+          <span class="ui-badge ui-badge-info">GenAI</span>
+        </div>
+        <p class="mt-1 text-xs leading-relaxed text-ink-secondary">Notes, MCQs, Explainer (EN/Roman Urdu), Summarizer &amp; Chat.</p>
+      </div>
+    </a>
+
+    <a href="{% url 'study_agent:hub' %}" class="ui-card-interactive group flex items-start gap-4 p-5 sm:col-span-2 lg:col-span-1">
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-white transition-colors group-hover:bg-brand-600">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+      </span>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm font-bold text-navy-950">Study Planner Agent</h3>
+          <span class="ui-badge ui-badge-success">Agent</span>
+        </div>
+        <p class="mt-1 text-xs leading-relaxed text-ink-secondary">Build a personalized daily roadmap from your real records.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Academic Progress Visualization & Latest Record Summary -->
+<section class="mt-6 grid gap-6 lg:grid-cols-12">
+  <div class="ui-card lg:col-span-7">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-base font-bold text-navy-950">Academic Progress Visualization</h3>
+      {% if chart_bars %}
+        {% include "components/status_badge.html" with text="0–20 Grade Scale" tone="info" %}
+      {% else %}
+        {% include "components/status_badge.html" with text="No Data Yet" tone="neutral" %}
+      {% endif %}
+    </div>
+
+    {% if chart_bars %}
+      <div class="mt-6 space-y-5" role="img" aria-label="Grade comparison chart showing actual period grades and estimated final grade">
+        {% for bar in chart_bars %}
+          <div>
+            <div class="mb-1.5 flex items-center justify-between text-sm">
+              <span class="font-semibold text-navy-900">{{ bar.label }}</span>
+              <span class="font-bold text-navy-950 tabular-nums">{{ bar.value }} / 20</span>
+            </div>
+            <div class="h-3.5 w-full overflow-hidden rounded-full bg-surface-muted">
+              <div
+                class="h-full rounded-full transition-all duration-300"
+                style="width: {{ bar.pct }}%; background-color: {{ bar.color }};"
+              ></div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      {% if prediction and prediction.disclaimer %}
+        <div class="mt-5">
+          {% include "components/disclaimer_banner.html" with text=prediction.disclaimer tone="info" %}
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="mt-5">
+        {% include "components/empty_state.html" with title="Your academic progress will appear here" description="No academic records with period grades (G1, G2) have been entered yet. No placeholder charts or simulated grades are shown." icon="doc" %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Latest Record Details -->
+  <div class="ui-card lg:col-span-5">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="text-base font-bold text-navy-950">Latest Academic Record</h3>
+      {% if latest_record %}
+        <a href="{% url 'academics:record_detail' latest_record.pk %}" class="text-xs font-semibold text-brand-700 hover:underline">
+          View Details
+        </a>
+      {% endif %}
+    </div>
+
+    {% if latest_record %}
+      <dl class="mt-4 divide-y divide-border-subtle text-sm">
+        <div class="flex justify-between py-2.5">
+          <dt class="text-ink-secondary">Updated</dt>
+          <dd class="font-semibold text-navy-900 tabular-nums">{{ latest_record.updated_at|date:"M d, Y" }}</dd>
+        </div>
+        <div class="flex justify-between py-2.5">
+          <dt class="text-ink-secondary">Period 1 (G1)</dt>
+          <dd class="font-semibold text-navy-900 tabular-nums">{% if latest_record.first_period_grade != None %}{{ latest_record.first_period_grade }} / 20{% else %}—{% endif %}</dd>
+        </div>
+        <div class="flex justify-between py-2.5">
+          <dt class="text-ink-secondary">Period 2 (G2)</dt>
+          <dd class="font-semibold text-navy-900 tabular-nums">{% if latest_record.second_period_grade != None %}{{ latest_record.second_period_grade }} / 20{% else %}—{% endif %}</dd>
+        </div>
+        <div class="flex justify-between py-2.5">
+          <dt class="text-ink-secondary">Study Time</dt>
+          <dd class="font-semibold text-navy-900">{{ latest_record.get_study_time_category_display }}</dd>
+        </div>
+        {% if latest_record.study_hours_per_week != None %}
+          <div class="flex justify-between py-2.5">
+            <dt class="text-ink-secondary">Study Hours / Week</dt>
+            <dd class="font-semibold text-navy-900 tabular-nums">{{ latest_record.study_hours_per_week }} hrs</dd>
+          </div>
+        {% endif %}
+        <div class="flex justify-between py-2.5">
+          <dt class="text-ink-secondary">Total Records</dt>
+          <dd class="font-semibold text-navy-900 tabular-nums">{{ records_count }}</dd>
+        </div>
+      </dl>
+    {% else %}
+      <ul class="mt-5 space-y-4">
+        <li class="flex items-start gap-3">
+          <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-emerald-soft text-accent-emerald">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <div>
+            <p class="text-sm font-semibold text-navy-900">Student account active</p>
+            <p class="text-xs text-ink-muted tabular-nums">Created {{ user.created_at|date:"M d, Y" }}</p>
+          </div>
+        </li>
+        <li class="rounded-xl bg-surface-subtle p-3.5 text-xs leading-relaxed text-ink-secondary">
+          Once an approved teacher adds your academic record, your attendance, assignment score, and ML estimates will appear here automatically.
+        </li>
+      </ul>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Additional Learning Modules (Live & Planned Status) -->
+<section class="mt-8">
+  <div class="flex items-center justify-between gap-2">
+    <h3 class="text-base font-bold text-navy-950">Learning Modules</h3>
+    <span class="text-xs font-medium text-ink-muted">Live &amp; planned features</span>
+  </div>
+
+  <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {% for action in future_actions %}
+      {% if action.url_name %}
+        <a href="{% url action.url_name %}" class="ui-card-interactive group flex flex-col p-5">
+          <div class="flex items-start justify-between gap-2">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-navy-800 group-hover:text-white">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10.7l-4.9 3.6L17 20l-5-3.6L7 20l1.9-5.7L4 10.7l6.1-1.9z"/></svg>
+            </span>
+            {% include "components/status_badge.html" with text="Live" tone="success" dot=True %}
+          </div>
+          <h4 class="mt-4 text-sm font-bold text-navy-950">{{ action.title }}</h4>
+          <p class="mt-1.5 flex-1 text-xs leading-relaxed text-ink-secondary">{{ action.description }}</p>
+        </a>
+      {% else %}
+        <article class="ui-card-compact flex flex-col">
+          <div class="flex items-start justify-between gap-2">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-inset text-navy-800">
+              {% if action.icon == 'chart' %}
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect width="4" height="7" x="7" y="10" rx="1"/><rect width="4" height="12" x="14" y="5" rx="1"/></svg>
+              {% elif action.icon == 'quiz' %}
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+              {% elif action.icon == 'spark' %}
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z"/><path d="M9 14h6"/><path d="M9 18h3"/></svg>
+              {% else %}
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              {% endif %}
+            </span>
+            {% include "components/status_badge.html" with text="Coming Soon" tone="neutral" %}
+          </div>
+          <h4 class="mt-4 text-sm font-bold text-navy-900">{{ action.title }}</h4>
+          <p class="mt-1.5 flex-1 text-xs leading-relaxed text-ink-secondary">{{ action.description }}</p>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

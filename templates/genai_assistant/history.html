@@ -1,0 +1,55 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}AI History — SmartLearn AI{% endblock %}
+{% block page_heading %}Saved AI History{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <a href="{% url 'genai:hub' %}" class="text-sm font-semibold text-brand-700 hover:underline">&larr; Back to AI Studio</a>
+    <nav class="flex flex-wrap gap-2" aria-label="Filter AI history">
+      <a href="{% url 'genai:history' %}" class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors {% if not feature_filter %}bg-navy-800 text-white{% else %}border border-border-strong bg-white text-ink-secondary hover:bg-surface-muted{% endif %}">All</a>
+      {% for key, label in feature_choices %}
+        <a href="{% url 'genai:history' %}?type={{ key }}" class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors {% if feature_filter == key %}bg-navy-800 text-white{% else %}border border-border-strong bg-white text-ink-secondary hover:bg-surface-muted{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+
+  <section class="ui-card">
+    {% if items %}
+      <div class="overflow-x-auto rounded-xl border border-border-subtle">
+        <table class="ui-table min-w-[680px]">
+          <thead>
+            <tr>
+              <th>Title / Topic</th>
+              <th>Tool</th>
+              <th>Language</th>
+              <th>Created</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+              <tr>
+                <td class="font-bold text-navy-900">{{ item.title }}</td>
+                <td>{% include "components/status_badge.html" with text=item.get_feature_type_display tone="info" %}</td>
+                <td class="text-ink-secondary">{{ item.get_language_display }}</td>
+                <td class="text-ink-secondary tabular-nums">{{ item.created_at|date:"M d, Y H:i" }}</td>
+                <td class="space-x-3 text-right whitespace-nowrap">
+                  <a href="{% url 'genai:detail' item.pk %}" class="font-semibold text-brand-700 hover:underline">View</a>
+                  <form method="post" action="{% url 'genai:delete' item.pk %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" class="font-semibold text-accent-danger hover:underline">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="No saved items yet" description="Notes, MCQs, explanations, and summaries you generate will appear here for easy review." cta_label="Open AI Studio" cta_url="genai:hub" icon="sparkles" %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

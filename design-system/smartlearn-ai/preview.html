@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartLearn AI — Master Design System Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #0B192C; --navy-900: #11243E; --navy-800: #1E3A5F; --navy-700: #274B7A; --navy-600: #335F99;
+      --brand-700: #1D4ED8; --brand-600: #2563EB; --brand-500: #3B82F6; --brand-200: #BFDBFE; --brand-100: #DBEAFE; --brand-50: #EFF6FF;
+      --emerald: #047857; --emerald-soft: #ECFDF5; --emerald-border: #A7F3D0;
+      --teal: #0F766E; --teal-soft: #F0FDFA; --teal-border: #99F6E4;
+      --amber: #B45309; --amber-soft: #FFFBEB; --amber-border: #FDE68A;
+      --danger: #B91C1C; --danger-soft: #FEF2F2; --danger-border: #FECACA;
+      --surface: #FFFFFF; --surface-subtle: #F8FAFC; --surface-muted: #EFF3F8; --surface-inset: #F1F5F9;
+      --border-subtle: #E2E8F0; --border-strong: #CBD5E1;
+      --ink-primary: #0F172A; --ink-secondary: #475569; --ink-muted: #64748B;
+      --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.04);
+      --shadow-card-hover: 0 10px 24px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.04);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; background: var(--surface-subtle); color: var(--ink-primary); -webkit-font-smoothing: antialiased; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 16px 64px; }
+    @media (min-width: 640px) { .container { padding: 36px 24px 72px; } }
+    .hero { background: var(--navy-900); color: #fff; border-radius: 20px; padding: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 6px; background: rgba(59,130,246,.2); border: 1px solid rgba(191,219,254,.35); color: #DBEAFE; border-radius: 9999px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
+    h1 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -0.025em; margin: 10px 0 6px; line-height: 1.15; }
+    .hero p { color: #CBD5E1; font-size: 15px; margin: 0; max-width: 58ch; }
+    .section { margin-top: 28px; }
+    .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); margin: 0 0 12px; }
+    .grid-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .swatch { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-card); }
+    .swatch-color { height: 56px; }
+    .swatch-info { padding: 10px 12px; font-size: 12px; }
+    .swatch-name { font-weight: 700; color: var(--ink-primary); }
+    .swatch-hex { color: var(--ink-muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .card { min-width: 0; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 22px; box-shadow: var(--shadow-card); }
+    .grid-kpi { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 640px) { .grid-kpi { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid-kpi { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); margin: 0; }
+    .kpi-val { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--navy-950); margin: 8px 0 6px; }
+    .kpi-val span { font-size: 14px; font-weight: 600; color: var(--ink-muted); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; border: 1px solid transparent; padding: 3px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .dot { width: 6px; height: 6px; border-radius: 9999px; background: currentColor; }
+    .b-success { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .b-info { background: var(--brand-50); color: var(--brand-700); border-color: var(--brand-200); }
+    .b-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .b-warning { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .b-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .b-neutral { background: var(--surface-inset); color: var(--ink-secondary); border-color: var(--border-strong); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: background-color .15s, border-color .15s; }
+    .btn-primary { background: var(--navy-800); color: #fff; }
+    .btn-primary:hover { background: var(--navy-900); }
+    .btn-brand { background: var(--brand-600); color: #fff; }
+    .btn-brand:hover { background: var(--brand-700); }
+    .btn-secondary { background: #fff; color: var(--navy-900); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-muted); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn:focus-visible, .input:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+    label { display: block; font-size: 14px; font-weight: 600; color: var(--navy-900); margin-bottom: 6px; }
+    .input { width: 100%; min-height: 44px; border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 14px; font-size: 14px; font-family: inherit; color: var(--ink-primary); background: #fff; }
+    .hint { font-size: 12px; color: var(--ink-muted); margin-top: 6px; }
+    .err { font-size: 12px; color: var(--danger); font-weight: 600; margin-top: 6px; }
+    .input-err { border-color: var(--danger); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+    th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); background: var(--surface-subtle); padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); color: var(--ink-primary); font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--surface-muted); }
+    .num { text-align: right; }
+    .empty { border: 2px dashed var(--border-strong); background: var(--surface-subtle); border-radius: 16px; padding: 32px 20px; text-align: center; }
+    .empty h3 { margin: 10px 0 6px; font-size: 16px; font-weight: 700; color: var(--navy-950); }
+    .empty p { margin: 0 auto 16px; font-size: 14px; color: var(--ink-secondary); max-width: 42ch; }
+    .progress-track { height: 10px; background: var(--border-subtle); border-radius: 9999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: var(--brand-600); border-radius: 9999px; }
+    .alert { display: flex; align-items: flex-start; gap: 10px; border-radius: 12px; border: 1px solid; padding: 12px 14px; font-size: 14px; font-weight: 500; }
+    .skel { height: 14px; border-radius: 8px; background: var(--surface-inset); margin-top: 10px; }
+    .foot { margin-top: 32px; font-size: 12px; color: var(--ink-muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">SmartLearn AI · Master Design System v1</span>
+        <h1>Learn Smarter. Achieve More.</h1>
+        <p>Token and component preview generated from UI UX Pro Max + 21st.dev patterns for Django Templates, Tailwind CSS v4, and Vanilla JS. No real student data is shown.</p>
+      </div>
+      <div class="btn-row">
+        <span class="badge b-info" style="background:#1E3A5F;color:#fff;border-color:rgba(255,255,255,.25)">Plus Jakarta Sans</span>
+        <span class="badge b-teal" style="background:rgba(15,118,110,.3);color:#CCFBF1;border-color:rgba(153,246,228,.35)">WCAG 2.1 AA Target</span>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="colors-h">
+      <h2 id="colors-h" class="section-title">Brand &amp; Semantic Color Tokens</h2>
+      <div class="grid-swatches">
+        <div class="swatch"><div class="swatch-color" style="background:#0B192C"></div><div class="swatch-info"><div class="swatch-name">Navy 950</div><div class="swatch-hex">#0B192C</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#11243E"></div><div class="swatch-info"><div class="swatch-name">Navy 900</div><div class="swatch-hex">#11243E</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#1E3A5F"></div><div class="swatch-info"><div class="swatch-name">Navy 800</div><div class="swatch-hex">#1E3A5F</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#2563EB"></div><div class="swatch-info"><div class="swatch-name">Brand 600</div><div class="swatch-hex">#2563EB</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#0F766E"></div><div class="swatch-info"><div class="swatch-name">Teal AI</div><div class="swatch-hex">#0F766E</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#047857"></div><div class="swatch-info"><div class="swatch-name">Emerald</div><div class="swatch-hex">#047857</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B45309"></div><div class="swatch-info"><div class="swatch-name">Amber</div><div class="swatch-hex">#B45309</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B91C1C"></div><div class="swatch-info"><div class="swatch-name">Danger</div><div class="swatch-hex">#B91C1C</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F8FAFC;border-bottom:1px solid #E2E8F0"></div><div class="swatch-info"><div class="swatch-name">Canvas</div><div class="swatch-hex">#F8FAFC</div></div></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="kpi-h">
+      <h2 id="kpi-h" class="section-title">KPI Card Specimens (Specimen Values Only)</h2>
+      <div class="grid-kpi">
+        <article class="card">
+          <p class="kpi-label">Estimated Final Grade</p>
+          <p class="kpi-val">— <span>/ 20</span></p>
+          <span class="badge b-info"><span class="dot"></span>ML Estimate Slot</span>
+        </article>
+        <article class="card">
+          <p class="kpi-label">At-Risk Status</p>
+          <p class="kpi-val" style="font-size:20px;margin:14px 0 10px"><span class="badge b-success"><span class="dot"></span>Not Evaluated</span></p>
+          <span class="hint" style="margin:0">Requires G1 &amp; G2 period grades</span>
+        </article>
+        <article class="card">
+          <p class="kpi-label">Study Plan Progress</p>
+          <p class="kpi-val">0% <span>completed</span></p>
+          <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Study plan progress">
+            <div class="progress-fill" style="width:0%"></div>
+          </div>
+        </article>
+        <article class="card">
+          <p class="kpi-label">Loading Skeleton</p>
+          <div class="skel" style="width:65%;height:28px;margin-top:14px"></div>
+          <div class="skel" style="width:85%"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="card">
+        <h2 class="section-title">Buttons &amp; Semantic Badges</h2>
+        <div class="btn-row" style="margin-bottom:18px">
+          <button type="button" class="btn btn-primary">Primary (Navy)</button>
+          <button type="button" class="btn btn-brand">Action (Blue)</button>
+          <button type="button" class="btn btn-secondary">Secondary</button>
+          <button type="button" class="btn btn-danger">Delete</button>
+        </div>
+        <div class="btn-row">
+          <span class="badge b-success"><span class="dot"></span>Completed</span>
+          <span class="badge b-info"><span class="dot"></span>In Progress</span>
+          <span class="badge b-teal">Roman Urdu</span>
+          <span class="badge b-warning"><span class="dot"></span>Pending Approval</span>
+          <span class="badge b-danger"><span class="dot"></span>At Risk</span>
+          <span class="badge b-neutral">To Do</span>
+        </div>
+        <div style="margin-top:18px;display:grid;gap:10px">
+          <div class="alert b-info" role="status"><span>ML results are historical estimates, not guaranteed outcomes.</span></div>
+          <div class="alert b-warning" role="alert"><span>Handwriting recognition reads single words; it does not grade answers.</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Accessible Form Controls</h2>
+        <div style="margin-bottom:14px">
+          <label for="demo-goal">Study Goal</label>
+          <input id="demo-goal" class="input" type="text" placeholder="e.g., Revise Linear Equations for Friday quiz" />
+          <p class="hint">Visible labels and helper text stay permanently visible.</p>
+        </div>
+        <div>
+          <label for="demo-err">Attendance Percentage (Error Example)</label>
+          <input id="demo-err" class="input input-err" type="text" value="125" aria-invalid="true" aria-describedby="demo-err-msg" />
+          <p id="demo-err-msg" class="err" role="alert">Enter a percentage between 0 and 100.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="card">
+        <h2 class="section-title">Card-Nested Table Pattern</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Module</th><th>Phase</th><th>Status</th><th class="num">Stack</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Landing &amp; Auth</td><td>Ph 1–2</td><td><span class="badge b-success"><span class="dot"></span>Live</span></td><td class="num">Django</td></tr>
+              <tr><td>Academic ML</td><td>Ph 3</td><td><span class="badge b-info"><span class="dot"></span>Live</span></td><td class="num">RF</td></tr>
+              <tr><td>Handwriting OCR</td><td>Ph 4</td><td><span class="badge b-teal"><span class="dot"></span>Live</span></td><td class="num">CRNN</td></tr>
+              <tr><td>GenAI &amp; Agent</td><td>Ph 5–6</td><td><span class="badge b-info"><span class="dot"></span>Live</span></td><td class="num">Gemini</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="empty">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="4" rx="2" />
+          <line x1="16" x2="16" y1="2" y2="6" />
+          <line x1="8" x2="8" y1="2" y2="6" />
+          <line x1="3" x2="21" y1="10" y2="10" />
+        </svg>
+        <h3>Honest Empty State Pattern</h3>
+        <p>No records exist yet. Explain why the space is empty and give the user one clear next action.</p>
+        <button type="button" class="btn btn-primary">Launch Study Planner</button>
+      </div>
+    </section>
+
+    <p class="foot">SmartLearn AI · Design System Preview · Standalone static HTML (no app files modified)</p>
+  </main>
+</body>
+</html>

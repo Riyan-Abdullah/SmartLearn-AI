@@ -1,0 +1,72 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Student Handwriting Submissions — SmartLearn AI{% endblock %}
+{% block page_heading %}Handwriting Submissions{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  {% if not model_status.available %}
+    {% include "components/disclaimer_banner.html" with text=model_status.message tone="warning" %}
+  {% endif %}
+
+  <section class="ui-card">
+    {% include "components/page_header.html" with eyebrow="Phase 4 · Educator Review" title="Authorized Student Submissions" description="Showing handwriting submissions exclusively for students assigned to you via Academic Records. Word recognition does not grade answers." %}
+
+    {% if submissions %}
+      <div class="overflow-x-auto rounded-xl border border-border-subtle">
+        <table class="ui-table min-w-[760px]">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Image</th>
+              <th>Recognized Word</th>
+              <th>Status</th>
+              <th>Submitted</th>
+              <th class="text-right">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for sub in submissions %}
+              <tr>
+                <td>
+                  <p class="font-bold text-navy-900">{{ sub.student.display_name }}</p>
+                  <p class="text-xs text-ink-muted">{{ sub.student.email }}</p>
+                </td>
+                <td>
+                  <img
+                    src="{{ sub.image.url }}"
+                    alt="Submission from {{ sub.student.display_name }}"
+                    class="h-12 w-28 rounded-lg border border-border-subtle bg-white object-contain p-1"
+                  />
+                </td>
+                <td class="font-bold text-navy-950">
+                  {% if sub.processing_status == 'COMPLETED' and sub.recognized_text %}
+                    {{ sub.recognized_text }}
+                  {% else %}
+                    <span class="text-xs font-normal text-ink-muted">—</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if sub.processing_status == 'COMPLETED' %}
+                    {% include "components/status_badge.html" with text="Completed" tone="success" dot=True %}
+                  {% elif sub.processing_status == 'FAILED' %}
+                    {% include "components/status_badge.html" with text="Failed" tone="danger" dot=True %}
+                  {% else %}
+                    {% include "components/status_badge.html" with text=sub.get_processing_status_display tone="neutral" %}
+                  {% endif %}
+                </td>
+                <td class="text-ink-secondary tabular-nums">{{ sub.created_at|date:"M d, Y" }}</td>
+                <td class="text-right">
+                  <a href="{% url 'handwriting:detail' sub.pk %}" class="font-semibold text-brand-700 hover:underline">Review</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="No handwriting submissions yet" description="Once students assigned to your academic records upload handwritten words, they will appear here." icon="pen" %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

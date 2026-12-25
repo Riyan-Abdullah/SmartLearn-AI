@@ -1,0 +1,245 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Teacher Dashboard — SmartLearn AI{% endblock %}
+{% block page_heading %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<!-- Welcome Header & Primary Actions -->
+<section class="ui-card sm:p-7">
+  <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex items-center gap-4">
+      {% if user.profile_image %}
+        <img
+          src="{{ user.profile_image.url }}"
+          alt="{{ user.display_name }}"
+          class="h-16 w-16 shrink-0 rounded-full object-cover ring-4 ring-brand-50"
+        />
+      {% else %}
+        <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-navy-900 text-lg font-extrabold text-white ring-4 ring-brand-50">
+          {{ user.initials }}
+        </span>
+      {% endif %}
+      <div class="min-w-0">
+        {% include "components/status_badge.html" with text=user.get_teacher_approval_status_display tone="success" dot=True %}
+        <h2 class="mt-2 truncate text-xl font-extrabold tracking-tight text-navy-950 sm:text-2xl">
+          Welcome, {{ user.display_name }}!
+        </h2>
+        <p class="mt-0.5 truncate text-sm text-ink-secondary tabular-nums">
+          {{ user.email }} &middot; Registered Students: {{ total_students }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2.5">
+      <a href="{% url 'academics:record_create' %}" class="ui-btn-primary shrink-0">
+        + Add Record
+      </a>
+      <a href="{% url 'academics:teacher_records' %}" class="ui-btn-secondary shrink-0">
+        Manage Records
+      </a>
+      <a href="{% url 'study_agent:hub' %}" class="ui-btn-brand shrink-0">
+        Study Planner Agent
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- KPI Summary Strip -->
+<section class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Classroom summary">
+  {% include "components/kpi_card.html" with label="Assigned Students" value=assigned_students_count meta="Out of total registered cohort" icon="users" tone="brand" %}
+  {% include "components/kpi_card.html" with label="Academic Records" value=records_count meta="Records managed by you" icon="doc" tone="brand" %}
+  {% include "components/kpi_card.html" with label="Flagged At Risk" value=at_risk_count meta="ML estimate (not guaranteed)" icon="shield" tone="danger" %}
+  {% include "components/kpi_card.html" with label="Total Quizzes" value=total_quizzes meta="Quiz module coming soon" icon="check" tone="neutral" %}
+</section>
+
+<!-- Live Educator Shortcuts -->
+<section class="mt-6 grid gap-4 sm:grid-cols-3" aria-label="Educator workspaces">
+  <a href="{% url 'handwriting:teacher_list' %}" class="ui-card-interactive group flex items-center gap-3.5 p-5">
+    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-teal-soft text-accent-teal transition-colors group-hover:bg-accent-teal group-hover:text-white">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    </span>
+    <div class="min-w-0">
+      <p class="text-sm font-bold text-navy-950">Handwriting Review</p>
+      <p class="truncate text-xs text-ink-secondary">Inspect authorized OCR submissions</p>
+    </div>
+  </a>
+  <a href="{% url 'genai:hub' %}" class="ui-card-interactive group flex items-center gap-3.5 p-5">
+    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10.7l-4.9 3.6L17 20l-5-3.6L7 20l1.9-5.7L4 10.7l6.1-1.9z"/></svg>
+    </span>
+    <div class="min-w-0">
+      <p class="text-sm font-bold text-navy-950">AI Learning Studio</p>
+      <p class="truncate text-xs text-ink-secondary">Notes, MCQs &amp; explanations</p>
+    </div>
+  </a>
+  <a href="{% url 'study_agent:hub' %}" class="ui-card-interactive group flex items-center gap-3.5 p-5">
+    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-white transition-colors group-hover:bg-brand-600">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+    </span>
+    <div class="min-w-0">
+      <p class="text-sm font-bold text-navy-950">Study Planner Agent</p>
+      <p class="truncate text-xs text-ink-secondary">Create plans for assigned students</p>
+    </div>
+  </a>
+</section>
+
+<!-- Performance Overview & At-Risk Alerts -->
+<section class="mt-6 grid gap-6 lg:grid-cols-12">
+  <div class="ui-card lg:col-span-6">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="text-base font-bold text-navy-950">Performance Overview</h3>
+      {% include "components/status_badge.html" with text="Evaluated" tone="info" %}
+    </div>
+
+    {% if predicted_count > 0 %}
+      <div class="mt-5 space-y-4">
+        {% for cat in category_overview %}
+          <div>
+            <div class="mb-1.5 flex items-center justify-between text-xs font-semibold">
+              <span class="text-navy-900">{{ cat.label }} <span class="font-normal text-ink-muted">({{ cat.range }} / 20)</span></span>
+              <span class="text-ink-secondary tabular-nums">{{ cat.count }} student{{ cat.count|pluralize }} ({{ cat.pct }}%)</span>
+            </div>
+            <div class="h-3 w-full overflow-hidden rounded-full bg-surface-muted">
+              <div class="h-full rounded-full {{ cat.bar_class }}" style="width: {{ cat.pct }}%;"></div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="mt-5">
+        {% include "components/disclaimer_banner.html" with text="Project-defined performance categories based on ML-estimated G3 scores for each student's latest record." tone="info" %}
+      </div>
+    {% else %}
+      <div class="mt-5">
+        {% include "components/empty_state.html" with title="No evaluated records yet" description="Add student academic records with G1 and G2 grades to view estimated performance distribution." icon="doc" %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="ui-card lg:col-span-6">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="text-base font-bold text-navy-950">Students Flagged At Risk</h3>
+      {% include "components/status_badge.html" with text="ML Estimate" tone="neutral" %}
+    </div>
+
+    {% if at_risk_students %}
+      <ul class="mt-4 divide-y divide-border-subtle">
+        {% for item in at_risk_students %}
+          <li class="flex items-center justify-between gap-3 py-3">
+            <div class="min-w-0">
+              <p class="truncate text-sm font-bold text-navy-900">{{ item.record.student.display_name }}</p>
+              <p class="text-xs text-ink-secondary tabular-nums">
+                Est. G3: {% if item.prediction.grade.available %}{{ item.prediction.grade.predicted_grade }}/20{% else %}—{% endif %}
+                {% if item.prediction.risk.risk_probability != None %}&middot; Risk Prob: {{ item.prediction.risk.risk_probability }}%{% endif %}
+              </p>
+            </div>
+            <a href="{% url 'academics:record_detail' item.record.pk %}" class="shrink-0 rounded-lg border border-accent-danger-border bg-accent-danger-soft px-3 py-1.5 text-xs font-semibold text-accent-danger transition-colors hover:bg-red-100">
+              Review
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="mt-5">
+        {% include "components/empty_state.html" with title="No students currently flagged at risk" description="Records estimated below G3 = 10 by the ML screening pipeline will appear here." icon="doc" %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Recent Academic Record Updates -->
+<section class="ui-card mt-6">
+  <div class="flex items-center justify-between gap-2">
+    <h3 class="text-base font-bold text-navy-950">Recent Academic Record Updates</h3>
+    <a href="{% url 'academics:teacher_records' %}" class="text-xs font-semibold text-brand-700 hover:underline">
+      View All
+    </a>
+  </div>
+
+  {% if recent_records %}
+    <div class="mt-4 overflow-x-auto rounded-xl border border-border-subtle">
+      <table class="ui-table min-w-[680px]">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Updated</th>
+            <th class="text-right">G1 / G2</th>
+            <th class="text-right">Est. G3</th>
+            <th>Risk Status</th>
+            <th class="text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in recent_records %}
+            <tr>
+              <td class="font-bold text-navy-900">{{ item.record.student.display_name }}</td>
+              <td class="text-ink-secondary tabular-nums">{{ item.record.updated_at|date:"M d, Y" }}</td>
+              <td class="text-right text-ink-secondary tabular-nums">
+                {% if item.record.first_period_grade != None %}{{ item.record.first_period_grade }}{% else %}—{% endif %}
+                /
+                {% if item.record.second_period_grade != None %}{{ item.record.second_period_grade }}{% else %}—{% endif %}
+              </td>
+              <td class="text-right font-semibold text-navy-900 tabular-nums">
+                {% if item.prediction.grade.available %}
+                  {{ item.prediction.grade.predicted_grade }} / 20
+                {% else %}
+                  <span class="text-xs font-normal text-ink-muted">Insufficient data</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if item.prediction.risk.available %}
+                  {% if item.prediction.risk.is_at_risk %}
+                    {% include "components/status_badge.html" with text="At Risk" tone="danger" dot=True %}
+                  {% else %}
+                    {% include "components/status_badge.html" with text="Not At Risk" tone="success" dot=True %}
+                  {% endif %}
+                {% else %}
+                  {% include "components/status_badge.html" with text="Pending Data" tone="neutral" %}
+                {% endif %}
+              </td>
+              <td class="space-x-3 text-right whitespace-nowrap">
+                <a href="{% url 'academics:record_detail' item.record.pk %}" class="text-xs font-semibold text-brand-700 hover:underline">View</a>
+                <a href="{% url 'academics:record_edit' item.record.pk %}" class="text-xs font-semibold text-navy-800 hover:underline">Edit</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="mt-4">
+      {% include "components/empty_state.html" with title="No academic records yet" description="Add your first student record to start tracking grades, attendance, and ML estimates." cta_label="+ Add Record" cta_url="academics:record_create" icon="doc" %}
+    </div>
+  {% endif %}
+</section>
+
+<!-- Planned Educator Modules -->
+<section class="mt-8">
+  <div class="flex items-center justify-between gap-2">
+    <h3 class="text-base font-bold text-navy-950">Additional Teaching Modules</h3>
+    <span class="text-xs font-medium text-ink-muted">Planned enhancements</span>
+  </div>
+
+  <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {% for action in future_actions %}
+      <article class="ui-card-compact flex flex-col">
+        <div class="flex items-start justify-between gap-2">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-inset text-navy-800">
+            {% if action.icon == 'users' %}
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            {% elif action.icon == 'plus' %}
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+            {% elif action.icon == 'trend' %}
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+            {% else %}
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect width="4" height="7" x="7" y="10" rx="1"/><rect width="4" height="12" x="14" y="5" rx="1"/></svg>
+            {% endif %}
+          </span>
+          {% include "components/status_badge.html" with text="Coming Soon" tone="neutral" %}
+        </div>
+        <h4 class="mt-4 text-sm font-bold text-navy-900">{{ action.title }}</h4>
+        <p class="mt-1.5 flex-1 text-xs leading-relaxed text-ink-secondary">{{ action.description }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

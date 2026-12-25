@@ -1,0 +1,9 @@
+{
+  "in_channels": 1,
+  "img_height": 64,
+  "num_classes": 79,
+  "cnn_out_channels": 512,
+  "lstm_hidden_size": 256,
+  "lstm_num_layers": 2,
+  "dropout": 0.25
+}

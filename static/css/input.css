@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+/* Explicitly include Django template and JS directories for reliable scanning */
+@source "../../templates/**/*.html";
+@source "../../core/templates/**/*.html";
+@source "../../static/js/**/*.js";
+
+/*
+ * SmartLearn AI Design System Tokens (v1.0)
+ * Based on design-system/smartlearn-ai/MASTER.md & tokens.css
+ * Brand: Deep Navy (#1E3A5F) + Professional Blue (#2563EB) + Clean Slate (#F8FAFC)
+ * Typography: Plus Jakarta Sans
+ */
+@theme {
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Brand Palette: Deep Navy */
+  --color-navy-950: #0B192C;
+  --color-navy-900: #11243E;
+  --color-navy-800: #1E3A5F;
+  --color-navy-700: #274B7A;
+  --color-navy-600: #335F99;
+
+  /* Brand Palette: Professional Blue */
+  --color-brand-700: #1D4ED8;
+  --color-brand-600: #2563EB;
+  --color-brand-500: #3B82F6;
+  --color-brand-200: #BFDBFE;
+  --color-brand-100: #DBEAFE;
+  --color-brand-50: #EFF6FF;
+
+  /* Semantic Status Colors */
+  --color-accent-emerald: #047857;
+  --color-accent-emerald-soft: #ECFDF5;
+  --color-accent-emerald-border: #A7F3D0;
+
+  --color-accent-teal: #0F766E;
+  --color-accent-teal-soft: #F0FDFA;
+  --color-accent-teal-border: #99F6E4;
+
+  --color-accent-amber: #B45309;
+  --color-accent-amber-soft: #FFFBEB;
+  --color-accent-amber-border: #FDE68A;
+
+  --color-accent-danger: #B91C1C;
+  --color-accent-danger-soft: #FEF2F2;
+  --color-accent-danger-border: #FECACA;
+
+  /* Neutral Surfaces & Borders */
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F8FAFC;
+  --color-surface-muted: #EFF3F8;
+  --color-surface-inset: #F1F5F9;
+  --color-border-subtle: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  /* Text Hierarchy */
+  --color-ink-primary: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+
+  /* Elevation Shadows */
+  --shadow-xs: 0 1px 2px rgba(11, 25, 44, 0.05);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 20px 48px rgba(11, 25, 44, 0.14), 0 4px 12px rgba(11, 25, 44, 0.06);
+
+  /* Border Radius */
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base layer defaults */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--color-ink-primary);
+    background-color: var(--color-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Reusable Design System Component Classes */
+@layer components {
+  .ui-card {
+    @apply min-w-0 rounded-2xl border border-border-subtle bg-white p-6 shadow-card;
+  }
+
+  .ui-card-compact {
+    @apply min-w-0 rounded-2xl border border-border-subtle bg-white p-5 shadow-card;
+  }
+
+  .ui-card-interactive {
+    @apply min-w-0 rounded-2xl border border-border-subtle bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-card-hover;
+  }
+
+  .ui-btn-primary {
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] bg-navy-800 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-navy-900 disabled:opacity-50;
+  }
+
+  .ui-btn-brand {
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-brand-700 disabled:opacity-50;
+  }
+
+  .ui-btn-secondary {
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] border border-border-strong bg-white px-4 py-2 text-sm font-semibold text-navy-900 transition-colors duration-150 hover:border-navy-600/50 hover:bg-surface-muted disabled:opacity-50;
+  }
+
+  .ui-btn-ghost {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-[10px] px-3 py-2 text-sm font-semibold text-ink-secondary transition-colors duration-150 hover:bg-surface-muted hover:text-navy-900 disabled:opacity-50;
+  }
+
+  .ui-btn-danger {
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] bg-accent-danger px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-red-800 disabled:opacity-50;
+  }
+
+  .ui-input {
+    @apply min-h-[44px] w-full rounded-[10px] border border-border-strong bg-white px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted transition-colors duration-150 hover:border-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none;
+  }
+
+  .ui-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+  }
+
+  .ui-badge-success {
+    @apply border-accent-emerald-border bg-accent-emerald-soft text-accent-emerald;
+  }
+
+  .ui-badge-info {
+    @apply border-brand-200 bg-brand-50 text-brand-700;
+  }
+
+  .ui-badge-teal {
+    @apply border-accent-teal-border bg-accent-teal-soft text-accent-teal;
+  }
+
+  .ui-badge-warning {
+    @apply border-accent-amber-border bg-accent-amber-soft text-accent-amber;
+  }
+
+  .ui-badge-danger {
+    @apply border-accent-danger-border bg-accent-danger-soft text-accent-danger;
+  }
+
+  .ui-badge-neutral {
+    @apply border-border-strong bg-surface-inset text-ink-secondary;
+  }
+
+  .ui-empty {
+    @apply flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border-strong bg-surface-subtle/70 px-6 py-10 text-center;
+  }
+
+  .ui-skeleton {
+    @apply animate-pulse rounded-lg bg-surface-inset;
+  }
+
+  .ui-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .ui-table thead th {
+    @apply border-b border-border-subtle bg-surface-subtle px-4 py-3 text-[11px] font-bold tracking-wider text-ink-muted uppercase whitespace-nowrap;
+  }
+
+  .ui-table tbody td {
+    @apply border-b border-border-subtle px-4 py-3.5 text-ink-primary align-middle;
+  }
+
+  .ui-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .ui-table tbody tr {
+    @apply transition-colors duration-100 hover:bg-surface-muted/60;
+  }
+}
+
+/* Subtle architectural grid background for hero & CTA surfaces */
+.bg-academic-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 58, 95, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 95, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-academic-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Subtle, reduced-motion-safe reveal (visible by default for SEO, no-JS & full-page capture) */
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle workspace page entrance */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-in {
+  animation: pageFadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Inline spinner for submit-lock feedback */
+@keyframes uiSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ui-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  display: inline-block;
+  animation: uiSpin 0.65s linear infinite;
+}
+
+/* Respect user's reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-page-in,
+  .ui-skeleton,
+  .ui-spinner {
+    animation: none;
+  }
+}
+
+/* Readable academic typography for sanitized AI Markdown output */
+.ai-prose {
+  color: var(--color-ink-primary);
+  line-height: 1.7;
+  font-size: 0.9375rem;
+  max-width: 72ch;
+}
+
+.ai-prose h1 {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--color-navy-950);
+  margin-top: 0.25rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.ai-prose h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin-top: 1.4rem;
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.ai-prose h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-navy-800);
+  margin-top: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.ai-prose p {
+  margin-bottom: 0.75rem;
+}
+
+.ai-prose ul,
+.ai-prose ol {
+  margin-bottom: 0.9rem;
+  padding-left: 1.35rem;
+}
+
+.ai-prose ul {
+  list-style-type: disc;
+}
+
+.ai-prose ol {
+  list-style-type: decimal;
+}
+
+.ai-prose li {
+  margin-bottom: 0.32rem;
+}
+
+.ai-prose strong {
+  font-weight: 700;
+  color: var(--color-navy-950);
+}
+
+.ai-prose code {
+  background-color: var(--color-surface-inset);
+  color: var(--color-navy-900);
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.875em;
+}
+
+.ai-prose pre {
+  background-color: var(--color-navy-950);
+  color: #f1f5f9;
+  padding: 1rem 1.1rem;
+  border-radius: 0.85rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.ai-prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.ai-prose blockquote {
+  border-left: 3px solid var(--color-brand-600);
+  background-color: var(--color-brand-50);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.6rem 0.6rem 0;
+  margin-bottom: 0.9rem;
+  color: var(--color-navy-900);
+}
+
+.ai-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.ai-prose th,
+.ai-prose td {
+  border: 1px solid var(--color-border-subtle);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+
+.ai-prose th {
+  background-color: var(--color-surface-subtle);
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
