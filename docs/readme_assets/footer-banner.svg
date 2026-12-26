@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="1200" height="110" role="img" aria-label="SmartLearn AI Footer Banner">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#090711"/>
+      <stop offset="50%" stop-color="#191329"/>
+      <stop offset="100%" stop-color="#090711"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="110" rx="16" fill="url(#fbg)" stroke="#302641" stroke-width="1.5"/>
+  <text x="600" y="48" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Inter, sans-serif" font-size="22" font-weight="800">SmartLearn <tspan fill="#C084FC">AI</tspan> — Learn Smarter. Think Bigger. Go Beyond.</text>
+  <text x="600" y="76" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, sans-serif" font-size="13">Python &middot; Django 6.1 &middot; Scikit-learn &middot; PyTorch CRNN &middot; Google Gemini 2.5 Flash &middot; Tailwind CSS v4 &middot; Three.js &middot; Chart.js</text>
+</svg>
