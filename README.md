@@ -1,6 +1,10 @@
 <div align="center">
 
-![SmartLearn AI Hero Banner](docs/readme_assets/hero-banner.svg)
+![SmartLearn AI 3D Hero Banner](docs/readme_assets/hero-banner.png)
+
+<h1>SmartLearn AI</h1>
+
+<p><strong>Full-Stack Dark 3D EdTech Platform — EDA, Classical ML, PyTorch CRNN, Google Gemini &amp; 6-Tool Agentic Study Planning</strong></p>
 
 <br/>
 
@@ -80,40 +84,34 @@
 
 ## Live App Showcase
 
-<div align="center">
-
-![SmartLearn AI 3D Midnight Purple Hero & Interactive Cursor-Tracking Robot](docs/readme_assets/screen-landing-3d.png)
-
-*Landing Page — Interactive Three.js PBR 3D Robot Buddy with real-time cursor & touch gaze tracking.*
-
-</div>
-
-<br/>
-
 <table>
   <tr>
+    <td width="50%" align="center">
+      <strong>Public Landing Page (Navbar + 3D Robot Stage)</strong><br/>
+      <img src="docs/readme_assets/screen-landing-3d.png" alt="SmartLearn AI Landing Page with Floating Navbar and 3D Robot"/>
+    </td>
     <td width="50%" align="center">
       <strong>Student Dashboard &amp; Chart.js Progress Graph</strong><br/>
       <img src="docs/readme_assets/screen-student-dashboard.png" alt="Student Dashboard with ML Prediction KPIs and Interactive Progress Graph"/>
     </td>
+  </tr>
+  <tr>
     <td width="50%" align="center">
       <strong>Teacher Command Dashboard &amp; Cohort Analytics</strong><br/>
       <img src="docs/readme_assets/screen-teacher-dashboard.png" alt="Teacher Dashboard with Cohort Risk Overview and Record Management"/>
     </td>
-  </tr>
-  <tr>
     <td width="50%" align="center">
       <strong>Admin Control Center &amp; Teacher Approval Queue</strong><br/>
       <img src="docs/readme_assets/screen-admin-dashboard.png" alt="Admin Dashboard with Platform Metrics and Teacher Approval Queue"/>
     </td>
+  </tr>
+  <tr>
     <td width="50%" align="center">
       <strong>Generative AI Learning Studio (5 Study Tools)</strong><br/>
       <img src="docs/readme_assets/screen-genai-studio.png" alt="Generative AI Studio Hub with 3D Torus Knot Emblem"/>
     </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <strong>6-Tool Agentic AI Study Planner &amp; Auditable Execution Trace</strong><br/>
+    <td width="50%" align="center">
+      <strong>6-Tool Agentic AI Study Planner &amp; 3D Engine</strong><br/>
       <img src="docs/readme_assets/screen-agent-workspace.png" alt="Agentic AI Study Planner Workspace with 3D Orbital Engine"/>
     </td>
   </tr>
