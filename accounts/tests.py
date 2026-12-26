@@ -332,3 +332,110 @@ class AuthenticationAndRBACTests(TestCase):
             self.client.get(self.profile_url),
             f"{self.login_url}?next={self.profile_url}",
         )
+
+    # 16. Login page includes Forgot Password link and direct password change works
+    def test_forgot_password_link_and_reset_flow(self):
+        student = self._create_student(username="reset_user", email="reset@smartlearn.edu")
+        login_page = self.client.get(self.login_url)
+        self.assertEqual(login_page.status_code, 200)
+        forgot_url = reverse("accounts:password_reset")
+        self.assertContains(login_page, forgot_url)
+
+        reset_page = self.client.get(forgot_url)
+        self.assertEqual(reset_page.status_code, 200)
+
+        # Mismatched passwords are rejected
+        bad_post = self.client.post(
+            forgot_url,
+            {
+                "identifier": "reset@smartlearn.edu",
+                "new_password1": "BrandNewPassword!2026",
+                "new_password2": "DifferentPassword!2026",
+            },
+        )
+        self.assertEqual(bad_post.status_code, 200)
+        self.assertIn("new_password2", bad_post.context["form"].errors)
+
+        # Unknown account is rejected
+        missing_post = self.client.post(
+            forgot_url,
+            {
+                "identifier": "unknown_user@smartlearn.edu",
+                "new_password1": "BrandNewPassword!2026",
+                "new_password2": "BrandNewPassword!2026",
+            },
+        )
+        self.assertEqual(missing_post.status_code, 200)
+        self.assertIn("identifier", missing_post.context["form"].errors)
+
+        # Valid direct password update works and hashes password
+        new_password = "BrandNewPassword!2026"
+        good_post = self.client.post(
+            forgot_url,
+            {
+                "identifier": "reset_user",
+                "new_password1": new_password,
+                "new_password2": new_password,
+            },
+        )
+        self.assertRedirects(good_post, self.login_url)
+        student.refresh_from_db()
+        self.assertTrue(student.check_password(new_password))
+
+        # Verify student can immediately log in with new password
+        login_ok = self.client.post(
+            self.login_url,
+            {"identifier": "reset@smartlearn.edu", "password": new_password},
+        )
+        self.assertRedirects(login_ok, self.student_dashboard_url)
+
+    # 17. Admin/superuser login routes to Admin Dashboard instead of Student Dashboard
+    def test_admin_user_redirects_to_admin_portal_not_student_dashboard(self):
+        admin_user = CustomUser.objects.create_superuser(
+            username="admin_qa",
+            email="admin_qa@smartlearn.edu",
+            password=self.strong_password,
+        )
+        admin_dashboard_url = reverse("accounts:admin_dashboard")
+
+        response = self.client.post(
+            self.login_url,
+            {"identifier": "admin_qa", "password": self.strong_password},
+        )
+        self.assertRedirects(response, admin_dashboard_url)
+
+        self.client.force_login(admin_user)
+        dash_response = self.client.get(reverse("accounts:dashboard"))
+        self.assertRedirects(dash_response, admin_dashboard_url)
+
+        student_dash_response = self.client.get(self.student_dashboard_url)
+        self.assertRedirects(student_dash_response, admin_dashboard_url)
+
+        admin_page = self.client.get(admin_dashboard_url)
+        self.assertEqual(admin_page.status_code, 200)
+        self.assertContains(admin_page, "Admin Control Center")
+
+        # Ordinary students cannot access Admin Dashboard or approve teachers
+        pending_teacher = self._create_teacher(approved=False)
+        student = self._create_student(username="non_admin_s", email="non_admin_s@smartlearn.edu")
+        self.client.force_login(student)
+        self.assertEqual(self.client.get(admin_dashboard_url).status_code, 403)
+        self.assertEqual(
+            self.client.post(
+                reverse("accounts:admin_teacher_decision", kwargs={"pk": pending_teacher.pk}),
+                {"decision": "APPROVE"},
+            ).status_code,
+            403,
+        )
+        pending_teacher.refresh_from_db()
+        self.assertFalse(pending_teacher.is_approved_teacher)
+
+        # Admin can approve pending teacher directly from Admin Dashboard
+        self.client.force_login(admin_user)
+        approve_resp = self.client.post(
+            reverse("accounts:admin_teacher_decision", kwargs={"pk": pending_teacher.pk}),
+            {"decision": "APPROVE"},
+        )
+        self.assertRedirects(approve_resp, admin_dashboard_url)
+        pending_teacher.refresh_from_db()
+        self.assertTrue(pending_teacher.is_approved_teacher)

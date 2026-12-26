@@ -1,17 +1,17 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="SmartLearn AI is an intelligent education platform designed to personalize learning, analyze academic performance, and help students and educators succeed."
+    content="SmartLearn AI is an intelligent 3D AI education platform integrating EDA, Machine Learning, Deep Learning CRNN handwriting recognition, Generative AI, and Agentic Study Planning."
   />
-  <title>{% block title %}SmartLearn AI — Learn Smarter. Achieve More.{% endblock %}</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Cpath d='M25 14v5M7 14l9-4.5L25 14l-9 4.5z' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <title>{% block title %}SmartLearn AI — Learn Smarter. Think Bigger. Go Beyond.{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236D28D9'/%3E%3Cstop offset='1' stop-color='%238B5CF6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M25 14v5M7 14l9-4.5L25 14l-9 4.5z' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Plus Jakarta Sans (SmartLearn AI Design System) -->
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -20,27 +20,33 @@
   />
 
   <!-- Compiled Local Tailwind CSS v4 Stylesheet -->
-  <link rel="stylesheet" href="{% static 'css/output.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/output.css' %}?v=3" />
+  {% block extra_head %}{% endblock %}
 </head>
-<body class="flex min-h-screen flex-col bg-white text-ink-primary antialiased">
-  <!-- Accessible skip link for keyboard users -->
+<body class="relative flex min-h-screen flex-col bg-canvas text-ink-primary antialiased selection:bg-violet-primary/35 selection:text-white">
+  <div
+    id="sl-ambient-3d"
+    data-3d-preset="{% if request.resolver_match.url_name == 'home' %}home{% else %}auth{% endif %}"
+    class="pointer-events-none fixed inset-0 z-0"
+    aria-hidden="true"
+  ></div>
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-purple-deep focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
   >
     Skip to main content
   </a>
 
   {% include "components/navbar.html" %}
 
-  <main id="main-content" class="flex-1">
+  <main id="main-content" class="relative z-10 flex-1">
     {% block content %}{% endblock %}
   </main>
 
   {% include "components/footer.html" %}
 
-  <!-- Lightweight Vanilla JavaScript -->
-  <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/main.js' %}?v=4" defer></script>
+  <script type="module" src="{% static 'js/ambient-3d.js' %}?v=1"></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>

@@ -9,8 +9,8 @@
   <section class="ui-card">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="min-w-0">
-        <p class="text-[11px] font-bold tracking-wider text-brand-700 uppercase">Record #{{ record.pk }}</p>
-        <h2 class="mt-1 truncate text-2xl font-extrabold tracking-tight text-navy-950">{{ record.student.display_name }}</h2>
+        <p class="text-[11px] font-bold tracking-wider text-lavender uppercase">Record #{{ record.pk }}</p>
+        <h2 class="mt-1 truncate text-2xl font-extrabold tracking-tight text-ink-primary">{{ record.student.display_name }}</h2>
         <p class="mt-0.5 text-sm text-ink-secondary tabular-nums">
           Recorded by {{ record.teacher.display_name|default:"Admin" }} &middot; Updated {{ record.updated_at|date:"M d, Y \a\t H:i" }}
         </p>
@@ -19,6 +19,19 @@
         {% if user.is_approved_teacher and record.teacher_id == user.pk %}
           <a href="{% url 'academics:record_edit' record.pk %}" class="ui-btn-primary">Edit Record</a>
           <a href="{% url 'academics:teacher_records' %}" class="ui-btn-secondary">All Records</a>
+          <form
+            method="post"
+            action="{% url 'academics:record_delete' record.pk %}"
+            onsubmit="return confirm('Delete this academic record for {{ record.student.display_name|escapejs }}? This cannot be undone.');"
+          >
+            {% csrf_token %}
+            <button
+              type="submit"
+              class="inline-flex min-h-[42px] items-center rounded-[10px] border border-accent-danger-border bg-accent-danger-soft px-4 py-2 text-sm font-semibold text-rose-300 transition-colors hover:bg-rose-500/20"
+            >
+              Delete Record
+            </button>
+          </form>
         {% else %}
           <a href="{% url 'academics:student_records' %}" class="ui-btn-secondary">Back to My Records</a>
         {% endif %}
@@ -27,10 +40,10 @@
   </section>
 
   <!-- ML Estimate Spotlight -->
-  <section class="ui-card border-brand-200">
+  <section class="ui-card border-violet-primary/35">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
-        <h3 class="text-base font-bold text-navy-950">Machine Learning Estimate</h3>
+        <h3 class="text-base font-bold text-ink-primary">Machine Learning Estimate</h3>
         <p class="mt-0.5 text-xs text-ink-muted">Historical UCI Math Random Forest pipelines — clearly separated from actual grades.</p>
       </div>
       {% include "components/status_badge.html" with text="Estimate Only — Not Guaranteed" tone="info" %}
@@ -38,21 +51,21 @@
 
     {% if prediction.available %}
       <div class="mt-5 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-xl border border-border-subtle bg-surface-subtle p-5">
+        <div class="rounded-xl border border-border-subtle bg-bg-secondary p-5">
           <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Estimated Final Grade (G3)</p>
-          <p class="mt-2 text-3xl font-extrabold text-navy-950 tabular-nums">
+          <p class="mt-2 text-3xl font-extrabold text-ink-primary tabular-nums">
             {{ prediction.grade.predicted_grade }} <span class="text-sm font-semibold text-ink-muted">/ 20</span>
           </p>
           <p class="mt-1.5 text-xs text-ink-secondary">Model: {{ prediction.grade.model_name }}</p>
         </div>
 
-        <div class="rounded-xl border border-border-subtle bg-surface-subtle p-5">
+        <div class="rounded-xl border border-border-subtle bg-bg-secondary p-5">
           <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Performance Category</p>
-          <p class="mt-2 text-2xl font-extrabold text-navy-900">{{ prediction.grade.category.label }}</p>
+          <p class="mt-2 text-2xl font-extrabold text-lavender">{{ prediction.grade.category.label }}</p>
           <p class="mt-1.5 text-xs text-ink-secondary tabular-nums">Project range: {{ prediction.grade.category.range }} / 20</p>
         </div>
 
-        <div class="rounded-xl border border-border-subtle bg-surface-subtle p-5">
+        <div class="rounded-xl border border-border-subtle bg-bg-secondary p-5">
           <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">At-Risk Estimate</p>
           <div class="mt-2.5">
             {% if prediction.risk.is_at_risk %}
@@ -63,8 +76,8 @@
           </div>
           {% if prediction.risk.risk_probability != None %}
             <p class="mt-2 text-xs text-ink-secondary tabular-nums">Risk probability: {{ prediction.risk.risk_probability }}%</p>
-            <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-border-subtle">
-              <div class="h-full rounded-full {% if prediction.risk.is_at_risk %}bg-accent-danger{% else %}bg-accent-emerald{% endif %}" style="width: {{ prediction.risk.risk_probability }}%;"></div>
+            <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-bg-elevated">
+              <div class="h-full rounded-full {% if prediction.risk.is_at_risk %}bg-rose-500{% else %}bg-emerald-500{% endif %}" style="width: {{ prediction.risk.risk_probability }}%;"></div>
             </div>
           {% endif %}
         </div>
@@ -84,56 +97,56 @@
   <section class="grid gap-6 md:grid-cols-2">
     <div class="ui-card">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-navy-950">Model Input Features</h3>
+        <h3 class="text-base font-bold text-ink-primary">Model Input Features</h3>
         {% include "components/status_badge.html" with text="UCI Schema" tone="neutral" %}
       </div>
       <dl class="mt-4 divide-y divide-border-subtle text-sm">
         <div class="flex justify-between py-2.5">
           <dt class="text-ink-secondary">Study Time Category</dt>
-          <dd class="font-semibold text-navy-900 tabular-nums">{{ record.study_time_category }} — {{ record.get_study_time_category_display }}</dd>
+          <dd class="font-semibold text-ink-primary tabular-nums">{{ record.study_time_category }} — {{ record.get_study_time_category_display }}</dd>
         </div>
         <div class="flex justify-between py-2.5">
           <dt class="text-ink-secondary">Past Class Failures</dt>
-          <dd class="font-semibold text-navy-900 tabular-nums">{{ record.past_failures }}</dd>
+          <dd class="font-semibold text-ink-primary tabular-nums">{{ record.past_failures }}</dd>
         </div>
         <div class="flex justify-between py-2.5">
           <dt class="text-ink-secondary">Absences</dt>
-          <dd class="font-semibold text-navy-900 tabular-nums">{{ record.absences }}</dd>
+          <dd class="font-semibold text-ink-primary tabular-nums">{{ record.absences }}</dd>
         </div>
         <div class="flex justify-between py-2.5">
           <dt class="text-ink-secondary">First Period Grade (G1)</dt>
-          <dd class="font-semibold text-navy-900 tabular-nums">{% if record.first_period_grade != None %}{{ record.first_period_grade }} / 20{% else %}Not entered{% endif %}</dd>
+          <dd class="font-semibold text-ink-primary tabular-nums">{% if record.first_period_grade != None %}{{ record.first_period_grade }} / 20{% else %}Not entered{% endif %}</dd>
         </div>
         <div class="flex justify-between py-2.5">
           <dt class="text-ink-secondary">Second Period Grade (G2)</dt>
-          <dd class="font-semibold text-navy-900 tabular-nums">{% if record.second_period_grade != None %}{{ record.second_period_grade }} / 20{% else %}Not entered{% endif %}</dd>
+          <dd class="font-semibold text-ink-primary tabular-nums">{% if record.second_period_grade != None %}{{ record.second_period_grade }} / 20{% else %}Not entered{% endif %}</dd>
         </div>
       </dl>
     </div>
 
     <div class="ui-card">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-navy-950">Institutional Metrics</h3>
+        <h3 class="text-base font-bold text-ink-primary">Institutional Metrics</h3>
         {% include "components/status_badge.html" with text="Not Passed to ML" tone="neutral" %}
       </div>
       <p class="mt-1 text-xs text-ink-muted">Stored for dashboards and future retraining — excluded from UCI-trained inference.</p>
       <dl class="mt-4 divide-y divide-border-subtle text-sm">
         <div class="flex justify-between py-2.5">
           <dt class="text-ink-secondary">Attendance Percentage</dt>
-          <dd class="font-semibold text-navy-900 tabular-nums">{{ record.attendance_percentage }}%</dd>
+          <dd class="font-semibold text-ink-primary tabular-nums">{{ record.attendance_percentage }}%</dd>
         </div>
         <div class="flex justify-between py-2.5">
           <dt class="text-ink-secondary">Assignment Score</dt>
-          <dd class="font-semibold text-navy-900 tabular-nums">{{ record.assignment_score }}%</dd>
+          <dd class="font-semibold text-ink-primary tabular-nums">{{ record.assignment_score }}%</dd>
         </div>
         <div class="flex justify-between py-2.5">
           <dt class="text-ink-secondary">Study Hours / Week</dt>
-          <dd class="font-semibold text-navy-900 tabular-nums">{% if record.study_hours_per_week != None %}{{ record.study_hours_per_week }} hrs{% else %}Not entered{% endif %}</dd>
+          <dd class="font-semibold text-ink-primary tabular-nums">{% if record.study_hours_per_week != None %}{{ record.study_hours_per_week }} hrs{% else %}Not entered{% endif %}</dd>
         </div>
       </dl>
       {% if record.notes %}
-        <div class="mt-4 rounded-xl border border-border-subtle bg-surface-subtle p-4 text-xs text-ink-secondary">
-          <p class="font-bold text-navy-900">Teacher Notes</p>
+        <div class="mt-4 rounded-xl border border-border-subtle bg-bg-secondary p-4 text-xs text-ink-secondary">
+          <p class="font-bold text-ink-primary">Teacher Notes</p>
           <p class="mt-1 whitespace-pre-line leading-relaxed">{{ record.notes }}</p>
         </div>
       {% endif %}

@@ -7,19 +7,19 @@
 {% block content %}
 <div class="space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-2">
-    <a href="{% url 'genai:hub' %}" class="text-sm font-semibold text-brand-700 hover:underline">&larr; Back to AI Studio</a>
+    <a href="{% url 'genai:hub' %}" class="text-sm font-semibold text-lavender hover:text-magenta hover:underline">&larr; Back to AI Studio</a>
     {% include "components/status_badge.html" with text="100 – 12,000 characters" tone="neutral" %}
   </div>
 
   <section class="ui-card sm:p-8">
-    <p class="text-[11px] font-bold tracking-wider text-brand-700 uppercase">Generative AI Tool</p>
-    <h2 class="mt-1 text-xl font-extrabold text-navy-950">Summarize Study Material</h2>
+    <p class="text-[11px] font-bold tracking-wider text-lavender uppercase">Generative AI Tool</p>
+    <h2 class="mt-1 text-xl font-extrabold text-ink-primary">Summarize Study Material</h2>
     <p class="mt-1 text-sm text-ink-secondary">
       Paste lecture notes, textbook paragraphs, or article excerpts to produce a concise summary based solely on your text.
     </p>
 
     {% if error_message %}
-      <div role="alert" class="mt-5 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm font-medium text-accent-danger">
+      <div role="alert" class="mt-5 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm font-medium text-rose-200">
         {{ error_message }}
       </div>
     {% endif %}
@@ -34,14 +34,14 @@
 
       <div class="space-y-1.5">
         <div class="flex items-center justify-between gap-2">
-          <label for="{{ form.source_text.id_for_label }}" class="block text-sm font-semibold text-navy-900">
-            {{ form.source_text.label }} <span class="text-accent-danger" aria-hidden="true">*</span>
+          <label for="{{ form.source_text.id_for_label }}" class="block text-sm font-semibold text-ink-primary">
+            {{ form.source_text.label }} <span class="text-rose-400" aria-hidden="true">*</span>
           </label>
           <span id="summarizer-char-count" class="text-xs font-medium text-ink-muted tabular-nums">0 / 12,000 chars</span>
         </div>
         {{ form.source_text }}
         {% if form.source_text.errors %}
-          <p class="text-xs font-semibold text-accent-danger" role="alert">{{ form.source_text.errors|join:", " }}</p>
+          <p class="text-xs font-semibold text-rose-400" role="alert">{{ form.source_text.errors|join:", " }}</p>
         {% endif %}
       </div>
 
@@ -52,14 +52,14 @@
   </section>
 
   {% if generated %}
-    <section class="ui-card border-brand-200 sm:p-8">
+    <section class="ui-card border-violet-primary/35 sm:p-8">
       <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
         <div class="min-w-0">
-          <p class="text-[11px] font-bold tracking-wider text-brand-700 uppercase">Summary &middot; {{ generated.get_language_display }}</p>
-          <h3 class="mt-0.5 text-lg font-extrabold text-navy-950">{{ generated.title }}</h3>
+          <p class="text-[11px] font-bold tracking-wider text-lavender uppercase">Summary &middot; {{ generated.get_language_display }}</p>
+          <h3 class="mt-0.5 text-lg font-extrabold text-ink-primary">{{ generated.title }}</h3>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" data-copy-target="summary-output-body" class="ui-btn-ghost min-h-[36px] border border-border-subtle px-3 py-1.5 text-xs">
+          <button type="button" data-copy-target="summary-output-body" class="ui-btn-ghost min-h-[36px] border border-border-default px-3 py-1.5 text-xs">
             <span data-copy-label>Copy</span>
           </button>
           <a href="{% url 'genai:detail' generated.pk %}" class="ui-btn-secondary min-h-[36px] px-3 py-1.5 text-xs">Saved View</a>

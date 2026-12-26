@@ -7,19 +7,19 @@
 {% block content %}
 <div class="space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-2">
-    <a href="{% url 'genai:hub' %}" class="text-sm font-semibold text-brand-700 hover:underline">&larr; Back to AI Studio</a>
+    <a href="{% url 'genai:hub' %}" class="text-sm font-semibold text-lavender hover:text-magenta hover:underline">&larr; Back to AI Studio</a>
     {% include "components/status_badge.html" with text=provider_status.model_name|default:"Unconfigured" tone="neutral" %}
   </div>
 
   <section class="ui-card sm:p-8">
-    <p class="text-[11px] font-bold tracking-wider text-brand-700 uppercase">Generative AI Tool</p>
-    <h2 class="mt-1 text-xl font-extrabold text-navy-950">Generate Structured Study Notes</h2>
+    <p class="text-[11px] font-bold tracking-wider text-lavender uppercase">Generative AI Tool</p>
+    <h2 class="mt-1 text-xl font-extrabold text-ink-primary">Generate Structured Study Notes</h2>
     <p class="mt-1 text-sm text-ink-secondary">
       Enter a topic to generate organized notes with headings, key definitions, worked examples, and exam revision tips.
     </p>
 
     {% if error_message %}
-      <div role="alert" class="mt-5 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm font-medium text-accent-danger">
+      <div role="alert" class="mt-5 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm font-medium text-rose-200">
         {{ error_message }}
       </div>
     {% endif %}
@@ -39,14 +39,14 @@
   </section>
 
   {% if generated %}
-    <section class="ui-card border-brand-200 sm:p-8">
+    <section class="ui-card border-violet-primary/35 sm:p-8">
       <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
         <div class="min-w-0">
-          <p class="text-[11px] font-bold tracking-wider text-brand-700 uppercase">Generated Notes &middot; {{ generated.get_language_display }}</p>
-          <h3 class="mt-0.5 text-lg font-extrabold text-navy-950">{{ generated.title }}</h3>
+          <p class="text-[11px] font-bold tracking-wider text-lavender uppercase">Generated Notes &middot; {{ generated.get_language_display }}</p>
+          <h3 class="mt-0.5 text-lg font-extrabold text-ink-primary">{{ generated.title }}</h3>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" data-copy-target="notes-output-body" class="ui-btn-ghost min-h-[36px] border border-border-subtle px-3 py-1.5 text-xs">
+          <button type="button" data-copy-target="notes-output-body" class="ui-btn-ghost min-h-[36px] border border-border-default px-3 py-1.5 text-xs">
             <span data-copy-label>Copy</span>
           </button>
           <a href="{% url 'genai:detail' generated.pk %}" class="ui-btn-secondary min-h-[36px] px-3 py-1.5 text-xs">Saved View</a>

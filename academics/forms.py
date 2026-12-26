@@ -19,9 +19,12 @@ class AcademicRecordForm(forms.ModelForm):
     """Form used by approved teachers to enter or update student academic records."""
 
     student = forms.ModelChoiceField(
-        queryset=User.objects.filter(role="STUDENT", is_active=True).order_by(
-            "first_name", "last_name", "username"
-        ),
+        queryset=User.objects.filter(
+            role="STUDENT",
+            is_active=True,
+            is_staff=False,
+            is_superuser=False,
+        ).order_by("first_name", "last_name", "username"),
         label="Student",
         empty_label="Select a student...",
         widget=forms.Select(attrs={"class": INPUT_CLASSES}),

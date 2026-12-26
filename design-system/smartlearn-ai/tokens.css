@@ -1,171 +1,66 @@
 /*
- * SmartLearn AI — Proposed Tailwind CSS v4 Design Tokens
- * DESIGN-SYSTEM-ONLY PROPOSAL (do not import until implementation approval).
- *
- * Compatible with existing static/css/input.css (@tailwindcss/cli v4.3.5).
- * Preserves Deep Navy (#1E3A5F), Professional Blue (#2563EB),
- * Background (#F8FAFC), and Plus Jakarta Sans typography.
+ * SmartLearn AI — Official Midnight Purple + Violet Design Tokens (Dark Theme Only)
+ * Tailwind CSS v4 (@tailwindcss/cli v4.3.5)
  */
 
-@import "tailwindcss";
-
-@source "../../templates/**/*.html";
-@source "../../core/templates/**/*.html";
-@source "../../static/js/**/*.js";
-
 @theme {
-  /* === Typography === */
+  /* Typography */
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  /* === Brand Palette: Deep Navy === */
-  --color-navy-950: #0B192C;
-  --color-navy-900: #11243E;
-  --color-navy-800: #1E3A5F;
-  --color-navy-700: #274B7A;
-  --color-navy-600: #335F99;
+  /* Official Midnight Purple Surfaces */
+  --color-canvas: #090711;
+  --color-bg-secondary: #110D1D;
+  --color-card: #191329;
+  --color-elevated: #211936;
 
-  /* === Brand Palette: Professional Blue === */
-  --color-brand-700: #1D4ED8;
-  --color-brand-600: #2563EB;
-  --color-brand-500: #3B82F6;
-  --color-brand-200: #BFDBFE;
-  --color-brand-100: #DBEAFE;
-  --color-brand-50: #EFF6FF;
+  /* Official Brand Colors (Violet / Deep Purple / Lavender / Magenta) */
+  --color-violet-primary: #8B5CF6;
+  --color-purple-deep: #6D28D9;
+  --color-lavender: #C084FC;
+  --color-magenta: #E879F9;
 
-  /* === Semantic Colors === */
-  --color-accent-emerald: #047857;
-  --color-accent-emerald-soft: #ECFDF5;
-  --color-accent-emerald-border: #A7F3D0;
+  /* Brand Utility Scale (mapped to Violet/Purple — zero blue primary) */
+  --color-brand-700: #6D28D9;
+  --color-brand-600: #8B5CF6;
+  --color-brand-500: #C084FC;
+  --color-brand-400: #E879F9;
+  --color-brand-200: #5B21B6;
+  --color-brand-100: #3B2864;
+  --color-brand-50: #231842;
 
-  --color-accent-teal: #0F766E;
-  --color-accent-teal-soft: #F0FDFA;
-  --color-accent-teal-border: #99F6E4;
+  /* Semantic Status Colors (Dark Theme Accessible Contrast) */
+  --color-accent-emerald: #34D399;
+  --color-accent-emerald-soft: rgba(16, 185, 129, 0.14);
+  --color-accent-emerald-border: rgba(52, 211, 153, 0.35);
 
-  --color-accent-amber: #B45309;
-  --color-accent-amber-soft: #FFFBEB;
-  --color-accent-amber-border: #FDE68A;
+  --color-accent-teal: #C084FC;
+  --color-accent-teal-soft: rgba(192, 132, 252, 0.14);
+  --color-accent-teal-border: rgba(192, 132, 252, 0.35);
 
-  --color-accent-danger: #B91C1C;
-  --color-accent-danger-soft: #FEF2F2;
-  --color-accent-danger-border: #FECACA;
+  --color-accent-amber: #FBBF24;
+  --color-accent-amber-soft: rgba(245, 158, 11, 0.14);
+  --color-accent-amber-border: rgba(251, 191, 36, 0.35);
 
-  /* === Neutral Surfaces & Borders === */
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #F8FAFC;
-  --color-surface-muted: #EFF3F8;
-  --color-surface-inset: #F1F5F9;
-  --color-border-subtle: #E2E8F0;
-  --color-border-strong: #CBD5E1;
+  --color-accent-danger: #FB7185;
+  --color-accent-danger-soft: rgba(244, 63, 94, 0.14);
+  --color-accent-danger-border: rgba(251, 113, 133, 0.35);
 
-  /* === Text Hierarchy === */
-  --color-ink-primary: #0F172A;
-  --color-ink-secondary: #475569;
-  --color-ink-muted: #64748B;
+  /* Surface & Border Aliases */
+  --color-surface: #191329;
+  --color-surface-subtle: #110D1D;
+  --color-surface-muted: #211936;
+  --color-surface-inset: #151024;
+  --color-border-subtle: #302641;
+  --color-border-strong: #463761;
 
-  /* === Elevation Shadows (usable as shadow-card, shadow-card-hover, shadow-elevated) === */
-  --shadow-xs: 0 1px 2px rgba(11, 25, 44, 0.05);
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
-  --shadow-card-hover: 0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-elevated: 0 20px 48px rgba(11, 25, 44, 0.14), 0 4px 12px rgba(11, 25, 44, 0.06);
+  /* Text Hierarchy */
+  --color-ink-primary: #F8FAFC;
+  --color-ink-secondary: #A1A1AA;
+  --color-ink-muted: #71717A;
 
-  /* === Border Radius === */
-  --radius-control: 0.625rem;   /* 10px — buttons & inputs */
-  --radius-card: 1rem;          /* 16px — standard cards & KPI tiles */
-  --radius-panel: 1.25rem;      /* 20px — hero / modal panels */
-
-  /* === Spacing Reference (4px base grid, Density 5/10 Comfortable) === */
-  --spacing-page-x: 1rem;
-  --spacing-card-pad: 1.5rem;
-  --spacing-section-gap: 1.5rem;
-
-  /* === Motion Curves === */
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* === Chart Series Colors === */
-  --color-chart-primary: #2563EB;
-  --color-chart-benchmark: #1E3A5F;
-  --color-chart-positive: #047857;
-  --color-chart-ai: #0F766E;
-  --color-chart-alert: #B91C1C;
-}
-
-/* === Base Semantic Layer === */
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    color: var(--color-ink-primary);
-    background-color: var(--color-surface);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-brand-600);
-    outline-offset: 2px;
-    border-radius: 6px;
-  }
-
-  button,
-  [role="button"] {
-    cursor: pointer;
-  }
-
-  button:disabled {
-    cursor: not-allowed;
-  }
-}
-
-/* === Reusable Component Utility Layer (Zero inline style="" needed) === */
-@layer components {
-  .ui-card {
-    @apply rounded-2xl border border-border-subtle bg-white p-6 shadow-card;
-  }
-
-  .ui-card-interactive {
-    @apply rounded-2xl border border-border-subtle bg-white p-6 shadow-card transition-all duration-200 hover:border-border-strong hover:shadow-card-hover;
-  }
-
-  .ui-btn-primary {
-    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] bg-navy-800 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-navy-900 disabled:opacity-50;
-  }
-
-  .ui-btn-brand {
-    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-brand-700 disabled:opacity-50;
-  }
-
-  .ui-btn-secondary {
-    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] border border-border-strong bg-white px-4 py-2 text-sm font-semibold text-navy-900 transition-colors duration-150 hover:bg-surface-muted disabled:opacity-50;
-  }
-
-  .ui-btn-danger {
-    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] bg-accent-danger px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-red-800 disabled:opacity-50;
-  }
-
-  .ui-input {
-    @apply min-h-[44px] w-full rounded-[10px] border border-border-strong bg-white px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted transition-colors duration-150 hover:border-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none;
-  }
-
-  .ui-badge {
-    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
-  }
-
-  .ui-empty {
-    @apply flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border-strong bg-surface-subtle/70 px-6 py-10 text-center;
-  }
-
-  .ui-skeleton {
-    @apply animate-pulse rounded-lg bg-surface-inset;
-  }
-}
-
-/* Reduced motion safeguards */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .ui-skeleton {
-    animation: none;
-  }
+  /* Subtle Dark-Mode Elevation & Ambient Violet Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 20px rgba(4, 2, 12, 0.45), 0 0 0 1px rgba(139, 92, 246, 0.06);
+  --shadow-card-hover: 0 12px 30px rgba(4, 2, 12, 0.65), 0 0 24px rgba(139, 92, 246, 0.16);
+  --shadow-elevated: 0 24px 56px rgba(3, 1, 10, 0.78), 0 0 40px rgba(139, 92, 246, 0.18);
 }

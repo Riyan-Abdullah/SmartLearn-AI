@@ -7,7 +7,9 @@ import re
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from django.db.models import Q
 from PIL import Image, UnidentifiedImageError
 
 User = get_user_model()
@@ -301,15 +303,21 @@ class ProfileUpdateForm(forms.ModelForm):
         model = User
         fields = ("first_name", "last_name", "username", "phone_number", "profile_image")
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance and (self.instance.is_superuser or self.instance.is_staff):
+            self.fields["first_name"].required = False
+            self.fields["last_name"].required = False
+
     def clean_first_name(self):
         value = self.cleaned_data.get("first_name", "").strip()
-        if not value:
+        if not value and not (self.instance and (self.instance.is_superuser or self.instance.is_staff)):
             raise ValidationError("First name cannot be blank.")
         return value
 
     def clean_last_name(self):
         value = self.cleaned_data.get("last_name", "").strip()
-        if not value:
+        if not value and not (self.instance and (self.instance.is_superuser or self.instance.is_staff)):
             raise ValidationError("Last name cannot be blank.")
         return value
 
@@ -358,3 +366,80 @@ class ProfileUpdateForm(forms.ModelForm):
                 raise ValidationError("Unsupported image format. Please upload JPG, PNG, or WebP.")
 
         return uploaded
+
+
+class DirectPasswordResetForm(forms.Form):
+    """
+    Temporary local password change form allowing recovery via username or email
+    until Gmail/SMTP email verification is connected.
+    """
+
+    identifier = forms.CharField(
+        label="Username or Email",
+        required=True,
+        widget=forms.TextInput(
+            attrs={
+                "class": TEXT_INPUT_CLASSES,
+                "placeholder": "Enter your username or email",
+                "autocomplete": "username",
+            }
+        ),
+    )
+    new_password1 = forms.CharField(
+        label="New Password",
+        required=True,
+        strip=False,
+        widget=forms.PasswordInput(
+            attrs={
+                "class": f"{TEXT_INPUT_CLASSES} pr-11",
+                "placeholder": "Enter your new password",
+                "autocomplete": "new-password",
+            }
+        ),
+    )
+    new_password2 = forms.CharField(
+        label="Confirm New Password",
+        required=True,
+        strip=False,
+        widget=forms.PasswordInput(
+            attrs={
+                "class": f"{TEXT_INPUT_CLASSES} pr-11",
+                "placeholder": "Re-enter your new password",
+                "autocomplete": "new-password",
+            }
+        ),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.matched_user = None
+
+    def clean_identifier(self):
+        value = self.cleaned_data.get("identifier", "").strip()
+        if not value:
+            raise ValidationError("Please enter your username or email address.")
+
+        user = User.objects.filter(
+            Q(username__iexact=value) | Q(email__iexact=value),
+            is_active=True,
+        ).first()
+        if user is None:
+            raise ValidationError("No active account was found matching that username or email.")
+
+        self.matched_user = user
+        return value
+
+    def clean(self):
+        cleaned = super().clean()
+        password1 = cleaned.get("new_password1")
+        password2 = cleaned.get("new_password2")
+
+        if password1 and password2 and password1 != password2:
+            self.add_error("new_password2", "The two password fields do not match.")
+        elif password1 and self.matched_user is not None:
+            try:
+                validate_password(password1, user=self.matched_user)
+            except ValidationError as exc:
+                self.add_error("new_password1", exc)
+
+        return cleaned

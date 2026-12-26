@@ -234,7 +234,7 @@ class AcademicsAndMLTests(TestCase):
         self.assertEqual(result["reason"], "insufficient_data")
         self.assertEqual(result["message"], "Insufficient academic data for prediction.")
 
-    # 11. Student dashboard integration (shows real record + ML estimate)
+    # 11. Student dashboard integration (shows real record + ML estimate + Chart.js data)
     def test_student_dashboard_integration(self):
         self._create_record(student=self.student_a, g1=14, g2=15)
         self.client.force_login(self.student_a)
@@ -244,6 +244,10 @@ class AcademicsAndMLTests(TestCase):
         self.assertContains(resp, "85.00%")
         self.assertContains(resp, "ML Estimate")
         self.assertContains(resp, "Coming Soon")
+        self.assertContains(resp, "student-progress-data")
+        self.assertTrue(resp.context["performance_chart_data"]["hasRecords"])
+        self.assertEqual(resp.context["performance_chart_data"]["g1Series"], [14.0])
+        self.assertEqual(resp.context["performance_chart_data"]["attendanceSeries"], [92.5])
 
     # 12. Teacher dashboard integration (counts assigned students, records & at-risk)
     def test_teacher_dashboard_integration(self):
@@ -257,3 +261,59 @@ class AcademicsAndMLTests(TestCase):
         self.assertEqual(resp.context["records_count"], 2)
         self.assertGreaterEqual(resp.context["at_risk_count"], 1)
         self.assertContains(resp, "Coming Soon")
+
+    # 13. Approved managing teacher can delete own record via POST; others blocked
+    def test_teacher_record_delete_rbac_and_post_required(self):
+        rec = self._create_record(student=self.student_a, teacher=self.approved_teacher)
+        delete_url = reverse("academics:record_delete", kwargs={"pk": rec.pk})
+
+        # GET rejected with 405 Method Not Allowed
+        self.client.force_login(self.approved_teacher)
+        get_resp = self.client.get(delete_url)
+        self.assertEqual(get_resp.status_code, 405)
+        self.assertTrue(AcademicRecord.objects.filter(pk=rec.pk).exists())
+
+        # Student forbidden (403)
+        self.client.force_login(self.student_a)
+        student_resp = self.client.post(delete_url)
+        self.assertEqual(student_resp.status_code, 403)
+        self.assertTrue(AcademicRecord.objects.filter(pk=rec.pk).exists())
+
+        # Unapproved teacher redirected
+        self.client.force_login(self.pending_teacher)
+        pending_resp = self.client.post(delete_url)
+        self.assertRedirects(pending_resp, reverse("accounts:approval_pending"))
+        self.assertTrue(AcademicRecord.objects.filter(pk=rec.pk).exists())
+
+        # Different approved teacher forbidden (403)
+        self.client.force_login(self.other_teacher)
+        other_resp = self.client.post(delete_url)
+        self.assertEqual(other_resp.status_code, 403)
+        self.assertTrue(AcademicRecord.objects.filter(pk=rec.pk).exists())
+
+        # Owning approved teacher succeeds
+        self.client.force_login(self.approved_teacher)
+        ok_resp = self.client.post(delete_url)
+        self.assertRedirects(ok_resp, reverse("academics:teacher_records"))
+        self.assertFalse(AcademicRecord.objects.filter(pk=rec.pk).exists())
+
+    # 14. Admin/superuser accounts are never listed or counted as students
+    def test_admin_excluded_from_student_dropdown_and_counts(self):
+        admin_user = CustomUser.objects.create_superuser(
+            username="admin_hidden",
+            email="admin_hidden@smartlearn.edu",
+            password=self.pw,
+        )
+        self.assertFalse(admin_user.is_student)
+
+        from .forms import AcademicRecordForm
+
+        form = AcademicRecordForm()
+        student_pks = set(form.fields["student"].queryset.values_list("pk", flat=True))
+        self.assertIn(self.student_a.pk, student_pks)
+        self.assertNotIn(admin_user.pk, student_pks)
+
+        self.client.force_login(self.approved_teacher)
+        dash_resp = self.client.get(reverse("accounts:teacher_dashboard"))
+        self.assertEqual(dash_resp.status_code, 200)
+        self.assertEqual(dash_resp.context["total_students"], 2)

@@ -24,7 +24,7 @@
         <tbody>
           {% for item in enriched_records %}
             <tr>
-              <td class="font-semibold text-navy-900 tabular-nums">{{ item.record.updated_at|date:"M d, Y" }}</td>
+              <td class="font-semibold text-ink-primary tabular-nums">{{ item.record.updated_at|date:"M d, Y" }}</td>
               <td class="text-right text-ink-secondary tabular-nums">{{ item.record.attendance_percentage }}%</td>
               <td class="text-right text-ink-secondary tabular-nums">{{ item.record.assignment_score }}%</td>
               <td class="text-right text-ink-secondary tabular-nums">
@@ -32,10 +32,10 @@
                 /
                 {% if item.record.second_period_grade != None %}{{ item.record.second_period_grade }}{% else %}—{% endif %}
               </td>
-              <td class="text-right font-semibold text-navy-950 tabular-nums">
+              <td class="text-right font-semibold text-ink-primary tabular-nums">
                 {% if item.prediction.grade.available %}
                   {{ item.prediction.grade.predicted_grade }} / 20
-                  <span class="block text-[11px] font-medium text-ink-muted">{{ item.prediction.grade.category.label }}</span>
+                  <span class="block text-[11px] font-medium text-lavender">{{ item.prediction.grade.category.label }}</span>
                 {% else %}
                   <span class="text-xs font-normal text-ink-muted">{{ item.prediction.message }}</span>
                 {% endif %}
@@ -52,7 +52,7 @@
                 {% endif %}
               </td>
               <td class="text-right">
-                <a href="{% url 'academics:record_detail' item.record.pk %}" class="text-sm font-semibold text-brand-700 hover:underline">
+                <a href="{% url 'academics:record_detail' item.record.pk %}" class="text-sm font-semibold text-lavender hover:text-magenta hover:underline">
                   View
                 </a>
               </td>

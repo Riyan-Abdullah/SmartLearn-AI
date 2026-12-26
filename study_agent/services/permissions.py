@@ -35,9 +35,13 @@ def get_authorized_students_for_teacher(teacher):
         .values_list("student_id", flat=True)
         .distinct()
     )
-    return User.objects.filter(pk__in=student_ids, role="STUDENT", is_active=True).order_by(
-        "first_name", "last_name", "username"
-    )
+    return User.objects.filter(
+        pk__in=student_ids,
+        role="STUDENT",
+        is_active=True,
+        is_staff=False,
+        is_superuser=False,
+    ).order_by("first_name", "last_name", "username")
 
 
 def can_view_student_planning_data(actor, student) -> bool:

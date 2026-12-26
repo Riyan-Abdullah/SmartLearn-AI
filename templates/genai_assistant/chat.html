@@ -9,8 +9,8 @@
   <!-- Chat Sessions Sidebar -->
   <aside class="ui-card-compact lg:col-span-4">
     <div class="flex items-center justify-between gap-2">
-      <h2 class="text-sm font-extrabold text-navy-950">Conversations</h2>
-      <a href="{% url 'genai:hub' %}" class="text-xs font-semibold text-brand-700 hover:underline">AI Studio</a>
+      <h2 class="text-sm font-extrabold text-ink-primary">Conversations</h2>
+      <a href="{% url 'genai:hub' %}" class="text-xs font-semibold text-lavender hover:text-magenta hover:underline">AI Studio</a>
     </div>
 
     <form method="post" action="{% url 'genai:chat' %}" class="mt-4 space-y-2.5 border-b border-border-subtle pb-4">
@@ -26,13 +26,13 @@
 
     <ul class="mt-4 space-y-1.5">
       {% for s in sessions %}
-        <li class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm transition-colors {% if active_session and active_session.pk == s.pk %}bg-brand-50 text-brand-700 font-semibold{% else %}text-ink-primary hover:bg-surface-subtle{% endif %}">
+        <li class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm transition-colors {% if active_session and active_session.pk == s.pk %}bg-violet-primary/20 text-lavender font-semibold border border-violet-primary/35{% else %}text-ink-primary hover:bg-bg-elevated{% endif %}">
           <a href="{% url 'genai:chat_session' s.pk %}" class="min-w-0 flex-1 truncate">
             {{ s.title }}
           </a>
           <form method="post" action="{% url 'genai:chat_delete' s.pk %}" class="shrink-0">
             {% csrf_token %}
-            <button type="submit" aria-label="Delete conversation" class="rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-accent-danger-soft hover:text-accent-danger">
+            <button type="submit" aria-label="Delete conversation" class="rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-accent-danger-soft hover:text-rose-300">
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
             </button>
           </form>
@@ -48,14 +48,14 @@
     {% if active_session %}
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
         <div class="min-w-0">
-          <h3 class="truncate text-base font-extrabold text-navy-950">{{ active_session.title }}</h3>
+          <h3 class="truncate text-base font-extrabold text-ink-primary">{{ active_session.title }}</h3>
           <p class="text-xs text-ink-muted">{{ active_session.get_language_display }} &middot; Context: last 10 turns &middot; {{ user.get_role_display }} mode</p>
         </div>
         {% include "components/status_badge.html" with text=provider_status.model_name|default:"Gemini" tone="info" %}
       </div>
 
       {% if error_message %}
-        <div role="alert" class="mt-4 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm font-medium text-accent-danger">
+        <div role="alert" class="mt-4 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm font-medium text-rose-200">
           {{ error_message }}
         </div>
       {% endif %}
@@ -64,14 +64,14 @@
         {% for msg in chat_messages %}
           {% if msg.role == 'USER' %}
             <div class="flex justify-end">
-              <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-navy-800 px-4 py-3 text-sm leading-relaxed text-white shadow-xs">
+              <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-br from-purple-deep to-violet-primary px-4 py-3 text-sm leading-relaxed text-white shadow-sm">
                 <p class="whitespace-pre-line">{{ msg.content }}</p>
               </div>
             </div>
           {% else %}
             <div class="flex justify-start">
-              <div class="max-w-[92%] rounded-2xl rounded-bl-sm border border-border-subtle bg-surface-subtle px-5 py-3.5">
-                <p class="mb-1.5 text-[11px] font-bold tracking-wider text-brand-700 uppercase">SmartLearn AI</p>
+              <div class="max-w-[92%] rounded-2xl rounded-bl-sm border border-border-subtle bg-bg-secondary px-5 py-3.5">
+                <p class="mb-1.5 text-[11px] font-bold tracking-wider text-lavender uppercase">SmartLearn AI</p>
                 <div class="ai-prose">{{ msg.content|safe_ai_markdown }}</div>
               </div>
             </div>
@@ -84,14 +84,14 @@
       </div>
 
       <!-- Anchored Prompt Composer -->
-      <form method="post" action="{% url 'genai:chat_session' active_session.pk %}" class="mt-5 rounded-2xl border border-border-strong bg-surface-subtle p-3" novalidate data-submit-lock data-loading-label="Sending...">
+      <form method="post" action="{% url 'genai:chat_session' active_session.pk %}" class="mt-5 rounded-2xl border border-border-default bg-bg-secondary p-3" novalidate data-submit-lock data-loading-label="Sending...">
         {% csrf_token %}
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div class="min-w-0 flex-1">
             <label for="{{ message_form.message.id_for_label }}" class="sr-only">Your question</label>
             {{ message_form.message }}
             {% if message_form.message.errors %}
-              <p class="mt-1 text-xs font-semibold text-accent-danger" role="alert">{{ message_form.message.errors|join:", " }}</p>
+              <p class="mt-1 text-xs font-semibold text-rose-400" role="alert">{{ message_form.message.errors|join:", " }}</p>
             {% endif %}
           </div>
           <button type="submit" class="ui-btn-primary min-h-[44px] shrink-0 px-6">

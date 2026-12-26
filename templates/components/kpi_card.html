@@ -1,8 +1,8 @@
 <article class="ui-card-compact flex flex-col justify-between">
   <div class="flex items-start justify-between gap-3">
-    <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">{{ label }}</p>
+    <p class="text-[11px] font-bold tracking-wider text-ink-secondary uppercase">{{ label }}</p>
     {% if icon %}
-      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {% if tone == 'success' %}bg-accent-emerald-soft text-accent-emerald{% elif tone == 'teal' %}bg-accent-teal-soft text-accent-teal{% elif tone == 'warning' %}bg-accent-amber-soft text-accent-amber{% elif tone == 'danger' %}bg-accent-danger-soft text-accent-danger{% else %}bg-brand-50 text-brand-700{% endif %}">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {% if tone == 'success' %}border border-accent-emerald-border bg-accent-emerald-soft text-accent-emerald{% elif tone == 'teal' %}border border-magenta/30 bg-magenta/15 text-magenta{% elif tone == 'warning' %}border border-accent-amber-border bg-accent-amber-soft text-accent-amber{% elif tone == 'danger' %}border border-accent-danger-border bg-accent-danger-soft text-accent-danger{% else %}border border-lavender/30 bg-violet-primary/15 text-lavender{% endif %}">
         {% if icon == 'chart' %}
           <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
         {% elif icon == 'users' %}
@@ -20,7 +20,7 @@
     {% endif %}
   </div>
   <div class="mt-2.5">
-    <p class="text-3xl font-extrabold tracking-tight text-navy-950 tabular-nums">
+    <p class="text-3xl font-extrabold tracking-tight text-ink-primary tabular-nums">
       {{ value }}{% if unit %} <span class="text-sm font-semibold text-ink-muted">{{ unit }}</span>{% endif %}
     </p>
     {% if meta %}

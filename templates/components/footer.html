@@ -1,70 +1,70 @@
 {% url 'core:home' as home_url %}
-<footer class="border-t border-navy-800/40 bg-navy-950 text-slate-300">
+<footer id="footer-contact" class="relative z-10 border-t border-border-subtle bg-bg-secondary/90 text-ink-secondary backdrop-blur-sm">
   <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
     <div class="grid gap-10 md:grid-cols-12">
       <!-- Brand Column -->
       <div class="md:col-span-5">
-        <a
-          href="{{ home_url }}"
-          class="inline-flex items-center gap-2.5 text-white transition-opacity hover:opacity-90"
-        >
-          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white">
+        <a href="{{ home_url }}" class="inline-flex items-center gap-2.5 text-ink-primary transition-opacity hover:opacity-90">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-purple-deep to-violet-primary text-white">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
               <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
             </svg>
           </span>
-          <span class="text-lg font-extrabold tracking-tight">
-            SmartLearn <span class="text-brand-500">AI</span>
+          <span class="text-lg font-extrabold tracking-tight text-ink-primary">
+            SmartLearn <span class="text-lavender">AI</span>
           </span>
         </a>
-        <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-          An intelligent education platform integrating academic analytics,
-          machine learning, handwriting recognition, generative AI, and agentic
-          study planning in one cohesive workspace.
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-secondary">
+          An intelligent dark-mode EdTech SaaS platform integrating EDA, Machine Learning,
+          Deep Learning CRNN handwriting recognition, Gemini Generative AI, and Agentic Study Planning.
         </p>
-        <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-navy-900 px-3 py-1 text-xs font-medium text-slate-200">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-          All 6 AI &amp; Data Science Modules Live
+        <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-card px-3 py-1 text-xs font-medium text-lavender">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent-emerald" aria-hidden="true"></span>
+          All 6 AI &amp; Data Science Modules Integrated
         </p>
       </div>
 
-      <!-- Platform Links -->
-      <div class="md:col-span-3 md:col-start-7">
-        <h2 class="text-xs font-bold tracking-wider text-white uppercase">
-          Platform
-        </h2>
+      <!-- Navigation Links -->
+      <div class="md:col-span-2 md:col-start-7">
+        <h2 class="text-xs font-bold tracking-wider text-ink-primary uppercase">Navigation</h2>
         <ul class="mt-4 space-y-2.5 text-sm">
-          <li><a href="{{ home_url }}" class="transition-colors hover:text-white">Home</a></li>
-          <li><a href="{{ home_url }}#features" class="transition-colors hover:text-white">AI Capabilities</a></li>
-          <li><a href="{{ home_url }}#about" class="transition-colors hover:text-white">Students &amp; Teachers</a></li>
-          <li><a href="{{ home_url }}#how-it-works" class="transition-colors hover:text-white">How It Works</a></li>
+          <li><a href="{{ home_url }}" class="transition-colors hover:text-lavender">Home</a></li>
+          <li><a href="{{ home_url }}#features" class="transition-colors hover:text-lavender">Features</a></li>
+          <li><a href="{{ home_url }}#ai-experience" class="transition-colors hover:text-lavender">AI Tools</a></li>
+          <li><a href="{{ home_url }}#how-it-works" class="transition-colors hover:text-lavender">How It Works</a></li>
         </ul>
       </div>
 
-      <!-- Access Links -->
-      <div class="md:col-span-3">
-        <h2 class="text-xs font-bold tracking-wider text-white uppercase">
-          Account Access
-        </h2>
+      <!-- Platform Features -->
+      <div class="md:col-span-2">
+        <h2 class="text-xs font-bold tracking-wider text-ink-primary uppercase">Modules</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="{% url 'academics:student_records' %}" class="transition-colors hover:text-lavender">EDA &amp; ML</a></li>
+          <li><a href="{% url 'handwriting:list' %}" class="transition-colors hover:text-lavender">Handwriting OCR</a></li>
+          <li><a href="{% url 'genai:hub' %}" class="transition-colors hover:text-lavender">GenAI Studio</a></li>
+          <li><a href="{% url 'study_agent:hub' %}" class="transition-colors hover:text-lavender">Study Agent</a></li>
+        </ul>
+      </div>
+
+      <!-- Account Access -->
+      <div class="md:col-span-2">
+        <h2 class="text-xs font-bold tracking-wider text-ink-primary uppercase">Account</h2>
         <ul class="mt-4 space-y-2.5 text-sm">
           {% if user.is_authenticated %}
-            <li><a href="{% url 'accounts:dashboard' %}" class="transition-colors hover:text-white">Open Dashboard</a></li>
-            <li><a href="{% url 'accounts:profile' %}" class="transition-colors hover:text-white">My Profile</a></li>
+            <li><a href="{% url 'accounts:dashboard' %}" class="transition-colors hover:text-lavender">Dashboard</a></li>
+            <li><a href="{% url 'accounts:profile' %}" class="transition-colors hover:text-lavender">Settings</a></li>
           {% else %}
-            <li><a href="{% url 'accounts:login' %}" class="transition-colors hover:text-white">Login</a></li>
-            <li><a href="{% url 'accounts:register' %}" class="transition-colors hover:text-white">Get Started</a></li>
+            <li><a href="{% url 'accounts:login' %}" class="transition-colors hover:text-lavender">Login</a></li>
+            <li><a href="{% url 'accounts:register' %}" class="transition-colors hover:text-lavender">Get Started</a></li>
           {% endif %}
         </ul>
-        <p class="mt-5 text-xs leading-relaxed text-slate-500">
-          Built with Django 6, Tailwind CSS v4, SQLite, Scikit-learn, PyTorch CRNN, and Google Gemini.
-        </p>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-      <p>&copy; {% now "Y" %} SmartLearn AI. University AI &amp; Data Science Project.</p>
-      <p>Designed with academic clarity and accessibility in mind.</p>
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border-subtle pt-6 text-xs text-ink-dim sm:flex-row sm:items-center">
+      <p>&copy; {% now "Y" %} SmartLearn AI. University AI &amp; Data Science Final Examination Project.</p>
+      <p>Built with Django 6, Tailwind CSS v4, Three.js WebGL, Scikit-learn, PyTorch &amp; Gemini.</p>
     </div>
   </div>
 </footer>

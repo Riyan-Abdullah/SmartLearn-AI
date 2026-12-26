@@ -29,17 +29,17 @@
             {% for sub in submissions %}
               <tr>
                 <td>
-                  <p class="font-bold text-navy-900">{{ sub.student.display_name }}</p>
+                  <p class="font-bold text-ink-primary">{{ sub.student.display_name }}</p>
                   <p class="text-xs text-ink-muted">{{ sub.student.email }}</p>
                 </td>
                 <td>
                   <img
                     src="{{ sub.image.url }}"
                     alt="Submission from {{ sub.student.display_name }}"
-                    class="h-12 w-28 rounded-lg border border-border-subtle bg-white object-contain p-1"
+                    class="h-12 w-28 rounded-lg border border-border-default bg-white/95 object-contain p-1"
                   />
                 </td>
-                <td class="font-bold text-navy-950">
+                <td class="font-bold text-ink-primary">
                   {% if sub.processing_status == 'COMPLETED' and sub.recognized_text %}
                     {{ sub.recognized_text }}
                   {% else %}
@@ -57,7 +57,7 @@
                 </td>
                 <td class="text-ink-secondary tabular-nums">{{ sub.created_at|date:"M d, Y" }}</td>
                 <td class="text-right">
-                  <a href="{% url 'handwriting:detail' sub.pk %}" class="font-semibold text-brand-700 hover:underline">Review</a>
+                  <a href="{% url 'handwriting:detail' sub.pk %}" class="font-semibold text-lavender hover:text-magenta hover:underline">Review</a>
                 </td>
               </tr>
             {% endfor %}

@@ -5,8 +5,8 @@
 
 {% block content %}
 <div class="ui-card mx-auto max-w-3xl sm:p-8">
-  <p class="text-[11px] font-bold tracking-wider text-brand-700 uppercase">Phase 3 · Academic Record</p>
-  <h2 class="mt-1 text-xl font-extrabold text-navy-950">
+  <p class="text-[11px] font-bold tracking-wider text-lavender uppercase">Phase 3 · Academic Record</p>
+  <h2 class="mt-1 text-xl font-extrabold text-ink-primary">
     {% if is_edit %}Update student record{% else %}Enter student academic metrics{% endif %}
   </h2>
   <p class="mt-1 text-sm text-ink-secondary">
@@ -15,7 +15,7 @@
   </p>
 
   {% if form.non_field_errors %}
-    <div role="alert" class="mt-5 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm text-accent-danger">
+    <div role="alert" class="mt-5 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm text-rose-200">
       {% for error in form.non_field_errors %}
         <p class="font-medium">{{ error }}</p>
       {% endfor %}
@@ -26,8 +26,8 @@
     {% csrf_token %}
 
     <!-- Group 1: Student & Study Habits -->
-    <fieldset class="space-y-4 rounded-xl border border-border-subtle bg-surface-subtle/60 p-4 sm:p-5">
-      <legend class="px-1 text-xs font-bold tracking-wider text-navy-800 uppercase">Student &amp; Study Habits</legend>
+    <fieldset class="space-y-4 rounded-xl border border-border-subtle bg-bg-secondary/70 p-4 sm:p-5">
+      <legend class="px-1.5 text-xs font-bold tracking-wider text-lavender uppercase">Student &amp; Study Habits</legend>
       {% include "components/form_field.html" with field=form.student %}
       <div class="grid gap-4 sm:grid-cols-2">
         {% include "components/form_field.html" with field=form.study_time_category %}
@@ -36,8 +36,8 @@
     </fieldset>
 
     <!-- Group 2: Attendance & History -->
-    <fieldset class="space-y-4 rounded-xl border border-border-subtle bg-surface-subtle/60 p-4 sm:p-5">
-      <legend class="px-1 text-xs font-bold tracking-wider text-navy-800 uppercase">Attendance &amp; Coursework</legend>
+    <fieldset class="space-y-4 rounded-xl border border-border-subtle bg-bg-secondary/70 p-4 sm:p-5">
+      <legend class="px-1.5 text-xs font-bold tracking-wider text-lavender uppercase">Attendance &amp; Coursework</legend>
       <div class="grid gap-4 sm:grid-cols-2">
         {% include "components/form_field.html" with field=form.attendance_percentage %}
         {% include "components/form_field.html" with field=form.assignment_score %}
@@ -49,8 +49,8 @@
     </fieldset>
 
     <!-- Group 3: Period Grades (ML Required) -->
-    <fieldset class="space-y-4 rounded-xl border border-brand-200 bg-brand-50/40 p-4 sm:p-5">
-      <legend class="px-1 text-xs font-bold tracking-wider text-brand-700 uppercase">Period Grades (Required for ML Prediction)</legend>
+    <fieldset class="space-y-4 rounded-xl border border-violet-primary/35 bg-violet-primary/10 p-4 sm:p-5">
+      <legend class="px-1.5 text-xs font-bold tracking-wider text-lavender uppercase">Period Grades (Required for ML Prediction)</legend>
       <p class="text-xs text-ink-secondary">
         Leave blank if grades are not yet available. Predictions will honestly display "Insufficient academic data for prediction."
       </p>
@@ -69,5 +69,27 @@
       </button>
     </div>
   </form>
+
+  {% if is_edit and record %}
+    <div class="mt-6 flex flex-col gap-3 rounded-xl border border-accent-danger-border bg-accent-danger-soft/40 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-sm font-bold text-rose-200">Delete Academic Record</p>
+        <p class="text-xs text-rose-300/90">Permanently remove this record for {{ record.student.display_name }}.</p>
+      </div>
+      <form
+        method="post"
+        action="{% url 'academics:record_delete' record.pk %}"
+        onsubmit="return confirm('Delete this academic record for {{ record.student.display_name|escapejs }}?');"
+      >
+        {% csrf_token %}
+        <button
+          type="submit"
+          class="inline-flex min-h-[40px] shrink-0 items-center rounded-[10px] border border-accent-danger-border bg-accent-danger-soft px-4 py-2 text-xs font-semibold text-rose-200 transition-colors hover:bg-rose-500/25"
+        >
+          Delete Record
+        </button>
+      </form>
+    </div>
+  {% endif %}
 </div>
 {% endblock %}

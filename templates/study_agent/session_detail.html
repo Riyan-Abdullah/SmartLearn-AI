@@ -7,7 +7,7 @@
 {% block content %}
 <div class="space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <a href="{% url 'study_agent:hub' %}" class="text-sm font-semibold text-brand-700 hover:underline">&larr; Back to Study Planner Agent</a>
+    <a href="{% url 'study_agent:hub' %}" class="text-sm font-semibold text-lavender hover:text-magenta hover:underline">&larr; Back to Study Planner Agent</a>
     {% if linked_plan %}
       <a href="{% url 'study_agent:plan_detail' linked_plan.pk %}" class="ui-btn-primary min-h-[40px] px-4 py-2 text-xs">
         Open Generated Study Plan &rarr;
@@ -20,7 +20,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <h2 class="text-xl font-extrabold text-navy-950">Agent Run #{{ session.pk }}</h2>
+          <h2 class="text-xl font-extrabold text-ink-primary">Agent Run #{{ session.pk }}</h2>
           {% if session.status == 'COMPLETED' %}
             {% include "components/status_badge.html" with text="Completed" tone="success" dot=True %}
           {% elif session.status == 'FAILED' %}
@@ -30,18 +30,18 @@
           {% endif %}
         </div>
         <p class="mt-1 text-sm text-ink-secondary tabular-nums">
-          Student: <strong>{{ session.student.display_name }}</strong> &middot; {{ session.plan_days }} days &middot; {{ session.available_hours_per_day }} hrs/day &middot; {{ session.total_steps }} steps
+          Student: <strong class="text-ink-primary">{{ session.student.display_name }}</strong> &middot; {{ session.plan_days }} days &middot; {{ session.available_hours_per_day }} hrs/day &middot; {{ session.total_steps }} steps
         </p>
       </div>
       {% include "components/status_badge.html" with text=session.model_name|default:"Gemini" tone="neutral" %}
     </div>
 
-    <p class="mt-4 rounded-xl border border-border-subtle bg-surface-subtle px-4 py-3 text-sm text-navy-900">
-      <strong>Goal:</strong> {{ session.goal }}
+    <p class="mt-4 rounded-xl border border-border-subtle bg-bg-secondary px-4 py-3 text-sm text-ink-primary">
+      <strong class="text-lavender">Goal:</strong> {{ session.goal }}
     </p>
 
     {% if session.status == 'FAILED' and session.error_message %}
-      <div role="alert" class="mt-4 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm font-medium text-accent-danger">
+      <div role="alert" class="mt-4 rounded-xl border border-accent-danger-border bg-accent-danger-soft px-4 py-3 text-sm font-medium text-rose-200">
         {{ session.error_message }}
       </div>
     {% endif %}
@@ -50,19 +50,19 @@
   <!-- Auditable Tool-Call Vertical Timeline -->
   <section class="ui-card">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h3 class="text-base font-bold text-navy-950">Auditable Tool Calls ({{ tool_calls|length }})</h3>
+      <h3 class="text-base font-bold text-ink-primary">Auditable Tool Calls ({{ tool_calls|length }})</h3>
       {% include "components/status_badge.html" with text="Server-Authorized Log" tone="teal" %}
     </div>
 
     {% if tool_calls %}
-      <ol class="relative mt-5 space-y-3 border-l-2 border-border-subtle pl-5">
+      <ol class="relative mt-5 space-y-3 border-l-2 border-border-default pl-5">
         {% for tc in tool_calls %}
-          <li class="relative rounded-xl border border-border-subtle bg-surface-subtle p-4">
-            <span class="absolute -left-[33px] top-4 flex h-6 w-6 items-center justify-center rounded-full bg-navy-800 text-[11px] font-bold text-white ring-4 ring-white tabular-nums">
+          <li class="relative rounded-xl border border-border-subtle bg-bg-secondary p-4">
+            <span class="absolute -left-[33px] top-4 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-violet-primary to-purple-deep text-[11px] font-bold text-white ring-4 ring-bg-card tabular-nums">
               {{ tc.step_number }}
             </span>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <code class="rounded-md bg-white px-2.5 py-0.5 text-sm font-bold text-navy-950 border border-border-subtle">{{ tc.tool_name }}</code>
+              <code class="rounded-md border border-border-default bg-bg-card px-2.5 py-0.5 text-sm font-bold text-lavender">{{ tc.tool_name }}</code>
               <div class="flex items-center gap-2">
                 <span class="text-xs font-medium text-ink-muted tabular-nums">{{ tc.execution_ms }} ms</span>
                 {% if tc.status == 'SUCCESS' %}
@@ -73,7 +73,7 @@
               </div>
             </div>
             {% if tc.error_message %}
-              <p class="mt-2 text-xs font-semibold text-accent-danger" role="alert">{{ tc.error_message }}</p>
+              <p class="mt-2 text-xs font-semibold text-rose-400" role="alert">{{ tc.error_message }}</p>
             {% endif %}
           </li>
         {% endfor %}
@@ -85,10 +85,10 @@
 
   <!-- Agent Final Summary -->
   {% if session.final_summary %}
-    <section class="ui-card border-brand-200 sm:p-8">
+    <section class="ui-card border-violet-primary/35 sm:p-8">
       <div class="mb-4 flex items-center justify-between gap-2 border-b border-border-subtle pb-4">
-        <h3 class="text-base font-bold text-navy-950">Agent Summary</h3>
-        <button type="button" data-copy-target="agent-summary-output" class="ui-btn-ghost min-h-[34px] border border-border-subtle px-3 py-1 text-xs">
+        <h3 class="text-base font-bold text-ink-primary">Agent Summary</h3>
+        <button type="button" data-copy-target="agent-summary-output" class="ui-btn-ghost min-h-[34px] border border-border-default px-3 py-1 text-xs">
           <span data-copy-label>Copy Summary</span>
         </button>
       </div>

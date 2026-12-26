@@ -25,7 +25,7 @@
           {% for item in enriched_records %}
             <tr>
               <td>
-                <p class="font-bold text-navy-900">{{ item.record.student.display_name }}</p>
+                <p class="font-bold text-ink-primary">{{ item.record.student.display_name }}</p>
                 <p class="text-xs text-ink-muted">{{ item.record.student.email }}</p>
               </td>
               <td class="text-right text-ink-secondary tabular-nums">{{ item.record.attendance_percentage }}%</td>
@@ -35,10 +35,10 @@
                 /
                 {% if item.record.second_period_grade != None %}{{ item.record.second_period_grade }}{% else %}—{% endif %}
               </td>
-              <td class="text-right font-semibold text-navy-950 tabular-nums">
+              <td class="text-right font-semibold text-ink-primary tabular-nums">
                 {% if item.prediction.grade.available %}
                   {{ item.prediction.grade.predicted_grade }} / 20
-                  <span class="block text-[11px] font-medium text-ink-muted">{{ item.prediction.grade.category.label }}</span>
+                  <span class="block text-[11px] font-medium text-lavender">{{ item.prediction.grade.category.label }}</span>
                 {% else %}
                   <span class="text-xs font-normal text-ink-muted">Insufficient data</span>
                 {% endif %}
@@ -55,8 +55,19 @@
                 {% endif %}
               </td>
               <td class="space-x-3 text-right whitespace-nowrap">
-                <a href="{% url 'academics:record_detail' item.record.pk %}" class="text-sm font-semibold text-brand-700 hover:underline">View</a>
-                <a href="{% url 'academics:record_edit' item.record.pk %}" class="text-sm font-semibold text-navy-800 hover:underline">Edit</a>
+                <a href="{% url 'academics:record_detail' item.record.pk %}" class="text-sm font-semibold text-lavender hover:underline">View</a>
+                <a href="{% url 'academics:record_edit' item.record.pk %}" class="text-sm font-semibold text-ink-secondary hover:text-lavender hover:underline">Edit</a>
+                <form
+                  method="post"
+                  action="{% url 'academics:record_delete' item.record.pk %}"
+                  class="inline"
+                  onsubmit="return confirm('Delete this academic record for {{ item.record.student.display_name|escapejs }}?');"
+                >
+                  {% csrf_token %}
+                  <button type="submit" class="text-sm font-semibold text-rose-400 transition-colors hover:text-rose-300 hover:underline">
+                    Delete
+                  </button>
+                </form>
               </td>
             </tr>
           {% endfor %}

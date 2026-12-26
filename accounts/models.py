@@ -117,7 +117,11 @@ class CustomUser(AbstractUser):
 
     @property
     def is_student(self):
-        return self.role == self.Role.STUDENT
+        return (
+            self.role == self.Role.STUDENT
+            and not self.is_staff
+            and not self.is_superuser
+        )
 
     @property
     def is_teacher(self):

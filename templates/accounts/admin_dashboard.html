@@ -1,0 +1,195 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Admin Dashboard — SmartLearn AI{% endblock %}
+{% block page_heading %}Admin Control Center{% endblock %}
+
+{% block content %}
+<!-- 1. Executive Admin Welcome Header -->
+<section class="ui-card relative overflow-hidden p-5 sm:p-7">
+  <div class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-violet-primary/15 blur-3xl" aria-hidden="true"></div>
+  <div class="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex items-center gap-4">
+      {% if user.profile_image %}
+        <img
+          src="{{ user.profile_image.url }}"
+          alt="{{ user.display_name }}"
+          class="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-violet-primary/45 shadow-glow-violet"
+        />
+      {% else %}
+        <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-deep to-violet-primary text-xl font-extrabold text-white ring-2 ring-violet-primary/40 shadow-glow-violet">
+          {{ user.initials }}
+        </span>
+      {% endif %}
+      <div class="min-w-0">
+        {% include "components/status_badge.html" with text="Administrator Access" tone="info" dot=True %}
+        <h2 class="mt-2 truncate text-xl font-extrabold tracking-tight text-ink-primary sm:text-2xl">
+          Welcome back, {{ user.display_name }}!
+        </h2>
+        <p class="mt-0.5 truncate text-xs text-ink-secondary sm:text-sm">
+          {{ user.email }} &middot; Full system moderation &amp; user governance
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="/admin/" class="ui-btn-primary shrink-0">
+        Open Django Admin &rarr;
+      </a>
+      <a href="{% url 'accounts:profile' %}" class="ui-btn-secondary shrink-0">
+        Edit Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Platform Cohort KPIs -->
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="User governance summary">
+  {% include "components/kpi_card.html" with label="Total Accounts" value=total_users meta="All registered platform users" icon="users" tone="brand" %}
+  {% include "components/kpi_card.html" with label="Active Students" value=total_students meta="Verified student accounts only" icon="check" tone="success" %}
+  {% include "components/kpi_card.html" with label="Approved Teachers" value=approved_teachers_count meta="Authorized to manage records" icon="shield" tone="teal" %}
+  {% include "components/kpi_card.html" with label="Pending Approvals" value=pending_teachers_count meta="Teacher requests awaiting review" icon="calendar" tone="warning" %}
+</section>
+
+<!-- 3. AI Module Activity Snapshot -->
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Platform module activity">
+  <article class="ui-card-compact flex items-center justify-between gap-3">
+    <div>
+      <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">ML Academic Records</p>
+      <p class="mt-1 text-2xl font-extrabold text-ink-primary tabular-nums">{{ total_records }}</p>
+    </div>
+    <span class="ui-badge ui-badge-info">ML</span>
+  </article>
+  <article class="ui-card-compact flex items-center justify-between gap-3">
+    <div>
+      <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Handwriting OCR</p>
+      <p class="mt-1 text-2xl font-extrabold text-ink-primary tabular-nums">{{ total_handwriting }}</p>
+    </div>
+    <span class="ui-badge ui-badge-teal">CRNN</span>
+  </article>
+  <article class="ui-card-compact flex items-center justify-between gap-3">
+    <div>
+      <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">GenAI Creations</p>
+      <p class="mt-1 text-2xl font-extrabold text-ink-primary tabular-nums">{{ total_genai }}</p>
+    </div>
+    <span class="ui-badge ui-badge-info">Gemini</span>
+  </article>
+  <article class="ui-card-compact flex items-center justify-between gap-3">
+    <div>
+      <p class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Agent Study Plans</p>
+      <p class="mt-1 text-2xl font-extrabold text-ink-primary tabular-nums">{{ total_plans }}</p>
+    </div>
+    <span class="ui-badge ui-badge-success">Agent</span>
+  </article>
+</section>
+
+<!-- 4. Teacher Moderation Queue & Recent Accounts Directory -->
+<section class="grid gap-6 lg:grid-cols-12">
+  <!-- Pending Teacher Approval Queue -->
+  <div class="ui-card lg:col-span-5">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="text-base font-bold text-ink-primary">Teacher Approval Queue</h3>
+      {% if pending_teachers %}
+        {% include "components/status_badge.html" with text="Action Required" tone="warning" dot=True %}
+      {% else %}
+        {% include "components/status_badge.html" with text="All Reviewed" tone="success" %}
+      {% endif %}
+    </div>
+
+    {% if pending_teachers %}
+      <ul class="mt-4 divide-y divide-border-subtle">
+        {% for t in pending_teachers %}
+          <li class="py-3.5 first:pt-1 last:pb-1">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="truncate text-sm font-bold text-ink-primary">{{ t.display_name }}</p>
+                <p class="truncate text-xs text-ink-secondary">{{ t.email }}</p>
+                <p class="mt-0.5 text-[11px] text-ink-muted tabular-nums">@{{ t.username }} &middot; {{ t.created_at|date:"M d, Y" }}</p>
+              </div>
+              <div class="flex shrink-0 items-center gap-2">
+                <form method="post" action="{% url 'accounts:admin_teacher_decision' t.pk %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="decision" value="APPROVE" />
+                  <button type="submit" class="rounded-lg border border-accent-emerald-border bg-accent-emerald-soft px-3 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/25">
+                    Approve
+                  </button>
+                </form>
+                <form method="post" action="{% url 'accounts:admin_teacher_decision' t.pk %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="decision" value="REJECT" />
+                  <button type="submit" class="rounded-lg border border-accent-danger-border bg-accent-danger-soft px-3 py-1.5 text-xs font-semibold text-rose-300 transition-colors hover:bg-rose-500/25">
+                    Reject
+                  </button>
+                </form>
+              </div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="mt-5">
+        {% include "components/empty_state.html" with title="No pending teacher requests" description="New teacher registrations awaiting verification will appear here for one-click approval." icon="doc" %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Recent Accounts Table -->
+  <div class="ui-card lg:col-span-7">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="text-base font-bold text-ink-primary">Recent Platform Accounts</h3>
+      <a href="/admin/accounts/customuser/" class="text-xs font-semibold text-lavender hover:text-magenta hover:underline">
+        Manage All in Django Admin &rarr;
+      </a>
+    </div>
+
+    {% if recent_users %}
+      <div class="mt-4 overflow-x-auto rounded-xl border border-border-subtle">
+        <table class="ui-table min-w-[540px]">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th class="text-right">Joined</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in recent_users %}
+              <tr>
+                <td>
+                  <p class="font-bold text-ink-primary">{{ u.display_name }}</p>
+                  <p class="text-xs text-ink-muted">@{{ u.username }}</p>
+                </td>
+                <td>
+                  {% if u.is_superuser or u.is_staff %}
+                    {% include "components/status_badge.html" with text="Administrator" tone="teal" %}
+                  {% elif u.is_teacher %}
+                    {% include "components/status_badge.html" with text="Teacher" tone="info" %}
+                  {% else %}
+                    {% include "components/status_badge.html" with text="Student" tone="neutral" %}
+                  {% endif %}
+                </td>
+                <td>
+                  {% if u.is_teacher %}
+                    {% if u.is_approved_teacher %}
+                      {% include "components/status_badge.html" with text="Approved" tone="success" dot=True %}
+                    {% elif u.is_rejected_teacher %}
+                      {% include "components/status_badge.html" with text="Rejected" tone="danger" dot=True %}
+                    {% else %}
+                      {% include "components/status_badge.html" with text="Pending" tone="warning" dot=True %}
+                    {% endif %}
+                  {% elif u.is_active %}
+                    {% include "components/status_badge.html" with text="Active" tone="success" dot=True %}
+                  {% else %}
+                    {% include "components/status_badge.html" with text="Inactive" tone="danger" dot=True %}
+                  {% endif %}
+                </td>
+                <td class="text-right text-ink-secondary tabular-nums">{{ u.created_at|date:"M d, Y" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

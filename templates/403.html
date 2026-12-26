@@ -3,20 +3,18 @@
 {% block title %}Access Denied — SmartLearn AI{% endblock %}
 
 {% block content %}
-<section class="bg-surface-subtle bg-academic-grid py-20 sm:py-28">
+<section class="bg-cosmic-grid py-20 sm:py-28">
   <div class="mx-auto max-w-lg px-4 sm:px-6 lg:px-8">
     <div class="ui-card text-center shadow-card-hover sm:p-10">
       <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-accent-danger-border bg-accent-danger-soft text-accent-danger">
         <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          <path d="m14.5 9.5-5 5" />
-          <path d="m9.5 9.5 5 5" />
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m14.5 9.5-5 5" /><path d="m9.5 9.5 5 5" />
         </svg>
       </div>
       <div class="mt-5">
         {% include "components/status_badge.html" with text="HTTP 403 · Access Denied" tone="danger" dot=True %}
       </div>
-      <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-navy-950">
+      <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-ink-primary">
         You do not have permission to view this page
       </h1>
       <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
@@ -25,13 +23,9 @@
       </p>
       <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
         {% if user.is_authenticated %}
-          <a href="{% url 'accounts:dashboard' %}" class="ui-btn-primary">
-            Go to My Dashboard
-          </a>
+          <a href="{% url 'accounts:dashboard' %}" class="ui-btn-primary">Go to My Dashboard</a>
         {% endif %}
-        <a href="{% url 'core:home' %}" class="ui-btn-secondary">
-          Back to Home
-        </a>
+        <a href="{% url 'core:home' %}" class="ui-btn-secondary">Back to Home</a>
       </div>
     </div>
   </div>

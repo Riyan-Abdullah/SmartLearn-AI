@@ -23,11 +23,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initCharCounters();
   initImageUploadPreviews();
   initCopyButtons();
+  initCard3DTilt();
 });
 
 function initMobileMenu() {
   const toggleButton = document.getElementById("mobile-menu-button");
   const mobileMenu = document.getElementById("mobile-menu");
+  const backdrop = document.getElementById("mobile-menu-backdrop");
   const openIcon = document.getElementById("menu-icon-open");
   const closeIcon = document.getElementById("menu-icon-close");
 
@@ -39,18 +41,27 @@ function initMobileMenu() {
       "aria-label",
       isOpen ? "Close navigation menu" : "Open navigation menu"
     );
-    mobileMenu.classList.toggle("hidden", !isOpen);
 
     if (openIcon && closeIcon) {
       openIcon.classList.toggle("hidden", isOpen);
       closeIcon.classList.toggle("hidden", !isOpen);
     }
+
+    mobileMenu.classList.toggle("is-open", isOpen);
+    if (backdrop) {
+      backdrop.classList.toggle("is-open", isOpen);
+    }
+    document.body.classList.toggle("overflow-hidden", isOpen);
   };
 
   toggleButton.addEventListener("click", () => {
     const currentlyExpanded = toggleButton.getAttribute("aria-expanded") === "true";
     setMenuOpen(!currentlyExpanded);
   });
+
+  if (backdrop) {
+    backdrop.addEventListener("click", () => setMenuOpen(false));
+  }
 
   mobileMenu.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => setMenuOpen(false));
@@ -65,16 +76,17 @@ function initMobileMenu() {
 }
 
 function initNavbarScrollState() {
-  const navbar = document.getElementById("site-navbar");
-  if (!navbar) return;
+  const navbarWrapper = document.getElementById("site-navbar");
+  if (!navbarWrapper) return;
+  const bar = navbarWrapper.firstElementChild || navbarWrapper;
 
   const updateNavbar = () => {
     if (window.scrollY > 12) {
-      navbar.classList.add("shadow-sm", "bg-white/95");
-      navbar.classList.remove("bg-white/90");
+      bar.classList.add("shadow-elevated", "border-violet-primary/35");
+      bar.classList.remove("border-border-subtle/80");
     } else {
-      navbar.classList.remove("shadow-sm", "bg-white/95");
-      navbar.classList.add("bg-white/90");
+      bar.classList.remove("shadow-elevated", "border-violet-primary/35");
+      bar.classList.add("border-border-subtle/80");
     }
   };
 
@@ -292,6 +304,42 @@ function initCopyButtons() {
           labelEl.textContent = original;
         }, 1800);
       }
+    });
+  });
+}
+
+/**
+ * Subtle 3D perspective micro-tilt on interactive cards for desktop pointer hover.
+ */
+function initCard3DTilt() {
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  ) {
+    return;
+  }
+
+  const cards = document.querySelectorAll(".ui-card-interactive");
+  cards.forEach((card) => {
+    card.style.transformStyle = "preserve-3d";
+    card.style.willChange = "transform";
+
+    card.addEventListener(
+      "pointermove",
+      (e) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = (-py * 4.5).toFixed(2);
+        const ry = (px * 4.5).toFixed(2);
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+      },
+      { passive: true }
+    );
+
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
     });
   });
 }

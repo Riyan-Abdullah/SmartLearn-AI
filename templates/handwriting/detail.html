@@ -9,7 +9,7 @@
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <h2 class="text-xl font-extrabold text-navy-950">{{ submission.student.display_name }}</h2>
+          <h2 class="text-xl font-extrabold text-ink-primary">{{ submission.student.display_name }}</h2>
           {% if submission.processing_status == 'COMPLETED' %}
             {% include "components/status_badge.html" with text="Completed" tone="success" dot=True %}
           {% elif submission.processing_status == 'FAILED' %}
@@ -36,21 +36,21 @@
 
   <section class="grid gap-6 lg:grid-cols-12">
     <div class="ui-card lg:col-span-6">
-      <h3 class="text-base font-bold text-navy-950">Uploaded Handwriting Image</h3>
-      <div class="mt-4 flex min-h-[220px] items-center justify-center rounded-xl border border-border-subtle bg-surface-subtle p-4">
+      <h3 class="text-base font-bold text-ink-primary">Uploaded Handwriting Image</h3>
+      <div class="mt-4 flex min-h-[220px] items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary p-4">
         <img
           src="{{ submission.image.url }}"
           alt="Handwritten word uploaded by {{ submission.student.display_name }}"
-          class="max-h-64 w-auto rounded-lg bg-white object-contain p-2 shadow-xs"
+          class="max-h-64 w-auto rounded-lg border border-border-default bg-white/95 object-contain p-2 shadow-sm"
         />
       </div>
     </div>
 
     <div class="ui-card lg:col-span-6">
       <div class="flex items-center justify-between gap-2">
-        <h3 class="text-base font-bold text-navy-950">Recognition Result</h3>
+        <h3 class="text-base font-bold text-ink-primary">Recognition Result</h3>
         {% if submission.processing_status == 'COMPLETED' and submission.recognized_text %}
-          <button type="button" data-copy-target="recognized-word-output" class="ui-btn-ghost min-h-[34px] border border-border-subtle px-3 py-1 text-xs">
+          <button type="button" data-copy-target="recognized-word-output" class="ui-btn-ghost min-h-[34px] border border-border-default px-3 py-1 text-xs">
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             <span data-copy-label>Copy Word</span>
           </button>
@@ -58,9 +58,9 @@
       </div>
 
       {% if submission.processing_status == 'COMPLETED' %}
-        <div class="mt-4 rounded-2xl border border-accent-teal-border bg-accent-teal-soft/50 p-7 text-center">
-          <p class="text-[11px] font-bold tracking-wider text-accent-teal uppercase">Recognized Word</p>
-          <p id="recognized-word-output" class="mt-2.5 text-4xl font-extrabold tracking-tight text-navy-950">
+        <div class="mt-4 rounded-2xl border border-accent-teal-border bg-accent-teal-soft p-7 text-center">
+          <p class="text-[11px] font-bold tracking-wider text-magenta uppercase">Recognized Word</p>
+          <p id="recognized-word-output" class="mt-2.5 text-4xl font-extrabold tracking-tight text-ink-primary">
             {{ submission.recognized_text|default:"(empty output)" }}
           </p>
           {% if submission.model_version %}
@@ -70,7 +70,7 @@
           {% endif %}
         </div>
       {% else %}
-        <div class="mt-4 rounded-xl border border-accent-danger-border bg-accent-danger-soft p-5 text-sm text-accent-danger" role="alert">
+        <div class="mt-4 rounded-xl border border-accent-danger-border bg-accent-danger-soft p-5 text-sm text-rose-200" role="alert">
           <p class="font-semibold">
             {{ submission.error_message|default:"Handwriting recognition is currently unavailable. Please try again later." }}
           </p>

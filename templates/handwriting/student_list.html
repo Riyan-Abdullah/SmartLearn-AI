@@ -8,12 +8,12 @@
   {% if not model_status.available %}
     {% include "components/disclaimer_banner.html" with text=model_status.message tone="warning" %}
   {% else %}
-    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent-teal-border bg-accent-teal-soft/50 px-5 py-3.5 text-sm">
-      <div class="flex items-center gap-2.5 text-teal-950">
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent-teal-border bg-accent-teal-soft px-5 py-3.5 text-sm">
+      <div class="flex items-center gap-2.5 text-fuchsia-100">
         {% include "components/status_badge.html" with text="CRNN Model Ready" tone="teal" dot=True %}
-        <span class="text-xs font-medium text-teal-900">GPU-trained CNN + BiLSTM + CTC ({% if model_status.model_version %}{{ model_status.model_version }}{% else %}IAM 3.0{% endif %})</span>
+        <span class="text-xs font-medium text-fuchsia-200">GPU-trained CNN + BiLSTM + CTC ({% if model_status.model_version %}{{ model_status.model_version }}{% else %}IAM 3.0{% endif %})</span>
       </div>
-      <span class="text-xs text-teal-900">Single handwritten word OCR</span>
+      <span class="text-xs text-fuchsia-200">Single handwritten word OCR</span>
     </div>
   {% endif %}
 
@@ -39,7 +39,7 @@
                   <img
                     src="{{ sub.image.url }}"
                     alt="Handwriting submission #{{ sub.pk }}"
-                    class="h-12 w-28 rounded-lg border border-border-subtle bg-white object-contain p-1"
+                    class="h-12 w-28 rounded-lg border border-border-default bg-white/95 object-contain p-1"
                   />
                 </td>
                 <td class="text-ink-secondary tabular-nums">{{ sub.created_at|date:"M d, Y H:i" }}</td>
@@ -54,7 +54,7 @@
                     {% include "components/status_badge.html" with text="Pending" tone="neutral" %}
                   {% endif %}
                 </td>
-                <td class="font-bold text-navy-950">
+                <td class="font-bold text-ink-primary">
                   {% if sub.processing_status == 'COMPLETED' and sub.recognized_text %}
                     {{ sub.recognized_text }}
                   {% else %}
@@ -62,7 +62,7 @@
                   {% endif %}
                 </td>
                 <td class="text-right">
-                  <a href="{% url 'handwriting:detail' sub.pk %}" class="font-semibold text-brand-700 hover:underline">View</a>
+                  <a href="{% url 'handwriting:detail' sub.pk %}" class="font-semibold text-lavender hover:text-magenta hover:underline">View</a>
                 </td>
               </tr>
             {% endfor %}

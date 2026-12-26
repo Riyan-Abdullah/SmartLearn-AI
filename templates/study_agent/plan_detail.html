@@ -6,7 +6,7 @@
 {% block content %}
 <div class="space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <a href="{% url 'study_agent:hub' %}" class="text-sm font-semibold text-brand-700 hover:underline">&larr; Back to Study Planner Agent</a>
+    <a href="{% url 'study_agent:hub' %}" class="text-sm font-semibold text-lavender hover:text-magenta hover:underline">&larr; Back to Study Planner Agent</a>
     <div class="flex flex-wrap gap-2">
       {% if plan.session %}
         <a href="{% url 'study_agent:session_detail' plan.session.pk %}" class="ui-btn-secondary min-h-[38px] px-3.5 py-1.5 text-xs">
@@ -15,7 +15,7 @@
       {% endif %}
       <form method="post" action="{% url 'study_agent:plan_delete' plan.pk %}">
         {% csrf_token %}
-        <button type="submit" class="inline-flex min-h-[38px] items-center rounded-[10px] border border-accent-danger-border bg-accent-danger-soft px-3.5 py-1.5 text-xs font-semibold text-accent-danger transition-colors hover:bg-red-100">
+        <button type="submit" class="inline-flex min-h-[38px] items-center rounded-[10px] border border-accent-danger-border bg-accent-danger-soft px-3.5 py-1.5 text-xs font-semibold text-rose-300 transition-colors hover:bg-rose-500/20">
           Delete Plan
         </button>
       </form>
@@ -32,7 +32,7 @@
             {% include "components/status_badge.html" with text="Active" tone="success" dot=True %}
           {% endif %}
         </div>
-        <h2 class="mt-2.5 text-2xl font-extrabold tracking-tight text-navy-950">{{ plan.title }}</h2>
+        <h2 class="mt-2.5 text-2xl font-extrabold tracking-tight text-ink-primary">{{ plan.title }}</h2>
         <p class="mt-1 text-xs font-medium text-ink-muted tabular-nums">
           {{ plan.duration_days }}-Day Roadmap &middot; Starting {{ plan.start_date|date:"M d, Y" }}
         </p>
@@ -41,13 +41,13 @@
         {% endif %}
       </div>
       <div class="shrink-0 text-right">
-        <p class="text-4xl font-extrabold text-navy-950 tabular-nums">{{ plan.completion_percentage }}%</p>
+        <p class="text-4xl font-extrabold text-lavender tabular-nums">{{ plan.completion_percentage }}%</p>
         <p class="text-xs font-medium text-ink-muted tabular-nums">{{ plan.completed_tasks_count }} / {{ plan.total_tasks_count }} completed</p>
       </div>
     </div>
 
-    <div class="mt-5 h-3 w-full overflow-hidden rounded-full bg-surface-muted" role="progressbar" aria-valuenow="{{ plan.completion_percentage }}" aria-valuemin="0" aria-valuemax="100" aria-label="Study plan completion">
-      <div class="h-full rounded-full bg-brand-600 transition-all duration-300" style="width: {{ plan.completion_percentage }}%;"></div>
+    <div class="mt-5 h-3 w-full overflow-hidden rounded-full bg-bg-elevated" role="progressbar" aria-valuenow="{{ plan.completion_percentage }}" aria-valuemin="0" aria-valuemax="100" aria-label="Study plan completion">
+      <div class="h-full rounded-full bg-gradient-to-r from-purple-deep via-violet-primary to-lavender transition-all duration-300" style="width: {{ plan.completion_percentage }}%;"></div>
     </div>
 
     {% if not is_owner_student %}
@@ -70,8 +70,8 @@
     {% for day_num, tasks in grouped_days %}
       <div class="ui-card">
         <div class="flex items-center gap-2.5 border-b border-border-subtle pb-3">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-navy-800 text-xs font-extrabold text-white tabular-nums">D{{ day_num }}</span>
-          <h3 class="text-base font-extrabold text-navy-950">Day {{ day_num }}</h3>
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-purple-deep to-violet-primary text-xs font-extrabold text-white tabular-nums shadow-sm">D{{ day_num }}</span>
+          <h3 class="text-base font-extrabold text-ink-primary">Day {{ day_num }}</h3>
         </div>
         <div class="divide-y divide-border-subtle">
           {% for task in tasks %}
@@ -87,7 +87,7 @@
                   {% endif %}
                   <span class="text-xs font-semibold text-ink-muted tabular-nums">{{ task.subject_or_topic }} &middot; {{ task.estimated_minutes }} min</span>
                 </div>
-                <p class="mt-1.5 text-sm font-bold {% if task.status == 'COMPLETED' %}text-ink-muted line-through{% else %}text-navy-950{% endif %}">
+                <p class="mt-1.5 text-sm font-bold {% if task.status == 'COMPLETED' %}text-ink-muted line-through{% else %}text-ink-primary{% endif %}">
                   {{ task.title }}
                 </p>
                 {% if task.description %}
@@ -99,7 +99,7 @@
                 <form method="post" action="{% url 'study_agent:task_status' plan.pk task.pk %}" class="flex shrink-0 items-center gap-2">
                   {% csrf_token %}
                   <label for="status-{{ task.pk }}" class="sr-only">Task status</label>
-                  <select id="status-{{ task.pk }}" name="status" class="min-h-[38px] rounded-[10px] border border-border-strong bg-white px-3 py-1.5 text-xs font-semibold text-navy-900">
+                  <select id="status-{{ task.pk }}" name="status" class="min-h-[38px] rounded-[10px] border border-border-default bg-bg-secondary px-3 py-1.5 text-xs font-semibold text-ink-primary">
                     {% for key, label in status_choices %}
                       <option value="{{ key }}" {% if task.status == key %}selected{% endif %}>{{ label }}</option>
                     {% endfor %}
@@ -129,15 +129,15 @@
     <section class="ui-card">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="text-base font-bold text-navy-950">Recommended SmartLearn AI Study Tools</h3>
+          <h3 class="text-base font-bold text-ink-primary">Recommended SmartLearn AI Study Tools</h3>
           <p class="mt-0.5 text-xs text-ink-muted">Verified internal platform tools — no external unverified URLs.</p>
         </div>
         {% include "components/status_badge.html" with text="Verified Internal Links" tone="success" %}
       </div>
       <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {% for res in plan.recommended_resources %}
-          <a href="{{ res.url }}" class="rounded-xl border border-border-subtle bg-surface-subtle p-4 transition-all hover:-translate-y-0.5 hover:border-brand-600/50 hover:bg-white hover:shadow-card">
-            <p class="text-sm font-bold text-navy-950">{{ res.title }}</p>
+          <a href="{{ res.url }}" class="rounded-xl border border-border-subtle bg-bg-secondary p-4 transition-all hover:-translate-y-0.5 hover:border-violet-primary/50 hover:bg-bg-elevated hover:shadow-card">
+            <p class="text-sm font-bold text-ink-primary">{{ res.title }}</p>
             <p class="mt-1 text-xs leading-relaxed text-ink-secondary">{{ res.best_for }}</p>
           </a>
         {% endfor %}

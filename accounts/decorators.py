@@ -21,8 +21,24 @@ def student_required(view_func):
     def _wrapped(request, *args, **kwargs):
         if not request.user.is_authenticated:
             return redirect("accounts:login")
+        if request.user.is_superuser or request.user.is_staff:
+            return redirect("accounts:admin_dashboard")
         if not request.user.is_student:
             raise PermissionDenied("This page is restricted to student accounts.")
+        return view_func(request, *args, **kwargs)
+
+    return _wrapped
+
+
+def admin_required(view_func):
+    """Allow access only to authenticated staff/superuser administrators."""
+
+    @wraps(view_func)
+    def _wrapped(request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return redirect("accounts:login")
+        if not (request.user.is_superuser or request.user.is_staff):
+            raise PermissionDenied("This page is restricted to platform administrators.")
         return view_func(request, *args, **kwargs)
 
     return _wrapped

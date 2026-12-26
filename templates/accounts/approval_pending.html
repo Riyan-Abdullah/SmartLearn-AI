@@ -3,21 +3,22 @@
 {% block title %}{% if is_rejected %}Approval Rejected{% else %}Approval Pending{% endif %} — SmartLearn AI{% endblock %}
 
 {% block content %}
-<section class="bg-surface-subtle bg-academic-grid py-16 sm:py-24">
-  <div class="mx-auto max-w-xl px-4 sm:px-6 lg:px-8">
-    <div class="rounded-2xl border border-border-strong bg-white p-8 text-center shadow-card-hover sm:p-10">
+<section class="relative overflow-hidden bg-transparent bg-cosmic-grid py-16 sm:py-24">
+  <div class="pointer-events-none absolute -top-20 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-violet-primary/15 blur-3xl" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-xl px-4 sm:px-6 lg:px-8">
+    <div class="rounded-2xl border border-border-default bg-bg-card p-8 text-center shadow-card-hover sm:p-10">
       <div class="mx-auto mb-4">
         {% include "components/messages.html" %}
       </div>
 
       {% if is_rejected %}
-        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-accent-danger-border bg-accent-danger-soft text-accent-danger">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-accent-danger-border bg-accent-danger-soft text-rose-300">
           <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
         </div>
         <div class="mt-5">
           {% include "components/status_badge.html" with text="Status: Rejected by Admin" tone="danger" dot=True %}
         </div>
-        <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl">
+        <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-ink-primary sm:text-3xl">
           Teacher access was not approved
         </h1>
         <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
@@ -25,13 +26,13 @@
           rejected. Please contact a SmartLearn AI administrator if you believe this is a mistake.
         </p>
       {% else %}
-        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-accent-amber-border bg-accent-amber-soft text-accent-amber">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-accent-amber-border bg-accent-amber-soft text-amber-300">
           <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
         <div class="mt-5">
           {% include "components/status_badge.html" with text="Status: Pending Admin Approval" tone="warning" dot=True %}
         </div>
-        <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl">
+        <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-ink-primary sm:text-3xl">
           Your teacher account is awaiting review
         </h1>
         <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
@@ -41,22 +42,22 @@
         </p>
       {% endif %}
 
-      <dl class="mt-7 grid gap-4 rounded-xl border border-border-subtle bg-surface-subtle p-4 text-left text-sm sm:grid-cols-2">
+      <dl class="mt-7 grid gap-4 rounded-xl border border-border-subtle bg-bg-secondary p-4 text-left text-sm sm:grid-cols-2">
         <div>
           <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Email</dt>
-          <dd class="mt-0.5 truncate font-semibold text-navy-900">{{ user.email }}</dd>
+          <dd class="mt-0.5 truncate font-semibold text-ink-primary">{{ user.email }}</dd>
         </div>
         <div>
           <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Requested Role</dt>
-          <dd class="mt-0.5 font-semibold text-navy-900">{{ user.get_role_display }}</dd>
+          <dd class="mt-0.5 font-semibold text-ink-primary">{{ user.get_role_display }}</dd>
         </div>
         <div>
           <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Username</dt>
-          <dd class="mt-0.5 font-semibold text-navy-900">@{{ user.username }}</dd>
+          <dd class="mt-0.5 font-semibold text-ink-primary">@{{ user.username }}</dd>
         </div>
         <div>
           <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Submitted</dt>
-          <dd class="mt-0.5 font-semibold text-navy-900 tabular-nums">{{ user.created_at|date:"M d, Y" }}</dd>
+          <dd class="mt-0.5 font-semibold text-ink-primary tabular-nums">{{ user.created_at|date:"M d, Y" }}</dd>
         </div>
       </dl>
 
@@ -71,7 +72,7 @@
 
       <form method="post" action="{% url 'accounts:logout' %}" class="mt-5">
         {% csrf_token %}
-        <button type="submit" class="text-sm font-semibold text-ink-secondary hover:text-navy-900 hover:underline">
+        <button type="submit" class="text-sm font-semibold text-ink-secondary hover:text-lavender hover:underline">
           Sign out of this account
         </button>
       </form>

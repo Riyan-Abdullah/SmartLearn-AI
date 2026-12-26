@@ -1,11 +1,11 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% block title %}Dashboard — SmartLearn AI{% endblock %}</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Cpath d='M25 14v5M7 14l9-4.5L25 14l-9 4.5z' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236D28D9'/%3E%3Cstop offset='1' stop-color='%238B5CF6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M25 14v5M7 14l9-4.5L25 14l-9 4.5z' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,12 +13,19 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="{% static 'css/output.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/output.css' %}?v=3" />
+  {% block extra_head %}{% endblock %}
 </head>
-<body class="min-h-screen bg-surface-subtle text-ink-primary antialiased">
+<body class="relative min-h-screen bg-canvas text-ink-primary antialiased selection:bg-violet-primary/35 selection:text-white">
+  <div
+    id="sl-ambient-3d"
+    data-3d-preset="{% if active_nav == 'handwriting' %}handwriting{% elif active_nav == 'genai' %}genai{% elif active_nav == 'study_agent' %}study_agent{% elif active_nav == 'records' %}academics{% elif user.is_superuser or user.is_staff %}admin{% elif user.is_approved_teacher %}teacher{% else %}student{% endif %}"
+    class="pointer-events-none fixed inset-0 z-0"
+    aria-hidden="true"
+  ></div>
   <a
     href="#dashboard-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-purple-deep focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
   >
     Skip to dashboard content
   </a>
@@ -26,119 +33,102 @@
   <!-- Mobile Sidebar Backdrop -->
   <div
     id="sidebar-backdrop"
-    class="fixed inset-0 z-40 hidden bg-navy-950/55 backdrop-blur-[1px] lg:hidden"
+    class="fixed inset-0 z-40 hidden bg-canvas/80 backdrop-blur-xs lg:hidden"
     aria-hidden="true"
   ></div>
 
-  <div class="flex min-h-screen">
-    <!-- Unified 3-Group Sidebar Navigation -->
+  <div class="relative z-10 flex min-w-0 min-h-screen">
+    <!-- Midnight Purple Unified Sidebar Navigation -->
     <aside
       id="dashboard-sidebar"
-      class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-white/10 bg-navy-900 text-slate-200 transition-transform duration-200 ease-out lg:static lg:translate-x-0"
+      class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-border-subtle bg-bg-secondary text-ink-secondary transition-transform duration-200 ease-out lg:static lg:translate-x-0"
       aria-label="Dashboard navigation"
     >
       <!-- Brand Header -->
-      <div class="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
-        <a
-          href="{% url 'core:home' %}"
-          class="flex items-center gap-2.5 text-white transition-opacity hover:opacity-90"
-        >
-          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-xs">
+      <div class="flex h-16 shrink-0 items-center justify-between border-b border-border-subtle px-5">
+        <a href="{% url 'core:home' %}" class="flex items-center gap-2.5 text-ink-primary transition-opacity hover:opacity-90">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-purple-deep to-violet-primary text-white shadow-xs">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
               <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
             </svg>
           </span>
           <span class="text-base font-extrabold tracking-tight">
-            SmartLearn <span class="text-brand-500">AI</span>
+            SmartLearn <span class="text-lavender">AI</span>
           </span>
         </a>
         <button
           id="sidebar-close-btn"
           type="button"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white lg:hidden"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl text-ink-secondary hover:bg-elevated hover:text-ink-primary lg:hidden"
           aria-label="Close sidebar"
         >
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
+            <path d="M18 6 6 18" /><path d="m6 6 12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- Navigation Groups -->
+      <!-- Navigation Groups (Mapped Strictly to Real Django Routes) -->
       <nav class="flex-1 space-y-6 overflow-y-auto px-3 py-5" aria-label="Primary workspace navigation">
-        <!-- Group 1: Workspace -->
+        <!-- Group 1: Overview & Academics -->
         <div>
-          <p class="px-3 pb-2 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
-            Workspace
-          </p>
+          <p class="px-3 pb-2 text-[10px] font-bold tracking-widest text-ink-dim uppercase">Overview</p>
           <div class="space-y-1">
             <a
               href="{% url 'accounts:dashboard' %}"
-              class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {% if active_nav == 'dashboard' %}bg-brand-600 text-white shadow-xs{% else %}text-slate-300 hover:bg-white/10 hover:text-white{% endif %}"
+              class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all {% if active_nav == 'dashboard' %}bg-gradient-to-r from-purple-deep to-violet-primary text-white shadow-xs{% else %}text-ink-secondary hover:bg-elevated hover:text-ink-primary{% endif %}"
               {% if active_nav == 'dashboard' %}aria-current="page"{% endif %}
             >
               <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="7" height="9" x="3" y="3" rx="1" />
-                <rect width="7" height="5" x="14" y="3" rx="1" />
-                <rect width="7" height="9" x="14" y="12" rx="1" />
-                <rect width="7" height="5" x="3" y="16" rx="1" />
+                <rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" />
               </svg>
-              Dashboard
+              {% if user.is_superuser or user.is_staff %}Admin Overview{% else %}Overview{% endif %}
             </a>
 
             {% if user.is_student %}
               <a
                 href="{% url 'academics:student_records' %}"
-                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {% if active_nav == 'records' %}bg-brand-600 text-white shadow-xs{% else %}text-slate-300 hover:bg-white/10 hover:text-white{% endif %}"
+                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all {% if active_nav == 'records' %}bg-gradient-to-r from-purple-deep to-violet-primary text-white shadow-xs{% else %}text-ink-secondary hover:bg-elevated hover:text-ink-primary{% endif %}"
                 {% if active_nav == 'records' %}aria-current="page"{% endif %}
               >
                 <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <path d="M14 2v6h6" />
-                  <line x1="16" x2="8" y1="13" y2="13" />
-                  <line x1="16" x2="8" y1="17" y2="17" />
+                  <path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" />
                 </svg>
-                My Records
+                EDA &amp; Machine Learning
               </a>
             {% elif user.is_approved_teacher %}
               <a
                 href="{% url 'academics:teacher_records' %}"
-                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {% if active_nav == 'records' %}bg-brand-600 text-white shadow-xs{% else %}text-slate-300 hover:bg-white/10 hover:text-white{% endif %}"
+                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all {% if active_nav == 'records' %}bg-gradient-to-r from-purple-deep to-violet-primary text-white shadow-xs{% else %}text-ink-secondary hover:bg-elevated hover:text-ink-primary{% endif %}"
                 {% if active_nav == 'records' %}aria-current="page"{% endif %}
               >
                 <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <path d="M14 2v6h6" />
-                  <line x1="16" x2="8" y1="13" y2="13" />
-                  <line x1="16" x2="8" y1="17" y2="17" />
+                  <path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" />
                 </svg>
-                Academic Records
+                Records &amp; ML Analytics
               </a>
             {% endif %}
 
             {% if user.is_student %}
               <a
                 href="{% url 'handwriting:list' %}"
-                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {% if active_nav == 'handwriting' %}bg-brand-600 text-white shadow-xs{% else %}text-slate-300 hover:bg-white/10 hover:text-white{% endif %}"
+                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all {% if active_nav == 'handwriting' %}bg-gradient-to-r from-purple-deep to-violet-primary text-white shadow-xs{% else %}text-ink-secondary hover:bg-elevated hover:text-ink-primary{% endif %}"
                 {% if active_nav == 'handwriting' %}aria-current="page"{% endif %}
               >
                 <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 20h9" />
-                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  <path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
                 </svg>
-                Handwriting OCR
+                Handwriting Recognition
               </a>
             {% elif user.is_approved_teacher %}
               <a
                 href="{% url 'handwriting:teacher_list' %}"
-                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {% if active_nav == 'handwriting' %}bg-brand-600 text-white shadow-xs{% else %}text-slate-300 hover:bg-white/10 hover:text-white{% endif %}"
+                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all {% if active_nav == 'handwriting' %}bg-gradient-to-r from-purple-deep to-violet-primary text-white shadow-xs{% else %}text-ink-secondary hover:bg-elevated hover:text-ink-primary{% endif %}"
                 {% if active_nav == 'handwriting' %}aria-current="page"{% endif %}
               >
                 <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 20h9" />
-                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  <path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
                 </svg>
                 Handwriting Review
               </a>
@@ -146,96 +136,96 @@
           </div>
         </div>
 
-        <!-- Group 2: AI & Study Planning (All Live) -->
+        <!-- Group 2: Intelligent AI Workspace -->
         {% if user.is_student or user.is_approved_teacher %}
           <div>
-            <p class="px-3 pb-2 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
-              AI &amp; Planning
-            </p>
+            <p class="px-3 pb-2 text-[10px] font-bold tracking-widest text-ink-dim uppercase">AI Intelligence</p>
             <div class="space-y-1">
               <a
                 href="{% url 'genai:hub' %}"
-                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {% if active_nav == 'genai' %}bg-brand-600 text-white shadow-xs{% else %}text-slate-300 hover:bg-white/10 hover:text-white{% endif %}"
+                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all {% if active_nav == 'genai' %}bg-gradient-to-r from-purple-deep to-violet-primary text-white shadow-xs{% else %}text-ink-secondary hover:bg-elevated hover:text-ink-primary{% endif %}"
                 {% if active_nav == 'genai' %}aria-current="page"{% endif %}
               >
                 <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3l1.9 5.8L20 10.7l-4.9 3.6L17 20l-5-3.6L7 20l1.9-5.7L4 10.7l6.1-1.9z" />
                 </svg>
-                AI Learning Studio
+                AI Assistant
               </a>
 
               <a
                 href="{% url 'study_agent:hub' %}"
-                class="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {% if active_nav == 'study_agent' %}bg-brand-600 text-white shadow-xs{% else %}text-slate-300 hover:bg-white/10 hover:text-white{% endif %}"
+                class="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm font-medium transition-all {% if active_nav == 'study_agent' %}bg-gradient-to-r from-purple-deep to-violet-primary text-white shadow-xs{% else %}text-ink-secondary hover:bg-elevated hover:text-ink-primary{% endif %}"
                 {% if active_nav == 'study_agent' %}aria-current="page"{% endif %}
               >
                 <span class="flex items-center gap-3">
                   <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-                    <line x1="16" x2="16" y1="2" y2="6" />
-                    <line x1="8" x2="8" y1="2" y2="6" />
-                    <line x1="3" x2="21" y1="10" y2="10" />
-                    <path d="m9 16 2 2 4-4" />
+                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" /><line x1="16" x2="16" y1="2" y2="6" /><line x1="8" x2="8" y1="2" y2="6" /><line x1="3" x2="21" y1="10" y2="10" /><path d="m9 16 2 2 4-4" />
                   </svg>
-                  Study Planner Agent
+                  Study Agent
                 </span>
-                <span class="rounded-full bg-accent-teal/30 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-teal-100 uppercase">AI</span>
+                <span class="rounded-full border border-magenta/35 bg-magenta/15 px-1.5 py-0.5 text-[10px] font-bold text-magenta uppercase">Agent</span>
               </a>
             </div>
           </div>
         {% endif %}
 
-        <!-- Group 3: Account -->
+        <!-- Group 3: Account & Settings -->
         <div>
-          <p class="px-3 pb-2 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
-            Account
-          </p>
+          <p class="px-3 pb-2 text-[10px] font-bold tracking-widest text-ink-dim uppercase">Account</p>
           <div class="space-y-1">
             <a
               href="{% url 'accounts:profile' %}"
-              class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {% if active_nav == 'profile' %}bg-brand-600 text-white shadow-xs{% else %}text-slate-300 hover:bg-white/10 hover:text-white{% endif %}"
+              class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all {% if active_nav == 'profile' %}bg-gradient-to-r from-purple-deep to-violet-primary text-white shadow-xs{% else %}text-ink-secondary hover:bg-elevated hover:text-ink-primary{% endif %}"
               {% if active_nav == 'profile' %}aria-current="page"{% endif %}
             >
               <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="5" />
-                <path d="M20 21a8 8 0 1 0-16 0" />
+                <circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 1 0-16 0" />
               </svg>
-              My Profile
+              Settings &amp; Profile
             </a>
+
+            {% if user.is_staff %}
+              <a
+                href="/admin/"
+                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-secondary transition-all hover:bg-elevated hover:text-ink-primary"
+              >
+                <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                Django Admin
+              </a>
+            {% endif %}
 
             <a
               href="{% url 'core:home' %}"
-              class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+              class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-secondary transition-all hover:bg-elevated hover:text-ink-primary"
             >
               <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                <polyline points="9 22 9 12 15 12 15 22" />
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" />
               </svg>
               Public Home
             </a>
           </div>
         </div>
-
-        {% block sidebar_extra %}{% endblock %}
       </nav>
 
       <!-- User Summary & Logout Footer -->
-      <div class="border-t border-white/10 p-4">
+      <div class="border-t border-border-subtle p-4">
         <div class="flex items-center gap-3">
           {% if user.profile_image %}
-            <img
-              src="{{ user.profile_image.url }}"
-              alt="{{ user.display_name }}"
-              class="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-white/20"
-            />
+            <img src="{{ user.profile_image.url }}" alt="{{ user.display_name }}" class="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-violet-primary/40" />
           {% else %}
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-700 text-xs font-bold text-white ring-2 ring-white/15">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-purple-deep text-xs font-bold text-white ring-2 ring-violet-primary/40">
               {{ user.initials }}
             </span>
           {% endif %}
           <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-semibold text-white">{{ user.display_name }}</p>
-            <p class="truncate text-xs text-slate-400">{{ user.get_role_display }}</p>
+            <p class="truncate text-sm font-semibold text-ink-primary">{{ user.display_name }}</p>
+            {% if user.is_superuser or user.is_staff %}
+              <p class="truncate text-xs text-lavender">Administrator</p>
+            {% else %}
+              <p class="truncate text-xs text-lavender">{{ user.get_role_display }}</p>
+            {% endif %}
           </div>
         </div>
 
@@ -243,59 +233,51 @@
           {% csrf_token %}
           <button
             type="submit"
-            class="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-100 transition-colors hover:bg-white/15 hover:text-white"
+            class="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl border border-border-subtle bg-card px-3 py-2 text-xs font-semibold text-ink-primary transition-colors hover:border-violet-primary/50 hover:bg-elevated"
           >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-              <polyline points="16 17 21 12 16 7" />
-              <line x1="21" x2="9" y1="12" y2="12" />
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" />
             </svg>
-            Sign Out
+            Logout
           </button>
         </form>
       </div>
     </aside>
 
     <!-- Main Content Column -->
-    <div class="flex min-w-0 flex-1 flex-col">
+    <div class="flex min-w-0 flex-1 flex-col bg-transparent">
       <!-- Top Bar -->
-      <header class="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-border-subtle bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+      <header class="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-border-subtle bg-bg-secondary/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
         <div class="flex min-w-0 items-center gap-3">
           <button
             id="sidebar-open-btn"
             type="button"
-            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-subtle text-ink-secondary hover:bg-surface-muted hover:text-navy-900 lg:hidden"
+            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-card text-ink-secondary hover:border-violet-primary/50 hover:text-ink-primary lg:hidden"
             aria-expanded="false"
             aria-controls="dashboard-sidebar"
             aria-label="Open sidebar"
           >
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="4" x2="20" y1="7" y2="7" />
-              <line x1="4" x2="20" y1="12" y2="12" />
-              <line x1="4" x2="20" y1="17" y2="17" />
+              <line x1="4" x2="20" y1="7" y2="7" /><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="17" y2="17" />
             </svg>
           </button>
-          <h1 class="truncate text-base font-extrabold tracking-tight text-navy-950 sm:text-lg">
+          <h1 class="truncate text-base font-extrabold tracking-tight text-ink-primary sm:text-lg">
             {% block page_heading %}Dashboard{% endblock %}
           </h1>
         </div>
 
         <div class="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <span class="hidden ui-badge ui-badge-info sm:inline-flex">
-            {{ user.get_role_display }} Portal
+            {% if user.is_superuser or user.is_staff %}Admin Portal{% else %}{{ user.get_role_display }} Portal{% endif %}
           </span>
           <a
             href="{% url 'accounts:profile' %}"
-            class="flex items-center gap-2 rounded-full border border-border-subtle bg-white p-1 pr-3 text-xs font-semibold text-navy-900 transition-colors hover:border-border-strong hover:bg-surface-subtle"
+            class="flex items-center gap-2 rounded-full border border-border-subtle bg-card p-1 pr-3 text-xs font-semibold text-ink-primary transition-colors hover:border-violet-primary/50 hover:bg-elevated"
           >
             {% if user.profile_image %}
-              <img
-                src="{{ user.profile_image.url }}"
-                alt="{{ user.display_name }}"
-                class="h-7 w-7 rounded-full object-cover"
-              />
+              <img src="{{ user.profile_image.url }}" alt="{{ user.display_name }}" class="h-7 w-7 rounded-full object-cover" />
             {% else %}
-              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-navy-800 text-[11px] font-bold text-white">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-purple-deep text-[11px] font-bold text-white">
                 {{ user.initials }}
               </span>
             {% endif %}
@@ -306,7 +288,7 @@
 
       <!-- Scrollable Workspace Content -->
       <main id="dashboard-content" class="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        <div class="mx-auto max-w-6xl animate-page-in">
+        <div class="mx-auto max-w-7xl space-y-6 animate-page-in">
           {% include "components/messages.html" %}
           {% block content %}{% endblock %}
         </div>
@@ -314,7 +296,8 @@
     </div>
   </div>
 
-  <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/main.js' %}?v=4" defer></script>
+  <script type="module" src="{% static 'js/ambient-3d.js' %}?v=1"></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>

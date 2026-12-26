@@ -6,11 +6,11 @@
 {% block content %}
 <div class="space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <a href="{% url 'genai:hub' %}" class="text-sm font-semibold text-brand-700 hover:underline">&larr; Back to AI Studio</a>
+    <a href="{% url 'genai:hub' %}" class="text-sm font-semibold text-lavender hover:text-magenta hover:underline">&larr; Back to AI Studio</a>
     <nav class="flex flex-wrap gap-2" aria-label="Filter AI history">
-      <a href="{% url 'genai:history' %}" class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors {% if not feature_filter %}bg-navy-800 text-white{% else %}border border-border-strong bg-white text-ink-secondary hover:bg-surface-muted{% endif %}">All</a>
+      <a href="{% url 'genai:history' %}" class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors {% if not feature_filter %}bg-gradient-to-r from-violet-primary to-purple-deep text-white shadow-sm{% else %}border border-border-default bg-bg-secondary text-ink-secondary hover:bg-bg-elevated hover:text-ink-primary{% endif %}">All</a>
       {% for key, label in feature_choices %}
-        <a href="{% url 'genai:history' %}?type={{ key }}" class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors {% if feature_filter == key %}bg-navy-800 text-white{% else %}border border-border-strong bg-white text-ink-secondary hover:bg-surface-muted{% endif %}">{{ label }}</a>
+        <a href="{% url 'genai:history' %}?type={{ key }}" class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors {% if feature_filter == key %}bg-gradient-to-r from-violet-primary to-purple-deep text-white shadow-sm{% else %}border border-border-default bg-bg-secondary text-ink-secondary hover:bg-bg-elevated hover:text-ink-primary{% endif %}">{{ label }}</a>
       {% endfor %}
     </nav>
   </div>
@@ -31,15 +31,15 @@
           <tbody>
             {% for item in items %}
               <tr>
-                <td class="font-bold text-navy-900">{{ item.title }}</td>
+                <td class="font-bold text-ink-primary">{{ item.title }}</td>
                 <td>{% include "components/status_badge.html" with text=item.get_feature_type_display tone="info" %}</td>
                 <td class="text-ink-secondary">{{ item.get_language_display }}</td>
                 <td class="text-ink-secondary tabular-nums">{{ item.created_at|date:"M d, Y H:i" }}</td>
                 <td class="space-x-3 text-right whitespace-nowrap">
-                  <a href="{% url 'genai:detail' item.pk %}" class="font-semibold text-brand-700 hover:underline">View</a>
+                  <a href="{% url 'genai:detail' item.pk %}" class="font-semibold text-lavender hover:underline">View</a>
                   <form method="post" action="{% url 'genai:delete' item.pk %}" class="inline">
                     {% csrf_token %}
-                    <button type="submit" class="font-semibold text-accent-danger hover:underline">Delete</button>
+                    <button type="submit" class="font-semibold text-rose-400 hover:text-rose-300 hover:underline">Delete</button>
                   </form>
                 </td>
               </tr>

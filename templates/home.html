@@ -1,137 +1,149 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}SmartLearn AI — Learn Smarter. Achieve More.{% endblock %}
+{% block title %}SmartLearn AI — Learn Smarter. Think Bigger. Go Beyond.{% endblock %}
 
 {% block content %}
 <!-- ============================================================
-     1. HERO SECTION — Authoritative Academic SaaS
+     1. IMMERSIVE HERO SECTION + INTERACTIVE 3D AI ROBOT BUDDY
      ============================================================ -->
-<section class="relative overflow-hidden border-b border-border-subtle bg-surface-subtle bg-academic-grid">
-  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-      <!-- Left Column -->
+<section data-robot-scope class="relative overflow-hidden border-b border-border-subtle bg-transparent bg-cosmic-grid">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- LEFT SIDE -->
       <div class="lg:col-span-6">
-        <div class="ui-badge ui-badge-info px-3.5 py-1.5">
-          <span class="h-1.5 w-1.5 rounded-full bg-brand-600" aria-hidden="true"></span>
-          AI &amp; Data Science Platform &middot; 6 Integrated Modules
+        <div class="ui-badge ui-badge-info px-3.5 py-1.5 text-[11px] font-bold tracking-widest uppercase">
+          <span class="h-1.5 w-1.5 rounded-full bg-magenta" aria-hidden="true"></span>
+          The Future of Intelligent Learning
         </div>
 
-        <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-navy-950 sm:text-5xl lg:text-[3.4rem] lg:leading-[1.09]">
-          Learn Smarter.<br />
-          <span class="text-brand-600">Achieve More.</span>
+        <h1
+          class="mt-6 text-4xl font-extrabold tracking-tight text-ink-primary sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+          Learn Smarter.
+          <span
+            class="block bg-gradient-to-r from-lavender via-violet-primary to-magenta bg-clip-text text-transparent">
+            Think Bigger.
+          </span>
+          Go Beyond.
         </h1>
 
         <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
-          An intelligent education platform that unites academic analytics,
-          machine learning prediction, handwritten word recognition, generative
-          study tools, and agentic study planning — all inside one role-aware workspace.
+          Experience a new era of education powered by intelligent learning,
+          machine learning, deep learning, and autonomous AI.
         </p>
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           {% if user.is_authenticated %}
-            <a href="{% url 'accounts:dashboard' %}" class="ui-btn-primary min-h-[48px] px-6 text-sm shadow-sm">
-              Open My Dashboard
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
+          <a href="{% url 'accounts:dashboard' %}" class="ui-btn-primary min-h-[48px] px-6 shadow-card-hover">
+            Explore SmartLearn
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
           {% else %}
-            <a href="{% url 'accounts:register' %}" class="ui-btn-primary min-h-[48px] px-6 text-sm shadow-sm">
-              Get Started Free
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
+          <a href="{% url 'accounts:register' %}" class="ui-btn-primary min-h-[48px] px-6 shadow-card-hover">
+            Explore SmartLearn
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
           {% endif %}
-          <a href="#features" class="ui-btn-secondary min-h-[48px] px-6 text-sm">
-            Explore AI Capabilities
+          <a href="#ai-buddy" class="ui-btn-secondary min-h-[48px] px-6">
+            Meet Your AI Buddy
           </a>
         </div>
 
-        <!-- Grounded Real Stack Summary -->
-        <dl class="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border-subtle pt-6 sm:grid-cols-3 sm:max-w-lg">
+        <!-- Honest Trust Indicators (No Invented Statistics) -->
+        <dl class="mt-10 grid grid-cols-2 gap-4 border-t border-border-subtle pt-6 sm:grid-cols-3">
           <div>
-            <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">ML &amp; Analytics</dt>
-            <dd class="mt-1 text-sm font-bold text-navy-900">Scikit-learn</dd>
+            <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">ML Engine</dt>
+            <dd class="mt-1 text-sm font-bold text-ink-primary">UCI Random Forest</dd>
           </div>
           <div>
-            <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Deep Learning</dt>
-            <dd class="mt-1 text-sm font-bold text-navy-900">PyTorch CRNN</dd>
+            <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">Vision OCR</dt>
+            <dd class="mt-1 text-sm font-bold text-ink-primary">PyTorch CRNN</dd>
           </div>
           <div>
             <dt class="text-[11px] font-bold tracking-wider text-ink-muted uppercase">GenAI &amp; Agent</dt>
-            <dd class="mt-1 text-sm font-bold text-navy-900">Gemini 2.5 Flash</dd>
+            <dd class="mt-1 text-sm font-bold text-ink-primary">Gemini 2.5 Flash</dd>
           </div>
         </dl>
       </div>
 
-      <!-- Right Column: Live 6-Component Platform Overview Card (Honest — zero fake stats) -->
-      <div class="lg:col-span-6">
-        <div class="rounded-2xl border border-border-strong bg-white p-5 shadow-elevated sm:p-6">
-          <div class="flex items-center justify-between border-b border-border-subtle pb-4">
-            <div class="flex items-center gap-3">
-              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-900 text-white">
-                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
-                </svg>
-              </span>
-              <div>
-                <p class="text-sm font-extrabold text-navy-950">SmartLearn AI Ecosystem</p>
-                <p class="text-xs text-ink-muted">Unified Architecture Overview</p>
-              </div>
-            </div>
-            {% include "components/status_badge.html" with text="All Modules Live" tone="success" dot=True %}
+      <!-- RIGHT SIDE: Interactive 3D Three.js AI Robot Buddy -->
+      <div id="ai-buddy" class="lg:col-span-6">
+        <div
+          class="relative mx-auto max-w-lg rounded-3xl border border-border-subtle bg-card/65 p-4 shadow-elevated backdrop-blur-sm sm:p-5">
+          <!-- Ambient Violet Glow Backdrop -->
+          <div class="pointer-events-none absolute inset-0 rounded-3xl bg-violet-aura" aria-hidden="true"></div>
+
+          <!-- Top Status Strip -->
+          <div class="relative z-10 flex items-center justify-between gap-2 pb-2">
+            <span class="ui-badge ui-badge-info">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent-emerald" aria-hidden="true"></span>
+              Live 3D Companion
+            </span>
+            <span class="text-xs font-medium text-ink-secondary">WebGL &middot; Real-Time Tracking</span>
           </div>
 
-          <ul class="mt-4 space-y-2.5" aria-label="Integrated platform modules">
-            <li class="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-subtle p-3">
-              <div class="flex min-w-0 items-center gap-3">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-                </span>
-                <div class="min-w-0">
-                  <p class="truncate text-sm font-bold text-navy-900">Academic Analytics &amp; ML Prediction</p>
-                  <p class="truncate text-xs text-ink-muted">UCI Math EDA, final-grade &amp; at-risk Random Forest</p>
-                </div>
-              </div>
-              <span class="ui-badge ui-badge-info shrink-0">ML</span>
-            </li>
+          <!-- Floating Capability Badges (Non-Crowded Corners) -->
+          <div class="relative">
+            <div class="pointer-events-none absolute top-3 left-1 z-10 hidden sm:block">
+              <span class="ui-badge ui-badge-info shadow-card">Machine Learning</span>
+            </div>
+            <div class="pointer-events-none absolute top-3 right-1 z-10 hidden sm:block">
+              <span class="ui-badge ui-badge-teal shadow-card">Deep Learning</span>
+            </div>
+            <div class="pointer-events-none absolute bottom-16 left-1 z-10 hidden sm:block">
+              <span class="ui-badge ui-badge-info shadow-card">Generative AI</span>
+            </div>
+            <div class="pointer-events-none absolute bottom-16 right-1 z-10 hidden sm:block">
+              <span class="ui-badge ui-badge-teal shadow-card">Agentic AI</span>
+            </div>
+            <div class="pointer-events-none absolute top-14 right-2 z-10 hidden md:block">
+              <span class="ui-badge ui-badge-neutral shadow-card">Handwriting Recognition</span>
+            </div>
 
-            <li class="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-white p-3">
-              <div class="flex min-w-0 items-center gap-3">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-teal-soft text-accent-teal">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <!-- 3D WebGL Canvas Mount -->
+            <div id="hero-robot-canvas" data-smartlearn-robot data-robot-mode="hero"
+              class="relative h-[340px] w-full sm:h-[400px]">
+              <!-- Accessible Fallback Only If WebGL Context Fails -->
+              <div data-robot-fallback
+                class="hidden flex h-full flex-col items-center justify-center rounded-2xl border border-border-subtle bg-bg-secondary p-6 text-center">
+                <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-primary/20 text-lavender">
+                  <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="10" x="5" y="7" rx="3" />
+                    <path d="M12 7V4" />
+                    <circle cx="9.5" cy="12" r="1" />
+                    <circle cx="14.5" cy="12" r="1" />
+                    <path d="M9 15h6" />
+                  </svg>
                 </span>
-                <div class="min-w-0">
-                  <p class="truncate text-sm font-bold text-navy-900">Handwritten Word Recognition</p>
-                  <p class="truncate text-xs text-ink-muted">GPU-trained CRNN (CNN + BiLSTM + CTC) on IAM 3.0</p>
-                </div>
+                <p class="mt-3 text-sm font-bold text-ink-primary">SmartLearn AI Buddy</p>
+                <p class="mt-1 text-xs text-ink-secondary">3D WebGL preview is unavailable in this browser context.</p>
               </div>
-              <span class="ui-badge ui-badge-teal shrink-0">DL</span>
-            </li>
+            </div>
+          </div>
 
-            <li class="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-white p-3">
-              <div class="flex min-w-0 items-center gap-3">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10.7l-4.9 3.6L17 20l-5-3.6L7 20l1.9-5.7L4 10.7l6.1-1.9z"/></svg>
-                </span>
-                <div class="min-w-0">
-                  <p class="truncate text-sm font-bold text-navy-900">Generative AI Learning Studio</p>
-                  <p class="truncate text-xs text-ink-muted">Notes, MCQs, Explainer (EN/Roman Urdu), Summarizer, Chat</p>
-                </div>
-              </div>
-              <span class="ui-badge ui-badge-info shrink-0">GenAI</span>
-            </li>
-
-            <li class="flex items-center justify-between gap-3 rounded-xl border border-navy-700/15 bg-navy-900 p-3 text-white">
-              <div class="flex min-w-0 items-center gap-3">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-                </span>
-                <div class="min-w-0">
-                  <p class="truncate text-sm font-bold text-white">Agentic AI Study Planner</p>
-                  <p class="truncate text-xs text-slate-300">6-tool Gemini function calling with atomic roadmaps</p>
-                </div>
-              </div>
-              <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-teal-200 shrink-0">Agent</span>
-            </li>
-          </ul>
+          <!-- Friendly Buddy Caption & Cursor Hint -->
+          <div
+            class="relative z-10 mt-1 flex flex-col items-center justify-between gap-2 border-t border-border-subtle pt-3.5 text-center sm:flex-row sm:text-left">
+            <div>
+              <p class="text-sm font-bold text-ink-primary">Hey! I'm your SmartLearn buddy.</p>
+              <p class="text-xs text-lavender">Move your cursor and say hello!</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-1.5 sm:hidden">
+              <span class="ui-badge ui-badge-info">ML</span>
+              <span class="ui-badge ui-badge-teal">DL OCR</span>
+              <span class="ui-badge ui-badge-info">GenAI</span>
+              <span class="ui-badge ui-badge-teal">Agent</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -139,290 +151,282 @@
 </section>
 
 <!-- ============================================================
-     2. INTEGRATED AI CAPABILITIES (#features)
+     2. FEATURES SECTION — "Everything You Need to Learn Intelligently"
      ============================================================ -->
-<section id="features" class="scroll-mt-20 bg-white py-20 sm:py-24">
+<section id="features" class="scroll-mt-24 bg-bg-secondary/75 py-20 sm:py-24">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-2xl text-center reveal">
-      <p class="text-xs font-bold tracking-widest text-brand-700 uppercase">Platform Capabilities</p>
-      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">
-        Six integrated intelligence pillars
+      <p class="text-xs font-bold tracking-widest text-lavender uppercase">Six Core Pillars</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink-primary sm:text-4xl">
+        Everything You Need to Learn Intelligently
       </h2>
       <p class="mt-4 text-base leading-relaxed text-ink-secondary">
-        Every module is wired into real Django views, server-side authorization,
-        and verified models — no mockups or fabricated outputs.
+        All six project components work together inside real Django views — zero
+        mockups or fabricated analytics.
       </p>
     </div>
 
     <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <!-- 1. EDA & Academic Analytics -->
-      <article class="ui-card-interactive reveal flex flex-col">
+      <!-- 1. Exploratory Data Analysis -->
+      <a href="{% url 'academics:student_records' %}" class="ui-card-interactive reveal group flex flex-col">
         <div class="flex items-center justify-between">
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect width="4" height="7" x="7" y="10" rx="1"/><rect width="4" height="12" x="14" y="5" rx="1"/></svg>
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-lavender/30 bg-violet-primary/15 text-lavender transition-colors group-hover:bg-violet-primary group-hover:text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18" />
+              <rect width="4" height="7" x="7" y="10" rx="1" />
+              <rect width="4" height="12" x="14" y="5" rx="1" />
+            </svg>
           </span>
-          {% include "components/status_badge.html" with text="EDA" tone="info" %}
+          {% include "components/status_badge.html" with text="Phase 3 · EDA" tone="info" %}
         </div>
-        <h3 class="mt-5 text-lg font-bold text-navy-950">Academic Analytics</h3>
+        <h3 class="mt-5 text-lg font-bold text-ink-primary">Exploratory Data Analysis</h3>
         <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
-          Track attendance, assignment scores, study habits, and period grades
-          with structured exploratory insights derived from the UCI Student Performance dataset.
+          Statistical distributions, correlations, and study-habit insights grounded
+          in the UCI Student Performance dataset and real student records.
         </p>
-      </article>
+        <span class="mt-4 text-xs font-semibold text-lavender group-hover:underline">View Academic Records &rarr;</span>
+      </a>
 
-      <!-- 2. Machine Learning Prediction -->
-      <article class="ui-card-interactive reveal flex flex-col">
+      <!-- 2. Machine Learning -->
+      <a href="{% url 'academics:student_records' %}" class="ui-card-interactive reveal group flex flex-col">
         <div class="flex items-center justify-between">
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-lavender/30 bg-violet-primary/15 text-lavender transition-colors group-hover:bg-violet-primary group-hover:text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 7-8.5 8.5-5-5L2 17" />
+              <path d="M16 7h6v6" />
+            </svg>
           </span>
-          {% include "components/status_badge.html" with text="Machine Learning" tone="info" %}
+          {% include "components/status_badge.html" with text="Scikit-learn" tone="info" %}
         </div>
-        <h3 class="mt-5 text-lg font-bold text-navy-950">Performance Prediction</h3>
+        <h3 class="mt-5 text-lg font-bold text-ink-primary">Machine Learning</h3>
         <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
-          Random Forest regression and classification pipelines provide early-warning
-          at-risk estimates and projected final grades with transparent disclaimers.
+          Random Forest regression and classification pipelines estimate final period
+          grades (G3) and early at-risk status cleanly with disclaimers.
         </p>
-      </article>
+        <span class="mt-4 text-xs font-semibold text-lavender group-hover:underline">Explore ML Predictions
+          &rarr;</span>
+      </a>
 
-      <!-- 3. Deep Learning Handwriting OCR -->
-      <article class="ui-card-interactive reveal flex flex-col">
+      <!-- 3. Deep Learning -->
+      <a href="{% url 'handwriting:list' %}" class="ui-card-interactive reveal group flex flex-col">
         <div class="flex items-center justify-between">
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-teal-soft text-accent-teal">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-magenta/30 bg-magenta/15 text-magenta transition-colors group-hover:bg-magenta group-hover:text-canvas">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
           </span>
-          {% include "components/status_badge.html" with text="Deep Learning" tone="teal" %}
+          {% include "components/status_badge.html" with text="PyTorch CRNN" tone="teal" %}
         </div>
-        <h3 class="mt-5 text-lg font-bold text-navy-950">Handwriting Recognition</h3>
+        <h3 class="mt-5 text-lg font-bold text-ink-primary">Deep Learning</h3>
         <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
-          Upload single handwritten word images for automated transcription using
-          a PyTorch CRNN (CNN + BiLSTM + CTC) model trained on IAM 3.0.
+          GPU-trained CNN + BiLSTM + CTC handwriting recognizer converts uploaded
+          handwritten word images into clean digital text.
         </p>
-      </article>
+        <span class="mt-4 text-xs font-semibold text-magenta group-hover:underline">Open Handwriting OCR &rarr;</span>
+      </a>
 
-      <!-- 4. Generative AI Studio -->
-      <article class="ui-card-interactive reveal flex flex-col">
+      <!-- 4. Generative AI -->
+      <a href="{% url 'genai:hub' %}" class="ui-card-interactive reveal group flex flex-col">
         <div class="flex items-center justify-between">
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10.7l-4.9 3.6L17 20l-5-3.6L7 20l1.9-5.7L4 10.7l6.1-1.9z"/></svg>
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-lavender/30 bg-violet-primary/15 text-lavender transition-colors group-hover:bg-violet-primary group-hover:text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.8L20 10.7l-4.9 3.6L17 20l-5-3.6L7 20l1.9-5.7L4 10.7l6.1-1.9z" />
+            </svg>
           </span>
-          {% include "components/status_badge.html" with text="Generative AI" tone="info" %}
+          {% include "components/status_badge.html" with text="Gemini 2.5" tone="info" %}
         </div>
-        <h3 class="mt-5 text-lg font-bold text-navy-950">AI Learning Studio</h3>
+        <h3 class="mt-5 text-lg font-bold text-ink-primary">Generative AI</h3>
         <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
-          Generate structured study notes, configurable MCQs with explanations,
-          English &amp; Roman Urdu explanations, summaries, and multi-turn tutoring chat.
+          Generate structured notes, 4-option MCQs, beginner explanations in English
+          or Roman Urdu, summaries, and multi-turn tutoring chats.
         </p>
-      </article>
+        <span class="mt-4 text-xs font-semibold text-lavender group-hover:underline">Launch AI Studio &rarr;</span>
+      </a>
 
-      <!-- 5. Agentic AI Study Planner -->
-      <article class="ui-card-interactive reveal flex flex-col">
+      <!-- 5. Smart Learning Platform -->
+      <a href="{% url 'accounts:dashboard' %}" class="ui-card-interactive reveal group flex flex-col">
         <div class="flex items-center justify-between">
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-white">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-          </span>
-          {% include "components/status_badge.html" with text="Agentic AI" tone="teal" %}
-        </div>
-        <h3 class="mt-5 text-lg font-bold text-navy-950">Agentic Study Planner</h3>
-        <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
-          Uses bounded Gemini function calling across 6 real tools to inspect
-          records, assess ML risk, create atomic daily roadmaps, and recommend resources.
-        </p>
-      </article>
-
-      <!-- 6. Role-Based Django Web Platform -->
-      <article class="ui-card-interactive reveal flex flex-col">
-        <div class="flex items-center justify-between">
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-emerald-soft text-accent-emerald">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-accent-emerald-border bg-accent-emerald-soft text-accent-emerald transition-colors group-hover:bg-accent-emerald group-hover:text-canvas">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
           </span>
           {% include "components/status_badge.html" with text="Django RBAC" tone="success" %}
         </div>
-        <h3 class="mt-5 text-lg font-bold text-navy-950">Secure Role Workspaces</h3>
+        <h3 class="mt-5 text-lg font-bold text-ink-primary">Smart Learning Platform</h3>
         <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
-          Dedicated student and approved-teacher portals with CSRF protection,
-          ownership isolation, audit logs, and accessible responsive interfaces.
+          Dedicated Student, Approved-Teacher, and Django Admin workflows with strict
+          server-side permissions, CSRF protection, and clean audit logs.
         </p>
-      </article>
-    </div>
-  </div>
-</section>
+        <span class="mt-4 text-xs font-semibold text-accent-emerald group-hover:underline">Open Portal &rarr;</span>
+      </a>
 
-<!-- ============================================================
-     3. GENERATIVE AI vs. AGENTIC AI — Clear Visual Contrast
-     ============================================================ -->
-<section class="border-y border-border-subtle bg-surface-subtle py-16 sm:py-20">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-2xl text-center reveal">
-      <p class="text-xs font-bold tracking-widest text-accent-teal uppercase">Understanding the Difference</p>
-      <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl">
-        Content creation vs. autonomous study planning
-      </h2>
-    </div>
-
-    <div class="mt-10 grid gap-6 lg:grid-cols-2">
-      <article class="ui-card reveal border-brand-200">
-        <div class="flex items-center gap-3">
-          <span class="ui-badge ui-badge-info">Generative AI</span>
-          <span class="text-xs font-semibold text-ink-muted">Single-request synthesis</span>
-        </div>
-        <h3 class="mt-4 text-lg font-bold text-navy-950">Generates rich educational content</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-          Give a topic, excerpt, or question — SmartLearn AI drafts structured
-          notes, practice MCQs, beginner explanations in English or Roman Urdu,
-          concise summaries, and follow-up chat answers.
-        </p>
-      </article>
-
-      <article class="ui-card reveal border-accent-teal-border bg-accent-teal-soft/35">
-        <div class="flex items-center gap-3">
-          <span class="ui-badge ui-badge-teal">Agentic AI</span>
-          <span class="text-xs font-semibold text-ink-muted">Multi-step tool execution</span>
-        </div>
-        <h3 class="mt-4 text-lg font-bold text-navy-950">Analyzes, calls tools &amp; saves roadmaps</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-          Executes a bounded loop of real server-side tools: reads academic
-          records, calls the ML risk pipeline, flags weak signals, persists an
-          atomic daily study plan, attaches resources, and logs every step.
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     4. STUDENT & TEACHER BENEFITS (#about)
-     ============================================================ -->
-<section id="about" class="scroll-mt-20 bg-white py-20 sm:py-24">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-2xl text-center reveal">
-      <p class="text-xs font-bold tracking-widest text-brand-700 uppercase">Built For Both Roles</p>
-      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">
-        Supporting learners and educators equally
-      </h2>
-    </div>
-
-    <div class="mt-12 grid gap-8 lg:grid-cols-2">
-      <article class="ui-card reveal p-8 sm:p-10">
-        <div class="flex items-center gap-3.5">
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+      <!-- 6. Agentic AI -->
+      <a href="{% url 'study_agent:hub' %}"
+        class="ui-card-interactive reveal group flex flex-col border-violet-primary/35">
+        <div class="flex items-center justify-between">
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-purple-deep to-violet-primary text-white shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <line x1="16" x2="16" y1="2" y2="6" />
+              <line x1="8" x2="8" y1="2" y2="6" />
+              <line x1="3" x2="21" y1="10" y2="10" />
+              <path d="m9 16 2 2 4-4" />
+            </svg>
           </span>
-          <div>
-            <p class="text-xs font-bold tracking-wider text-brand-700 uppercase">For Students</p>
-            <h3 class="text-xl font-bold text-navy-950">Focused, confident progress</h3>
-          </div>
+          {% include "components/status_badge.html" with text="6-Tool Agent" tone="teal" %}
         </div>
-        <ul class="mt-6 space-y-3.5 text-sm text-ink-primary">
-          <li class="flex items-start gap-3">
-            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>View personal academic records alongside transparent ML grade &amp; risk estimates.</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Digitize handwritten words from notes using the integrated CRNN recognizer.</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Study with AI notes, MCQs, English/Roman Urdu explanations, and multi-turn chat.</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Control your own study-plan roadmap — only you can mark tasks completed.</span>
-          </li>
-        </ul>
-      </article>
-
-      <article class="reveal rounded-2xl border border-navy-800/20 bg-navy-900 p-8 text-white shadow-card sm:p-10">
-        <div class="flex items-center gap-3.5">
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-700 text-brand-100">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </span>
-          <div>
-            <p class="text-xs font-bold tracking-wider text-brand-200 uppercase">For Teachers</p>
-            <h3 class="text-xl font-bold text-white">Actionable classroom clarity</h3>
-          </div>
-        </div>
-        <ul class="mt-6 space-y-3.5 text-sm text-slate-100">
-          <li class="flex items-start gap-3">
-            <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Verified approval workflow ensures only authorized educators manage records.</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Record period grades, attendance, assignments, and spot at-risk students early.</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Review authorized student handwriting submissions and OCR transcriptions safely.</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Generate personalized study plans for assigned students and monitor progress.</span>
-          </li>
-        </ul>
-      </article>
+        <h3 class="mt-5 text-lg font-bold text-ink-primary">Agentic AI</h3>
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
+          Autonomous Study Planner invokes 6 real tools via Gemini function calling to
+          analyze records, assess risk, and build atomic daily roadmaps.
+        </p>
+        <span class="mt-4 text-xs font-semibold text-magenta group-hover:underline">Launch Study Agent &rarr;</span>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     5. HOW IT WORKS
+     3. HOW IT WORKS — 1. Explore. 2. Learn. 3. Achieve.
      ============================================================ -->
-<section id="how-it-works" class="scroll-mt-20 border-t border-border-subtle bg-surface-subtle py-20 sm:py-24">
+<section id="how-it-works" class="scroll-mt-24 border-y border-border-subtle bg-canvas py-20 sm:py-24">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-2xl text-center reveal">
-      <p class="text-xs font-bold tracking-widest text-brand-700 uppercase">Simple Workflow</p>
-      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">
-        How SmartLearn AI works
+      <p class="text-xs font-bold tracking-widest text-lavender uppercase">Three Clear Stages</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink-primary sm:text-4xl">
+        How SmartLearn AI Works
       </h2>
     </div>
 
-    <div class="mt-12 grid gap-6 md:grid-cols-3">
-      <div class="ui-card reveal">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy-800 text-sm font-extrabold text-white">01</span>
-        <h3 class="mt-5 text-lg font-bold text-navy-950">Create your account</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-          Join as a Student for immediate access, or register as a Teacher for administrator verification.
+    <div class="relative mt-14 grid gap-6 md:grid-cols-3">
+      <article class="ui-card reveal">
+        <span
+          class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-purple-deep to-violet-primary text-sm font-extrabold text-white">01</span>
+        <h3 class="mt-5 text-xl font-bold text-ink-primary">1. Explore.</h3>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+          Sign in as a Student or Approved Teacher, inspect genuine academic records,
+          and review transparent ML performance indicators.
         </p>
-      </div>
-      <div class="ui-card reveal">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-sm font-extrabold text-white">02</span>
-        <h3 class="mt-5 text-lg font-bold text-navy-950">Capture real progress</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-          Educators enter genuine academic records while students upload handwritten notes and use AI study tools.
+      </article>
+
+      <article class="ui-card reveal">
+        <span
+          class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-violet-primary/20 border border-lavender/40 text-sm font-extrabold text-lavender">02</span>
+        <h3 class="mt-5 text-xl font-bold text-ink-primary">2. Learn.</h3>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+          Digitize handwritten notes with CRNN OCR, generate structured study guides,
+          practice MCQs, and ask questions in English or Roman Urdu.
         </p>
-      </div>
-      <div class="ui-card reveal">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-teal text-sm font-extrabold text-white">03</span>
-        <h3 class="mt-5 text-lg font-bold text-navy-950">Plan &amp; improve with AI</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-          Launch the Study Planner Agent to turn ML insights and your goals into a realistic daily roadmap.
+      </article>
+
+      <article class="ui-card reveal">
+        <span
+          class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-magenta/20 border border-magenta/40 text-sm font-extrabold text-magenta">03</span>
+        <h3 class="mt-5 text-xl font-bold text-ink-primary">3. Achieve.</h3>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+          Run the 6-tool Study Planner Agent to turn your real performance data and
+          goals into an actionable, student-controlled daily roadmap.
         </p>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     6. CALL TO ACTION
+     4. AI LEARNING EXPERIENCE SHOWCASE
      ============================================================ -->
-<section class="bg-surface-subtle pb-20 sm:pb-24">
+<section id="ai-experience" class="scroll-mt-24 bg-bg-secondary py-20 sm:py-24">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="reveal overflow-hidden rounded-2xl bg-navy-900 bg-academic-grid-dark px-6 py-14 text-center shadow-elevated sm:px-12 sm:py-16">
-      <div class="mx-auto max-w-2xl">
-        <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-          Start learning with SmartLearn AI
+    <div class="grid items-start gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5 reveal">
+        <p class="text-xs font-bold tracking-widest text-magenta uppercase">Real Integrated AI</p>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink-primary sm:text-4xl">
+          Designed around real capabilities
         </h2>
-        <p class="mt-4 text-base leading-relaxed text-slate-300">
-          Access academic analytics, handwriting recognition, generative study tools,
-          and agentic planning from one clean, accessible platform.
+        <p class="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+          Every workflow connects directly to trained scikit-learn pipelines, a
+          PyTorch CRNN checkpoint, and Google Gemini tool execution with server-side RBAC.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="{% url 'genai:hub' %}" class="ui-btn-primary">Open AI Studio</a>
+          <a href="{% url 'study_agent:hub' %}" class="ui-btn-secondary">Try Study Agent</a>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+        <div class="ui-card-compact reveal">
+          <span class="ui-badge ui-badge-teal">Deep Learning</span>
+          <h3 class="mt-3 text-base font-bold text-ink-primary">Handwriting Recognition</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+            Reads uploaded single-word images via CNN + BiLSTM + CTC decoding with verified image validation.
+          </p>
+        </div>
+
+        <div class="ui-card-compact reveal">
+          <span class="ui-badge ui-badge-info">Machine Learning</span>
+          <h3 class="mt-3 text-base font-bold text-ink-primary">Intelligent Predictions</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+            Estimates G3 grade &amp; at-risk probability strictly from UCI features with honest academic disclaimers.
+          </p>
+        </div>
+
+        <div class="ui-card-compact reveal">
+          <span class="ui-badge ui-badge-info">Generative AI</span>
+          <h3 class="mt-3 text-base font-bold text-ink-primary">AI Content Generation</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+            Notes, MCQs, English/Roman Urdu topic explanations, text summaries, and multi-turn chat assistance.
+          </p>
+        </div>
+
+        <div class="ui-card-compact reveal border-violet-primary/35">
+          <span class="ui-badge ui-badge-teal">Agentic AI</span>
+          <h3 class="mt-3 text-base font-bold text-ink-primary">Autonomous Study Tasks</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+            Auditable multi-step tool calling builds daily plans while keeping task completion strictly
+            student-controlled.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. FINAL CALL TO ACTION
+     ============================================================ -->
+<section class="bg-canvas py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div
+      class="reveal relative overflow-hidden rounded-3xl border border-violet-primary/30 bg-gradient-to-br from-card via-bg-secondary to-elevated px-6 py-14 text-center shadow-elevated sm:px-12 sm:py-16">
+      <div class="pointer-events-none absolute inset-0 bg-violet-aura" aria-hidden="true"></div>
+      <div class="relative z-10 mx-auto max-w-2xl">
+        <span class="ui-badge ui-badge-info">Midnight Purple &middot; Intelligent EdTech</span>
+        <h2 class="mt-5 text-3xl font-extrabold tracking-tight text-ink-primary sm:text-4xl">
+          Your Intelligent Learning Journey Starts Here.
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+          Join SmartLearn AI today to connect academic analytics, deep learning OCR,
+          generative study assistance, and autonomous planning in one workspace.
         </p>
         <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="{% url 'accounts:register' %}" class="inline-flex min-h-[48px] w-full items-center justify-center rounded-[10px] bg-white px-6 py-3 text-sm font-bold text-navy-950 transition-colors hover:bg-slate-100 sm:w-auto">
-            Create Free Account
+          <a href="{% url 'accounts:register' %}" class="ui-btn-primary min-h-[48px] w-full px-7 sm:w-auto">
+            Get Started Today
           </a>
-          <a href="{% url 'accounts:login' %}" class="inline-flex min-h-[48px] w-full items-center justify-center rounded-[10px] border border-slate-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-navy-800 sm:w-auto">
+          <a href="{% url 'accounts:login' %}" class="ui-btn-secondary min-h-[48px] w-full px-7 sm:w-auto">
             Sign In
           </a>
         </div>
@@ -430,4 +434,8 @@
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script type="module" src="{% static 'js/robot-mascot.js' %}"></script>
 {% endblock %}

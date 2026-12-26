@@ -176,6 +176,8 @@ AGENT_MAX_STEPS = int(os.getenv('AGENT_MAX_STEPS', '8'))
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'noreply@smartlearn.ai')
+
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',

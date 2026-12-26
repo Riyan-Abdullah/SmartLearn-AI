@@ -5,18 +5,21 @@ Views for SmartLearn AI authentication, role-based dashboards, and profile manag
 from django.contrib import messages
 from django.contrib.auth import authenticate, get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from academics.models import AcademicRecord
 from academics.services.ml_service import predict_for_record
+from genai_assistant.models import GeneratedContent
+from handwriting.models import HandwritingSubmission
 from study_agent.models import StudyPlan
 from .decorators import (
+    admin_required,
     approved_teacher_required,
     student_required,
     teacher_required,
 )
-from .forms import LoginForm, ProfileUpdateForm, RegistrationForm
+from .forms import DirectPasswordResetForm, LoginForm, ProfileUpdateForm, RegistrationForm
 
 User = get_user_model()
 
@@ -25,15 +28,15 @@ REMEMBER_ME_EXPIRY_SECONDS = 60 * 60 * 24 * 14
 
 
 def _redirect_for_user(user):
-    """Send an authenticated user to the dashboard appropriate for their role and approval."""
+    """Send an authenticated user to the portal appropriate for their privileges and role."""
+    if user.is_superuser or user.is_staff:
+        return redirect("accounts:admin_dashboard")
     if user.is_student:
         return redirect("accounts:student_dashboard")
     if user.is_teacher:
         if user.is_approved_teacher:
             return redirect("accounts:teacher_dashboard")
         return redirect("accounts:approval_pending")
-    if user.is_staff or user.is_superuser:
-        return redirect("admin:index")
     return redirect("core:home")
 
 
@@ -143,7 +146,7 @@ def student_dashboard(request):
     latest_record = records_qs.first()
     prediction = predict_for_record(latest_record) if latest_record else None
 
-    # Compute chart percentages on the 0–20 UCI grade scale for accessible SVG bars
+    # Compute chart percentages on the 0–20 UCI grade scale for accessible bars & summary
     chart_bars = []
     if latest_record:
         if latest_record.first_period_grade is not None:
@@ -156,6 +159,47 @@ def student_dashboard(request):
             g3_est = float(prediction["grade"]["predicted_grade"])
             chart_bars.append({"label": "Est. Final (G3)", "value": round(g3_est, 1), "pct": round((g3_est / 20.0) * 100, 1), "color": "#0F766E"})
 
+    # Chronological timeline (oldest -> newest, max 12 records) for interactive Chart.js progress graph
+    timeline = list(records_qs.order_by("updated_at", "created_at")[:12])
+    timeline_labels = []
+    g1_series = []
+    g2_series = []
+    g3_est_series = []
+    attendance_series = []
+    assignment_series = []
+
+    raw_dates = [rec.updated_at.strftime("%b %d") for rec in timeline]
+    has_dup_dates = len(raw_dates) != len(set(raw_dates))
+
+    for idx, rec in enumerate(timeline):
+        lbl = raw_dates[idx] if not has_dup_dates else f"{raw_dates[idx]} (#{idx + 1})"
+        timeline_labels.append(lbl)
+        g1_series.append(round(float(rec.first_period_grade), 2) if rec.first_period_grade is not None else None)
+        g2_series.append(round(float(rec.second_period_grade), 2) if rec.second_period_grade is not None else None)
+        rec_pred = prediction if (latest_record and rec.pk == latest_record.pk) else predict_for_record(rec)
+        g3_val = (
+            round(float(rec_pred["grade"]["predicted_grade"]), 2)
+            if rec_pred and rec_pred.get("grade", {}).get("available")
+            else None
+        )
+        g3_est_series.append(g3_val)
+        attendance_series.append(round(float(rec.attendance_percentage), 2))
+        assignment_series.append(round(float(rec.assignment_score), 2))
+
+    performance_chart_data = {
+        "hasRecords": bool(timeline),
+        "recordCount": len(timeline),
+        "timelineLabels": timeline_labels,
+        "g1Series": g1_series,
+        "g2Series": g2_series,
+        "g3EstSeries": g3_est_series,
+        "attendanceSeries": attendance_series,
+        "assignmentSeries": assignment_series,
+        "latestGradePoints": [
+            {"label": b["label"], "value": b["value"]} for b in chart_bars
+        ],
+    }
+
     context = {
         "active_nav": "dashboard",
         "latest_record": latest_record,
@@ -163,6 +207,7 @@ def student_dashboard(request):
         "records_count": records_qs.count(),
         "recent_records": list(records_qs[:5]),
         "chart_bars": chart_bars,
+        "performance_chart_data": performance_chart_data,
         "total_quizzes": 0,
         "average_score": 0,
         "attendance_display": (
@@ -206,7 +251,11 @@ def student_dashboard(request):
 def teacher_dashboard(request):
     """Render the responsive Teacher Dashboard with real DB records and ML risk overview."""
     user = request.user
-    total_students = User.objects.filter(role=User.Role.STUDENT).count()
+    total_students = User.objects.filter(
+        role=User.Role.STUDENT,
+        is_staff=False,
+        is_superuser=False,
+    ).count()
     managed_records = list(
         AcademicRecord.objects.filter(teacher=user).select_related("student")
     )
@@ -310,3 +359,81 @@ def profile_view(request):
             "active_nav": "profile",
         },
     )
+
+
+def forgot_password_view(request):
+    """
+    Allow users to set a new password directly using username or email during
+    local development before Gmail SMTP link delivery is configured.
+    """
+    if request.user.is_authenticated:
+        return _redirect_for_user(request.user)
+
+    if request.method == "POST":
+        form = DirectPasswordResetForm(request.POST)
+        if form.is_valid():
+            target_user = form.matched_user
+            target_user.set_password(form.cleaned_data["new_password1"])
+            target_user.save(update_fields=["password"])
+            messages.success(
+                request,
+                "Your password has been updated. You can now sign in with your new password.",
+            )
+            return redirect("accounts:login")
+    else:
+        form = DirectPasswordResetForm()
+
+    return render(request, "accounts/password_reset_form.html", {"form": form})
+
+
+@admin_required
+def admin_dashboard(request):
+    """Render the custom dark Admin Overview with real platform metrics and teacher approvals."""
+    real_students_qs = User.objects.filter(
+        role=User.Role.STUDENT,
+        is_staff=False,
+        is_superuser=False,
+    )
+    teachers_qs = User.objects.filter(role=User.Role.TEACHER)
+    pending_teachers = list(
+        teachers_qs.filter(
+            teacher_approval_status=User.ApprovalStatus.PENDING
+        ).order_by("-created_at")
+    )
+    recent_users = list(User.objects.order_by("-created_at")[:8])
+
+    context = {
+        "active_nav": "dashboard",
+        "total_users": User.objects.count(),
+        "total_students": real_students_qs.count(),
+        "approved_teachers_count": teachers_qs.filter(
+            teacher_approval_status=User.ApprovalStatus.APPROVED
+        ).count(),
+        "pending_teachers_count": len(pending_teachers),
+        "pending_teachers": pending_teachers,
+        "total_records": AcademicRecord.objects.count(),
+        "total_handwriting": HandwritingSubmission.objects.count(),
+        "total_genai": GeneratedContent.objects.count(),
+        "total_plans": StudyPlan.objects.count(),
+        "recent_users": recent_users,
+    }
+    return render(request, "accounts/admin_dashboard.html", context)
+
+
+@require_POST
+@admin_required
+def admin_teacher_decision(request, pk):
+    """Allow an administrator to approve or reject a teacher account directly."""
+    target = get_object_or_404(User, pk=pk, role=User.Role.TEACHER)
+    decision = (request.POST.get("decision") or "").strip().upper()
+    if decision == "APPROVE":
+        target.teacher_approval_status = User.ApprovalStatus.APPROVED
+        target.save(update_fields=["teacher_approval_status"])
+        messages.success(request, f"Approved teacher account for {target.display_name}.")
+    elif decision == "REJECT":
+        target.teacher_approval_status = User.ApprovalStatus.REJECTED
+        target.save(update_fields=["teacher_approval_status"])
+        messages.info(request, f"Marked teacher account for {target.display_name} as rejected.")
+    else:
+        messages.error(request, "Invalid moderation action requested.")
+    return redirect("accounts:admin_dashboard")

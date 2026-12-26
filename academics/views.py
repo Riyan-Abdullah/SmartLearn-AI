@@ -11,6 +11,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from accounts.decorators import approved_teacher_required, student_required
 from .forms import AcademicRecordForm
@@ -152,3 +153,17 @@ def record_detail(request, pk):
             "prediction": prediction,
         },
     )
+
+
+@require_POST
+@approved_teacher_required
+def record_delete(request, pk):
+    """Allow only the managing approved teacher to delete an AcademicRecord via POST."""
+    record = get_object_or_404(AcademicRecord.objects.select_related("student"), pk=pk)
+    if record.teacher_id != request.user.pk:
+        raise PermissionDenied("You are not authorized to delete this academic record.")
+
+    student_name = record.student.display_name
+    record.delete()
+    messages.success(request, f"Academic record deleted for {student_name}.")
+    return redirect("academics:teacher_records")

@@ -83,7 +83,7 @@ The agent uses a bounded tool-calling workflow with controlled permissions.
 | Category | Technologies |
 |---|---|
 | Backend | Python, Django |
-| Frontend | HTML5, Tailwind CSS v4, Vanilla JavaScript |
+| Frontend | HTML5, Tailwind CSS v4, Vanilla JavaScript, Three.js WebGL, Chart.js |
 | Database | SQLite (development) |
 | Machine Learning | Scikit-learn, Pandas, NumPy |
 | Deep Learning | PyTorch, CRNN |
@@ -152,21 +152,28 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 4. Install Dependencies
+### 4. Install Python & Frontend Dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
+```
+
+*(For minimal runtime/deployment dependencies only, use `pip install -r requirements.txt`.)*
+
+If modifying styles, rebuild Tailwind CSS:
+
+```bash
+npm install
+npm run build:css
 ```
 
 ### 5. Configure Environment Variables
 
-Create a `.env` file in the project root and configure the required environment variables.
-
-Example:
+Copy `.env.example` to `.env` in the project root and set your own keys:
 
 ```env
-SECRET_KEY=your-django-secret-key
-DEBUG=True
+DJANGO_SECRET_KEY=your-django-secret-key
+DJANGO_DEBUG=True
 GEMINI_API_KEY=your-gemini-api-key
 ```
 
@@ -206,7 +213,7 @@ The integrated project has undergone cross-component regression testing.
 
 | Verification | Result |
 |---|---:|
-| Total Automated Tests | 63 Passed |
+| Total Automated Tests | 67 Passed |
 | Test Failures | 0 |
 | Django System Checks | 0 Issues |
 | Database Migrations | Verified |
